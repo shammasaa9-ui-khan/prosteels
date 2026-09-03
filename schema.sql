@@ -1,0 +1,186 @@
+-- Supabase Database Schema and Policies for Prosteels
+
+-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- Create trigger function for updated_at
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- =========================================================================
+-- 1. HERO SLIDES TABLE
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS public.hero_slides (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title TEXT NOT NULL,
+    subtitle TEXT,
+    description TEXT,
+    image_url TEXT NOT NULL,
+    button_text TEXT,
+    button_link TEXT,
+    display_order INTEGER DEFAULT 0 NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+);
+
+-- Triggers for updated_at
+DROP TRIGGER IF EXISTS update_hero_slides_updated_at ON public.hero_slides;
+CREATE TRIGGER update_hero_slides_updated_at 
+    BEFORE UPDATE ON public.hero_slides 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE update_updated_at_column();
+
+-- Indexes for hero_slides
+CREATE INDEX IF NOT EXISTS hero_slides_is_active_idx ON public.hero_slides(is_active);
+CREATE INDEX IF NOT EXISTS hero_slides_display_order_idx ON public.hero_slides(display_order);
+
+-- Enable RLS
+ALTER TABLE public.hero_slides ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+DROP POLICY IF EXISTS "Allow public read-only of active hero slides" ON public.hero_slides;
+CREATE POLICY "Allow public read-only of active hero slides" 
+    ON public.hero_slides 
+    FOR SELECT 
+    USING (is_active = TRUE);
+
+DROP POLICY IF EXISTS "Allow authenticated admin full access to hero slides" ON public.hero_slides;
+CREATE POLICY "Allow authenticated admin full access to hero slides" 
+    ON public.hero_slides 
+    FOR ALL 
+    TO authenticated 
+    USING (TRUE) 
+    WITH CHECK (TRUE);
+
+
+-- =========================================================================
+-- 2. PRODUCTS TABLE
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS public.products (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL,
+    slug TEXT UNIQUE NOT NULL,
+    brand TEXT,
+    category TEXT,
+    description TEXT,
+    image_url TEXT NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE NOT NULL,
+    display_order INTEGER DEFAULT 0 NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+);
+
+-- Triggers for updated_at
+DROP TRIGGER IF EXISTS update_products_updated_at ON public.products;
+CREATE TRIGGER update_products_updated_at 
+    BEFORE UPDATE ON public.products 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE update_updated_at_column();
+
+-- Indexes for products
+CREATE INDEX IF NOT EXISTS products_is_active_idx ON public.products(is_active);
+CREATE INDEX IF NOT EXISTS products_display_order_idx ON public.products(display_order);
+CREATE INDEX IF NOT EXISTS products_category_idx ON public.products(category);
+CREATE INDEX IF NOT EXISTS products_brand_idx ON public.products(brand);
+
+-- Enable RLS
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+DROP POLICY IF EXISTS "Allow public read-only of active products" ON public.products;
+CREATE POLICY "Allow public read-only of active products" 
+    ON public.products 
+    FOR SELECT 
+    USING (is_active = TRUE);
+
+DROP POLICY IF EXISTS "Allow authenticated admin full access to products" ON public.products;
+CREATE POLICY "Allow authenticated admin full access to products" 
+    ON public.products 
+    FOR ALL 
+    TO authenticated 
+    USING (TRUE) 
+    WITH CHECK (TRUE);
+
+
+-- =========================================================================
+-- 3. CONTACT SETTINGS TABLE
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS public.contact_settings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    phone TEXT,
+    whatsapp TEXT,
+    email TEXT,
+    address TEXT,
+    map_url TEXT,
+    working_hours TEXT,
+    description TEXT,
+    instagram_url TEXT,
+    facebook_url TEXT,
+    youtube_url TEXT,
+    linkedin_url TEXT,
+    is_singleton BOOLEAN DEFAULT TRUE UNIQUE CHECK (is_singleton),
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+);
+
+-- Triggers for updated_at
+DROP TRIGGER IF EXISTS update_contact_settings_updated_at ON public.contact_settings;
+CREATE TRIGGER update_contact_settings_updated_at 
+    BEFORE UPDATE ON public.contact_settings 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE update_updated_at_column();
+
+-- Enable RLS
+ALTER TABLE public.contact_settings ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+DROP POLICY IF EXISTS "Allow public read-only of contact settings" ON public.contact_settings;
+CREATE POLICY "Allow public read-only of contact settings" 
+    ON public.contact_settings 
+    FOR SELECT 
+    USING (TRUE);
+
+DROP POLICY IF EXISTS "Allow authenticated admin full access to contact settings" ON public.contact_settings;
+CREATE POLICY "Allow authenticated admin full access to contact settings" 
+    ON public.contact_settings 
+    FOR ALL 
+    TO authenticated 
+    USING (TRUE) 
+    WITH CHECK (TRUE);
+
+-- Insert initial empty contact settings row if not exists
+INSERT INTO public.contact_settings (id, phone, email, address, working_hours, description)
+VALUES ('d1a0e10e-8f2c-47b8-86d7-83214470bc90', '+1 (555) 123-4567', 'info@prosteels.com', '123 Steel Works Rd, Industrial Zone', 'Mon - Fri: 8:00 AM - 5:00 PM', 'Premium steel solutions for construction and manufacturing.')
+ON CONFLICT (is_singleton) DO NOTHING;
+
+
+-- =========================================================================
+-- 4. SUPABASE STORAGE BUCKETS & POLICIES
+-- =========================================================================
+
+-- Enable storage buckets
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('hero-images', 'hero-images', TRUE)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('product-images', 'product-images', TRUE)
+ON CONFLICT (id) DO NOTHING;
+
+-- RLS policies for storage objects
+DROP POLICY IF EXISTS "Allow public select on images" ON storage.objects;
+CREATE POLICY "Allow public select on images"
+    ON storage.objects FOR SELECT
+    USING (bucket_id IN ('hero-images', 'product-images'));
+
+DROP POLICY IF EXISTS "Allow admin full access to images" ON storage.objects;
+CREATE POLICY "Allow admin full access to images"
+    ON storage.objects FOR ALL
+    TO authenticated
+    USING (bucket_id IN ('hero-images', 'product-images'))
+    WITH CHECK (bucket_id IN ('hero-images', 'product-images'));
