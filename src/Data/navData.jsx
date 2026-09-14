@@ -5,7 +5,7 @@ export const navItems = [
   },
   {
     name: "About Us",
-    href: "/#about",
+    href: "/about",
   },
   {
     name: "Products",

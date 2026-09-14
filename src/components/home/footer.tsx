@@ -8,133 +8,349 @@ import { footerData } from "@/Data/footer.data";
 export default function Footer() {
   return (
     <footer className="relative bg-[#07090b] text-white">
-      {/* Main Footer */}
-      <div className="mx-auto max-w-[1680px] px-6 pb-10 pt-12 sm:px-8 lg:px-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1.3fr] lg:gap-8">
+      {/* =====================================================
+          MOBILE FOOTER
+      ====================================================== */}
+      <div className="block px-5 pb-5 pt-7 lg:hidden">
 
-          {/* Logo */}
-          <div className="flex items-start">
-            <Link href="/" aria-label="Prosteels Home">
-              <Image
-                src="/images/Logo.png"
-                alt="Prosteels"
-                width={180}
-                height={180}
-                priority
-                className="h-auto w-[150px] object-contain sm:w-[160px]"
-              />
-            </Link>
-          </div>
+        {/* Logo */}
+        <div className="mb-8">
+          <Link href="/" aria-label="Prosteels Home">
+            <Image
+              src="/images/Logo.png"
+              alt="Prosteels"
+              width={180}
+              height={180}
+              priority
+              className="h-auto w-[58px] object-contain"
+            />
+          </Link>
+        </div>
 
-          {/* Products */}
+        {/* Products + Company */}
+        <div className="grid grid-cols-2 gap-7">
+
           <FooterColumn
             title="PRODUCTS"
             items={footerData.products}
+            mobile
           />
 
-          {/* Company */}
           <FooterColumn
             title="COMPANY"
             items={footerData.company}
+            mobile
           />
+
+        </div>
+
+        {/* Support + Contact */}
+        <div className="mt-7 grid grid-cols-2 gap-7">
 
           {/* Support */}
           <FooterColumn
             title="SUPPORT"
             items={footerData.support}
+            mobile
           />
 
           {/* Contact */}
-          <div className="border-t border-[#24282d] pt-8 sm:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div>
+            <div className="space-y-3.5">
 
-            {/* Phone */}
-            <ContactItem
-              icon={<Phone size={20} strokeWidth={1.6} />}
-              value={footerData.contact.phone.value}
-              href={footerData.contact.phone.href}
-            />
+              {/* Phone */}
+              <a
+                href={footerData.contact.phone.href}
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  text-[10px]
+                  leading-5
+                  text-white
+                "
+              >
+                <Phone
+                  size={17}
+                  strokeWidth={1.5}
+                  className="shrink-0 text-[#2196f3]"
+                />
 
-            {/* Email */}
-            <ContactItem
-              icon={<Mail size={20} strokeWidth={1.6} />}
-              value={footerData.contact.email.value}
-              href={footerData.contact.email.href}
-            />
+                <span className="whitespace-nowrap">
+                  {footerData.contact.phone.value}
+                </span>
+              </a>
 
-            {/* Locations */}
-            <div className="mb-5 flex gap-4">
-              <div className="mt-1 shrink-0 text-[#2995f5]">
-                <MapPin size={20} strokeWidth={1.6} />
+              {/* Email */}
+              <a
+                href={footerData.contact.email.href}
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  text-[10px]
+                  leading-5
+                  text-white
+                "
+              >
+                <Mail
+                  size={17}
+                  strokeWidth={1.5}
+                  className="shrink-0 text-[#2196f3]"
+                />
+
+                <span className="whitespace-nowrap">
+                  {footerData.contact.email.value}
+                </span>
+              </a>
+
+              {/* Location */}
+              <div className="flex items-start gap-3 text-[10px] leading-5 text-white">
+                <MapPin
+                  size={17}
+                  strokeWidth={1.5}
+                  className="mt-0.5 shrink-0 text-[#2196f3]"
+                />
+
+                <div className="space-y-1">
+                  {footerData.contact.locations.map((location) => (
+                    <p key={location}>
+                      {location}
+                    </p>
+                  ))}
+                </div>
               </div>
 
-              <div className="space-y-1.5">
-                {footerData.contact.locations.map((location) => (
-                  <p
-                    key={location}
-                    className="text-[15px] font-medium text-white"
-                  >
-                    {location}
-                  </p>
-                ))}
-              </div>
             </div>
+          </div>
+        </div>
+
+        {/* Social Links */}
+        <div className="mt-7 flex justify-center">
+          <div className="flex items-center gap-2.5">
+            {footerData.socialLinks.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    flex
+                    h-7
+                    w-7
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-white
+                    text-[#07090b]
+                    transition-all
+                    duration-300
+                    hover:bg-[#2196f3]
+                    hover:text-white
+                  "
+                >
+                  <Icon size={11} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile Bottom */}
+        <div className="mt-6 border-t border-[#24282d] pt-3">
+          <div className="flex items-center justify-between gap-3">
+
+            <p className="text-[6px] text-[#7890a9]">
+              © 2026{" "}
+              <span className="text-[#2196f3]">
+                Prosteels
+              </span>
+              . All rights reserved.
+            </p>
+
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/terms"
+                className="text-[5px] uppercase text-[#68717c]"
+              >
+                Terms
+              </Link>
+
+              <Link
+                href="/privacy"
+                className="text-[5px] uppercase text-[#68717c]"
+              >
+                Privacy
+              </Link>
+
+              <Link
+                href="/cookies"
+                className="text-[5px] uppercase text-[#68717c]"
+              >
+                Cookies
+              </Link>
+            </div>
+
           </div>
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="mx-auto max-w-[1680px] border-t border-[#24282d]" />
+      {/* =====================================================
+          DESKTOP FOOTER
+      ====================================================== */}
+      <div className="hidden lg:block">
 
-      {/* Bottom Footer */}
-      <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-5 px-6 py-5 sm:px-8 lg:flex-row lg:px-16">
+        {/* Main Footer */}
+        <div className="mx-auto max-w-[1680px] px-6 pb-10 pt-12 sm:px-8 lg:px-16">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1.3fr] lg:gap-8">
 
-        {/* Copyright */}
-        <div className="text-center text-xs text-[#7890a9] lg:text-left">
-          © 2026{" "}
-          <span className="text-[#2196f3]">
-            Prosteels
-          </span>
-          . All rights reserved.
+            {/* Logo */}
+            <div className="flex items-start">
+              <Link href="/" aria-label="Prosteels Home">
+                <Image
+                  src="/images/Logo.png"
+                  alt="Prosteels"
+                  width={180}
+                  height={180}
+                  priority
+                  className="h-auto w-[150px] object-contain sm:w-[160px]"
+                />
+              </Link>
+            </div>
+
+            {/* Products */}
+            <FooterColumn
+              title="PRODUCTS"
+              items={footerData.products}
+            />
+
+            {/* Company */}
+            <FooterColumn
+              title="COMPANY"
+              items={footerData.company}
+            />
+
+            {/* Support */}
+            <FooterColumn
+              title="SUPPORT"
+              items={footerData.support}
+            />
+
+            {/* Contact */}
+            <div className="border-t border-[#24282d] pt-8 sm:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+
+              <ContactItem
+                icon={<Phone size={20} strokeWidth={1.6} />}
+                value={footerData.contact.phone.value}
+                href={footerData.contact.phone.href}
+              />
+
+              <ContactItem
+                icon={<Mail size={20} strokeWidth={1.6} />}
+                value={footerData.contact.email.value}
+                href={footerData.contact.email.href}
+              />
+
+              <div className="mb-5 flex gap-4">
+                <div className="mt-1 shrink-0 text-[#2995f5]">
+                  <MapPin size={20} strokeWidth={1.6} />
+                </div>
+
+                <div className="space-y-1.5">
+                  {footerData.contact.locations.map((location) => (
+                    <p
+                      key={location}
+                      className="text-[15px] font-medium text-white"
+                    >
+                      {location}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+            </div>
+          </div>
         </div>
 
-        {/* Social Links */}
-        <div className="flex items-center gap-3">
-          {footerData.socialLinks.map((social) => {
-            const Icon = social.icon;
+        {/* Divider */}
+        <div className="mx-auto max-w-[1680px] border-t border-[#24282d]" />
 
-            return (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#191d21] text-white transition-all duration-300 hover:bg-[#2196f3]"
-              >
-                <Icon size={14} />
-              </a>
-            );
-          })}
+        {/* Bottom Footer */}
+        <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-5 px-6 py-5 sm:px-8 lg:flex-row lg:px-16">
+
+          {/* Copyright */}
+          <div className="text-center text-xs text-[#7890a9] lg:text-left">
+            © 2026{" "}
+            <span className="text-[#2196f3]">
+              Prosteels
+            </span>
+            . All rights reserved.
+          </div>
+
+          {/* Social Links */}
+          <div className="flex items-center gap-3">
+            {footerData.socialLinks.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-[#191d21]
+                    text-white
+                    transition-all
+                    duration-300
+                    hover:bg-[#2196f3]
+                  "
+                >
+                  <Icon size={14} />
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Back To Top */}
+          <button
+            type="button"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            className="
+              flex
+              items-center
+              gap-3
+              text-xs
+              text-[#7890a9]
+              transition-colors
+              hover:text-white
+            "
+          >
+            Back to top
+
+            <ArrowUpRight
+              size={18}
+              className="text-[#2196f3]"
+            />
+          </button>
+
         </div>
-
-        {/* Back To Top */}
-        <button
-          type="button"
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            })
-          }
-          className="flex items-center gap-3 text-xs text-[#7890a9] transition-colors hover:text-white"
-        >
-          Back to top
-
-          <ArrowUpRight
-            size={18}
-            className="text-[#2196f3]"
-          />
-        </button>
       </div>
     </footer>
   );
@@ -147,25 +363,37 @@ export default function Footer() {
 function FooterColumn({
   title,
   items,
+  mobile = false,
 }: {
   title: string;
   items: {
     title: string;
     href: string;
   }[];
+  mobile?: boolean;
 }) {
   return (
     <div>
-      <h3 className="mb-5 text-[13px] font-bold tracking-[2.5px] text-white">
+      <h3
+        className={
+          mobile
+            ? "mb-3.5 text-[8px] font-bold tracking-[1.5px] text-white"
+            : "mb-5 text-[13px] font-bold tracking-[2.5px] text-white"
+        }
+      >
         {title}
       </h3>
 
-      <ul className="space-y-3">
+      <ul className={mobile ? "space-y-2" : "space-y-3"}>
         {items.map((item) => (
           <li key={item.title}>
             <Link
               href={item.href}
-              className="text-[15px] text-[#86a4c6] transition-colors hover:text-[#2196f3]"
+              className={
+                mobile
+                  ? "text-[10px] leading-4 text-[#89909a] transition-colors hover:text-[#2196f3]"
+                  : "text-[15px] text-[#86a4c6] transition-colors hover:text-[#2196f3]"
+              }
             >
               {item.title}
             </Link>

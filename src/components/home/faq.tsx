@@ -2,9 +2,7 @@
 "use client";
 
 import { faqData } from "@/Data/faq.data";
-// import { faqData } from "@/Data/FAQ.data";
 import { useState } from "react";
-// import { faqData } from "../DATA/HomeData/faq.data";
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -14,44 +12,116 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-10 md:py-14 bg-[#0B0F17] text-white relative overflow-hidden">
-      {/* Soft background glow */}
-      <div className="pointer-events-none absolute inset-0 flex justify-center items-center">
-        <div className="w-[500px] h-[250px] bg-blue-900/10 rounded-full blur-[90px]" />
-      </div>
+    <section className="relative overflow-hidden bg-white pt-14 pb-4 text-black md:pt-20 md:pb-6">
 
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
+
         {/* Header */}
-        <div className="text-center mb-7">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white uppercase">
+        <div className="mb-10 text-center md:mb-12">
+
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-[2px] w-10 bg-red-600" />
+
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-red-600">
+              Frequently Asked Questions
+            </span>
+
+            <span className="h-[2px] w-10 bg-red-600" />
+          </div>
+
+          <h2
+            className="
+              text-3xl
+              font-extrabold
+              tracking-tight
+              text-black
+              sm:text-4xl
+            "
+          >
             FAQ
           </h2>
+
         </div>
 
-        {/* FAQ Items Container */}
-        <div className="flex flex-col gap-3">
+        {/* FAQ Items */}
+        <div className="flex flex-col gap-4">
+
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div key={index} className="w-full">
+
                 <div
-                  className={`group rounded-xl border border-white/[0.08] overflow-hidden transition-all duration-300 shadow-md ${
-                    isOpen
-                      ? "bg-gradient-to-r from-[#171e2e] via-[#1b2438] to-[#161c2b] border-white/20 shadow-blue-950/20"
-                      : "bg-gradient-to-r from-[#131824]/90 via-[#171d2b]/90 to-[#111520]/90 hover:border-white/20 hover:from-[#171e2c] hover:to-[#141926]"
-                  }`}
+                  className={`
+                    group
+                    overflow-hidden
+                    rounded-xl
+                    border
+                    bg-white
+                    transition-all
+                    duration-300
+                    ${
+                      isOpen
+                        ? "border-red-600/40 shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
+                        : "border-black/10 hover:border-red-600/30 hover:shadow-md"
+                    }
+                  `}
                 >
+
+                  {/* Question */}
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full flex items-center justify-between px-6 py-4 text-left font-medium text-slate-100 text-sm sm:text-base leading-snug transition"
+                    className="
+                      flex
+                      w-full
+                      items-center
+                      justify-between
+                      px-6
+                      py-5
+                      text-left
+                      text-sm
+                      font-semibold
+                      leading-snug
+                      text-black
+                      transition
+                      sm:text-base
+                    "
                   >
-                    <span className="pr-4 leading-snug">{item.question}</span>
-                    <span className="shrink-0 text-slate-400 group-hover:text-white transition-colors duration-300">
+
+                    <span className="pr-4">
+                      {item.question}
+                    </span>
+
+                    {/* Arrow */}
+                    <span
+                      className={`
+                        flex
+                        h-8
+                        w-8
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-full
+                        border
+                        transition-all
+                        duration-300
+                        ${
+                          isOpen
+                            ? "border-red-600 bg-red-600 text-white"
+                            : "border-black/10 bg-black/[0.03] text-black/50 group-hover:border-red-600/30 group-hover:text-red-600"
+                        }
+                      `}
+                    >
                       <svg
-                        className={`w-4 h-4 transform transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-blue-400" : ""
-                        }`}
+                        className={`
+                          h-4
+                          w-4
+                          transform
+                          transition-transform
+                          duration-300
+                          ${isOpen ? "rotate-180" : ""}
+                        `}
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -64,22 +134,37 @@ export default function FAQ() {
                         />
                       </svg>
                     </span>
+
                   </button>
 
+                  {/* Answer */}
                   {isOpen && (
-                    <div className="px-6 pb-4 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/5 pt-3">
+                    <div
+                      className="
+                        border-t
+                        border-black/10
+                        px-6
+                        pb-6
+                        pt-4
+                        text-xs
+                        leading-6
+                        text-black/60
+                        sm:text-sm
+                      "
+                    >
                       {item.answer}
                     </div>
                   )}
+
                 </div>
+
               </div>
             );
           })}
+
         </div>
+
       </div>
     </section>
   );
 }
-
-
-

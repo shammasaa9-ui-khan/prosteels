@@ -5,6 +5,7 @@
 import React, { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import ImageUpload from "./ImageUpload";
+import MultiImageUpload from "./MultiImageUpload";
 import { Product } from "@/types/database";
 
 interface ProductFormProps {
@@ -30,6 +31,9 @@ export default function ProductForm({
   const [isActive, setIsActive] = useState(
     initialData?.is_active !== undefined ? initialData.is_active : true
   );
+
+  const [brandDescription, setBrandDescription] = useState(initialData?.brand_description || "");
+  const [brandLogos, setBrandLogos] = useState<string[]>(initialData?.brand_logos || []);
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,6 +80,8 @@ export default function ProductForm({
         brand: brand || null,
         category: category || null,
         description: description || null,
+        brand_description: brandDescription || null,
+        brand_logos: brandLogos.length > 0 ? brandLogos : null,
         image_url: imageUrl,
         display_order: Number(displayOrder),
         is_active: isActive,
@@ -114,7 +120,7 @@ export default function ProductForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="e.g. Reinforcing Rebar Grade 60"
+              placeholder="e.g. Cements / TMT Bars"
               required
             />
           </div>
@@ -138,7 +144,7 @@ export default function ProductForm({
                 setSlug(e.target.value);
               }}
               className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="e.g. reinforcing-rebar-grade-60"
+              placeholder="e.g. cements"
               required
             />
           </div>
@@ -158,28 +164,55 @@ export default function ProductForm({
             </div>
             <div>
               <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                Brand
+                Brand Name
               </label>
               <input
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-                placeholder="e.g. TuffSteel"
+                placeholder="e.g. UltraTech / TATA"
               />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Description
+              Main Product Description
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              rows={4}
+              rows={3}
               className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="Provide technical specifications, dimensions, standard compliance..."
+              placeholder="Explore our comprehensive collection of top-notch options..."
+            />
+          </div>
+
+          {/* Top Brands Section Backend Option */}
+          <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600">
+              Top Brands Section Settings
+            </h4>
+
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                Top Brands Overview Description
+              </label>
+              <textarea
+                value={brandDescription}
+                onChange={(e) => setBrandDescription(e.target.value)}
+                rows={3}
+                className="w-full px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs"
+                placeholder="e.g. Explore our premium collection of TMT bars from top brands like Vizag, Bharathi, Minar..."
+              />
+            </div>
+
+            <MultiImageUpload
+              value={brandLogos}
+              onChange={setBrandLogos}
+              bucket="product-images"
+              label="Upload Top Brand Logos (Direct Upload)"
             />
           </div>
 

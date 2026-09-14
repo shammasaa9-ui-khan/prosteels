@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, User, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { Menu, User, Loader2, Home } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 interface AdminHeaderProps {
@@ -43,8 +44,16 @@ export default function AdminHeader({ onMenuToggle, title }: AdminHeaderProps) {
         </h1>
       </div>
 
-      {/* Admin User Info */}
+      {/* Admin User Info & Back to Home */}
       <div className="flex items-center gap-3">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition shadow-sm"
+        >
+          <Home className="w-3.5 h-3.5" />
+          <span>Back to Home</span>
+        </Link>
+
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
           <div className="w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center">
             <User className="w-3.5 h-3.5 text-black" />

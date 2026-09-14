@@ -52,9 +52,12 @@ export default function Hero({ slides }: HeroProps) {
       className="
         relative
         w-full
-        h-screen
+        min-h-[440px]
+        h-[75vh]
+        sm:h-screen
+        sm:min-h-[650px]
         overflow-hidden
-        bg-transparent
+        bg-black
       "
     >
       {/* ================= SLIDES ================= */}
@@ -69,59 +72,69 @@ export default function Hero({ slides }: HeroProps) {
               inset-0
               w-full
               h-full
-
               flex
-              items-center
-
-              bg-cover
-              bg-center
-              bg-no-repeat
-
+              items-end
+              sm:items-center
               transition-opacity
               duration-700
-
               ${
                 isActive
                   ? "opacity-100 z-10"
                   : "pointer-events-none opacity-0 z-0"
               }
             `}
-            style={{
-              backgroundImage: `
-                linear-gradient(
-                  90deg,
-                  rgba(10, 27, 32, 0.85),
-                  rgba(10, 27, 32, 0.45),
-                  rgba(10, 27, 32, 0.12)
-                ),
-                url("${slide.image_url}")
-              `,
-            }}
           >
+            {/* AMBIENT BLURRED FILL ON MOBILE (PREVENTS EMPTY BARS WHILE KEEPING IMAGE 100% UNCROPPED) */}
+            <img
+              src={slide.image_url}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover object-center blur-2xl opacity-40 scale-110 sm:hidden pointer-events-none"
+            />
+
+            {/* MAIN IMAGE - 100% FULL IMAGE SHOWN ON MOBILE (OBJECT-CONTAIN) WITHOUT CROPPING ANY PART */}
+            <img
+              src={slide.image_url}
+              alt={slide.title || "Hero Banner"}
+              className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center"
+            />
+
+            {/* DARK GRADIENT OVERLAY FOR TEXT CONTRAST */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/30 sm:bg-gradient-to-r sm:from-black/85 sm:via-black/45 sm:to-black/20" />
+
             {/* ================= CONTENT ================= */}
             <div
               className="
+                relative
+                z-10
                 mx-auto
                 w-full
                 max-w-7xl
-
-                px-6
+                px-5
+                sm:px-10
                 md:px-16
-
-                pt-24
-                md:pt-20
+                pt-20
+                pb-14
+                sm:pt-32
+                sm:pb-20
+                flex
+                flex-col
+                justify-end
+                sm:justify-center
               "
             >
-              {/* Subtitle */}
+              {/* Subtitle / Eyebrow */}
               {slide.subtitle && (
                 <p
                   className="
-                    mb-4
-                    text-xs
-                    font-bold
+                    mb-1.5
+                    sm:mb-4
+                    text-[10px]
+                    sm:text-xs
+                    font-extrabold
                     tracking-[0.22em]
                     uppercase
-                    text-red-200
+                    text-red-400
+                    drop-shadow-md
                   "
                 >
                   {slide.subtitle}
@@ -132,15 +145,15 @@ export default function Hero({ slides }: HeroProps) {
               <h1
                 className="
                   max-w-4xl
-
-                  text-5xl
+                  text-2xl
+                  xs:text-3xl
+                  sm:text-5xl
                   md:text-7xl
-
                   font-extrabold
-                  leading-[1.06]
+                  leading-tight
                   tracking-tight
-
                   text-white
+                  drop-shadow-lg
                 "
               >
                 {slide.title}
@@ -150,14 +163,17 @@ export default function Hero({ slides }: HeroProps) {
               {slide.description && (
                 <p
                   className="
-                    mt-6
+                    mt-2
+                    sm:mt-6
                     max-w-xl
-
-                    text-base
+                    text-xs
+                    sm:text-base
                     md:text-lg
-
-                    leading-7
+                    leading-relaxed
                     text-slate-200
+                    line-clamp-2
+                    sm:line-clamp-none
+                    drop-shadow-md
                   "
                 >
                   {slide.description}
@@ -166,34 +182,31 @@ export default function Hero({ slides }: HeroProps) {
 
               {/* Button */}
               {slide.button_text && (
-                <div className="pt-6">
+                <div className="pt-4 sm:pt-6">
                   <Link
                     href={slide.button_link || "#products"}
                     className="
                       group/btn
-
                       inline-flex
                       items-center
-                      gap-3
-
+                      gap-2
+                      sm:gap-3
                       rounded-xl
-
                       bg-red-600
-                      px-8
-                      py-4
-
-                      text-sm
+                      px-5
+                      py-3
+                      sm:px-8
+                      sm:py-4
+                      text-xs
+                      sm:text-sm
                       font-bold
                       tracking-wider
                       uppercase
                       text-white
-
                       shadow-lg
                       shadow-red-600/20
-
                       transition-all
                       duration-300
-
                       hover:bg-red-700
                     "
                   >
@@ -201,12 +214,12 @@ export default function Hero({ slides }: HeroProps) {
 
                     <ArrowRight
                       className="
-                        h-4
-                        w-4
-
+                        h-3.5
+                        w-3.5
+                        sm:h-4
+                        sm:w-4
                         transition-transform
                         duration-300
-
                         group-hover/btn:translate-x-1
                       "
                     />

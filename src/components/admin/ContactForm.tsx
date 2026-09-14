@@ -1,249 +1,352 @@
-"use client";
+/* eslint-disable react-hooks/set-state-in-effect */
+// "use client";
 
-import React, { useState } from "react";
-import { Loader2, Save } from "lucide-react";
-import { ContactSettings } from "@/types/database";
+import React, { useEffect, useState } from "react";
+import {
+  Phone,
+  MessageSquare,
+  Mail,
+  MapPin,
+  Clock,
+  Save,
+  Loader2,
+  ExternalLink,
+  Trash2,
+  X,
+} from "lucide-react";
+
+import { ContactBranch } from "@/types/database";
 
 interface ContactFormProps {
-  initialData: ContactSettings;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onSubmit: (data: any) => Promise<void>;
+  initialData: ContactBranch;
+  onSubmit: (data: ContactBranch) => Promise<void>;
+  onDelete?: (data: ContactBranch) => Promise<void>;
+  onCancel?: () => void;
+  formTitle?: string;
 }
 
-export default function ContactForm({ initialData, onSubmit }: ContactFormProps) {
-  const [phone, setPhone] = useState(initialData.phone || "");
-  const [whatsapp, setWhatsapp] = useState(initialData.whatsapp || "");
-  const [email, setEmail] = useState(initialData.email || "");
-  const [address, setAddress] = useState(initialData.address || "");
-  const [mapUrl, setMapUrl] = useState(initialData.map_url || "");
-  const [workingHours, setWorkingHours] = useState(initialData.working_hours || "");
-  const [description, setDescription] = useState(initialData.description || "");
-  const [instagramUrl, setInstagramUrl] = useState(initialData.instagram_url || "");
-  const [facebookUrl, setFacebookUrl] = useState(initialData.facebook_url || "");
-  const [youtubeUrl, setYoutubeUrl] = useState(initialData.youtube_url || "");
-  const [linkedinUrl, setLinkedinUrl] = useState(initialData.linkedin_url || "");
+export default function ContactForm({
+  initialData,
+  onSubmit,
+  onDelete,
+  onCancel,
+  formTitle,
+}: ContactFormProps) {
+  const [formData, setFormData] =
+    useState<ContactBranch>(initialData);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setStatusMsg(null);
+  useEffect(() => {
+    setFormData(initialData);
+  }, [initialData]);
+
+  const handleChange = (
+    field: keyof ContactBranch,
+    value: string
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+
+    setSuccess(false);
+    setError(null);
+  };
+
+  const handleSubmit = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    setIsSaving(true);
+    setSuccess(false);
+    setError(null);
 
     try {
-      await onSubmit({
-        phone: phone || null,
-        whatsapp: whatsapp || null,
-        email: email || null,
-        address: address || null,
-        map_url: mapUrl || null,
-        working_hours: workingHours || null,
-        description: description || null,
-        instagram_url: instagramUrl || null,
-        facebook_url: facebookUrl || null,
-        youtube_url: youtubeUrl || null,
-        linkedin_url: linkedinUrl || null,
-      });
-      setStatusMsg({ type: "success", text: "Contact settings saved successfully." });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      console.error("Contact Form error:", err);
-      setStatusMsg({ type: "error", text: err.message || "Failed to update contact settings." });
+      await onSubmit(formData);
+
+      setSuccess(true);
+    } catch (err: unknown) {
+      console.error("Save branch error:", err);
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to save branch details."
+      );
     } finally {
-      setIsLoading(false);
+      setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!onDelete) return;
+
+    setIsDeleting(true);
+    setError(null);
+
+    try {
+      await onDelete(formData);
+    } catch (err: unknown) {
+      console.error("Delete branch error:", err);
+      setError(
+        err instanceof Error ? err.message : "Failed to delete branch."
+      );
+      setIsDeleting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 shadow-xs space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-zinc-150 dark:border-zinc-800">
-        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-          Update Contact Info & Settings
-        </h3>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex items-center gap-2 px-5 py-2 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-black font-semibold rounded-lg text-sm transition shadow-md shadow-amber-500/10 disabled:opacity-50"
-        >
-          {isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <Save className="w-4 h-4" />
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-lg shadow-black/20"
+    >
+      {/* HEADER */}
+      <div className="mb-6 flex items-center justify-between border-b border-zinc-800 pb-5">
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-500">
+            {formTitle || `Branch ${formData.branch_order}`}
+          </p>
+
+          <h2 className="text-2xl font-bold text-white">
+            {formData.branch_name ||
+              `Branch ${formData.branch_order}`}
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {onDelete && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              disabled={isDeleting || isSaving}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-red-900/50 bg-red-950/30 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-900/40 hover:text-red-300 transition disabled:opacity-50"
+            >
+              {isDeleting ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Trash2 className="h-3.5 w-3.5" />
+              )}
+              Delete
+            </button>
           )}
-          Save Changes
-        </button>
+
+          {onCancel ? (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          ) : (
+            <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-amber-500">
+              <MapPin className="h-5 w-5" />
+            </div>
+          )}
+        </div>
       </div>
 
-      {statusMsg && (
-        <div
-          className={`p-4 border rounded-lg text-sm font-medium ${
-            statusMsg.type === "success"
-              ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-400"
-              : "bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400"
-          }`}
-        >
-          {statusMsg.text}
+      {/* FORM */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {/* Branch Name */}
+        <div className="md:col-span-2">
+          <label className="mb-2 block text-sm font-semibold text-zinc-300">
+            Branch Name
+          </label>
+
+          <input
+            type="text"
+            value={formData.branch_name}
+            onChange={(e) =>
+              handleChange(
+                "branch_name",
+                e.target.value
+              )
+            }
+            placeholder="Enter branch name"
+            required
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+
+        {/* Phone */}
+        <div>
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <Phone className="h-4 w-4 text-amber-500" />
+            Phone Number
+          </label>
+
+          <input
+            type="text"
+            value={formData.phone}
+            onChange={(e) =>
+              handleChange(
+                "phone",
+                e.target.value
+              )
+            }
+            placeholder="+91 XXXXX XXXXX"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+
+        {/* WhatsApp */}
+        <div>
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <MessageSquare className="h-4 w-4 text-emerald-500" />
+            WhatsApp Number
+          </label>
+
+          <input
+            type="text"
+            value={formData.whatsapp}
+            onChange={(e) =>
+              handleChange(
+                "whatsapp",
+                e.target.value
+              )
+            }
+            placeholder="+91 XXXXX XXXXX"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-emerald-500"
+          />
+        </div>
+
+        {/* Email */}
+        <div>
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <Mail className="h-4 w-4 text-amber-500" />
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) =>
+              handleChange(
+                "email",
+                e.target.value
+              )
+            }
+            placeholder="branch@example.com"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+
+        {/* Working Hours */}
+        <div>
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <Clock className="h-4 w-4 text-amber-500" />
+            Working Hours
+          </label>
+
+          <input
+            type="text"
+            value={formData.working_hours}
+            onChange={(e) =>
+              handleChange(
+                "working_hours",
+                e.target.value
+              )
+            }
+            placeholder="Mon - Sat: 8:00 AM - 6:00 PM"
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+
+        {/* Address */}
+        <div className="md:col-span-2">
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <MapPin className="h-4 w-4 text-amber-500" />
+            Location / Address
+          </label>
+
+          <textarea
+            value={formData.address}
+            onChange={(e) =>
+              handleChange(
+                "address",
+                e.target.value
+              )
+            }
+            placeholder="Enter complete branch address"
+            rows={3}
+            className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+
+        {/* Google Maps */}
+        <div className="md:col-span-2">
+          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <ExternalLink className="h-4 w-4 text-amber-500" />
+            Google Maps URL
+          </label>
+
+          <input
+            type="url"
+            value={formData.map_url}
+            onChange={(e) =>
+              handleChange(
+                "map_url",
+                e.target.value
+              )
+            }
+            placeholder="https://maps.google.com/..."
+            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white outline-none placeholder:text-zinc-600 focus:border-amber-500"
+          />
+        </div>
+      </div>
+
+      {/* ERROR */}
+      {error && (
+        <div className="mt-5 rounded-xl border border-red-900/50 bg-red-950/20 px-4 py-3 text-sm font-medium text-red-400">
+          {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Core Settings */}
-        <div className="space-y-4">
-          <h4 className="text-sm font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
-            Contact Information
-          </h4>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Phone Number
-            </label>
-            <input
-              type="text"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="+1 (555) 123-4567"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              WhatsApp Link/Number
-            </label>
-            <input
-              type="text"
-              value={whatsapp}
-              onChange={(e) => setWhatsapp(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="e.g. +15551234567 or https://wa.me/..."
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Email Address
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="info@prosteels.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Street Address
-            </label>
-            <input
-              type="text"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="123 Steel Works Rd, Industrial Zone"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Google Maps URL
-            </label>
-            <input
-              type="url"
-              value={mapUrl}
-              onChange={(e) => setMapUrl(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="https://maps.google.com/..."
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Working Hours
-            </label>
-            <input
-              type="text"
-              value={workingHours}
-              onChange={(e) => setWorkingHours(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="Mon - Fri: 8:00 AM - 5:00 PM"
-            />
-          </div>
+      {/* SUCCESS */}
+      {success && (
+        <div className="mt-5 rounded-xl border border-emerald-900/50 bg-emerald-950/20 px-4 py-3 text-sm font-medium text-emerald-400">
+          {formData.branch_name ||
+            `Branch ${formData.branch_order}`}{" "}
+          saved successfully.
         </div>
+      )}
 
-        {/* Description & Social Media */}
-        <div className="space-y-4">
-          <h4 className="text-sm font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wider">
-            About & Social Links
-          </h4>
+      {/* SAVE / CANCEL */}
+      <div className="mt-6 flex items-center justify-end gap-3">
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={isSaving || isDeleting}
+            className="rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm font-semibold text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+          >
+            Cancel
+          </button>
+        )}
 
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Brief About / Description
-            </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={3}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="Brief summary of the company for footer/about sections."
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Instagram Link
-            </label>
-            <input
-              type="url"
-              value={instagramUrl}
-              onChange={(e) => setInstagramUrl(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="https://instagram.com/prosteels"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              Facebook Link
-            </label>
-            <input
-              type="url"
-              value={facebookUrl}
-              onChange={(e) => setFacebookUrl(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="https://facebook.com/prosteels"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              YouTube Link
-            </label>
-            <input
-              type="url"
-              value={youtubeUrl}
-              onChange={(e) => setYoutubeUrl(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="https://youtube.com/c/prosteels"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              LinkedIn Link
-            </label>
-            <input
-              type="url"
-              value={linkedinUrl}
-              onChange={(e) => setLinkedinUrl(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
-              placeholder="https://linkedin.com/company/prosteels"
-            />
-          </div>
-        </div>
+        <button
+          type="submit"
+          disabled={isSaving || isDeleting}
+          className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-black transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSaving ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Saving...
+            </>
+          ) : (
+            <>
+              <Save className="h-4 w-4" />
+              Save Branch
+            </>
+          )}
+        </button>
       </div>
     </form>
   );

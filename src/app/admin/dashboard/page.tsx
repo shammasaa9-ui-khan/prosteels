@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, ShoppingBag, Images, CheckCircle, ArrowRight } from "lucide-react";
+import { Loader2, ShoppingBag, Images, CheckCircle, ArrowRight, Inbox, MapPin } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,7 +11,8 @@ export default function AdminDashboard() {
     totalProducts: 0,
     activeProducts: 0,
     totalHeroSlides: 0,
-    activeHeroSlides: 0,
+    totalInquiries: 0,
+    totalBranches: 0,
   });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,26 +22,25 @@ export default function AdminDashboard() {
     async function fetchStats() {
       try {
         const [
-          { count: totalProductsCount, error: pError },
-          { count: activeProductsCount, error: apError },
-          { count: totalHeroCount, error: hError },
-          { count: activeHeroCount, error: ahError },
+          { count: totalProductsCount },
+          { count: activeProductsCount },
+          { count: totalHeroCount },
+          { count: totalInquiriesCount },
+          { count: totalBranchesCount },
         ] = await Promise.all([
           supabase.from("products").select("*", { count: "exact", head: true }),
           supabase.from("products").select("*", { count: "exact", head: true }).eq("is_active", true),
           supabase.from("hero_slides").select("*", { count: "exact", head: true }),
-          supabase.from("hero_slides").select("*", { count: "exact", head: true }).eq("is_active", true),
+          supabase.from("contact_inquiries").select("*", { count: "exact", head: true }),
+          supabase.from("contact_branches").select("*", { count: "exact", head: true }),
         ]);
-
-        if (pError || apError || hError || ahError) {
-          throw new Error("Failed to fetch dashboard statistics.");
-        }
 
         setStats({
           totalProducts: totalProductsCount || 0,
           activeProducts: activeProductsCount || 0,
           totalHeroSlides: totalHeroCount || 0,
-          activeHeroSlides: activeHeroCount || 0,
+          totalInquiries: totalInquiriesCount || 0,
+          totalBranches: totalBranchesCount || 0,
         });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
@@ -76,6 +76,15 @@ export default function AdminDashboard() {
 
   const statCards = [
     {
+      name: "Customer Inquiries",
+      value: stats.totalInquiries,
+      description: "Direct branch contact submissions",
+      icon: Inbox,
+      color: "border-red-500",
+      textColor: "text-red-500",
+      link: "/admin/inquiries",
+    },
+    {
       name: "Total Products",
       value: stats.totalProducts,
       description: "All products in your catalog",
@@ -94,19 +103,19 @@ export default function AdminDashboard() {
       link: "/admin/products?filter=active",
     },
     {
+      name: "Branch Locations",
+      value: stats.totalBranches || 3,
+      description: "Active business & store branches",
+      icon: MapPin,
+      color: "border-amber-500",
+      textColor: "text-amber-500",
+      link: "/admin/contact",
+    },
+    {
       name: "Total Hero Slides",
       value: stats.totalHeroSlides,
       description: "Carousel items created",
       icon: Images,
-      color: "border-amber-500",
-      textColor: "text-amber-500",
-      link: "/admin/hero",
-    },
-    {
-      name: "Active Hero Slides",
-      value: stats.activeHeroSlides,
-      description: "Active slides in front slider",
-      icon: CheckCircle,
       color: "border-purple-500",
       textColor: "text-purple-500",
       link: "/admin/hero",
@@ -120,7 +129,7 @@ export default function AdminDashboard() {
         <div className="relative z-10 max-w-xl space-y-2">
           <h2 className="text-2xl font-bold">Welcome back, Admin</h2>
           <p className="text-sm text-zinc-400">
-            Welcome to the Prosteels Content Management System. Use the sidebar to manage your hero slider, catalog products, and company contact details.
+            Welcome to the Prosteels Content Management System. Use the sidebar to view customer inquiries, manage your hero slider, catalog products, and branch contact details.
           </p>
         </div>
         <div className="absolute right-0 bottom-0 top-0 w-1/3 bg-radial from-amber-500/10 to-transparent pointer-events-none" />

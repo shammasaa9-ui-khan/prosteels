@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useMemo, useState } from "react";
@@ -6,11 +7,9 @@ import Link from "next/link";
 import {
   Search,
   Filter,
-  Layers,
-  ArrowRight,
-  X,
-  MessageSquare,
-  CheckCircle2,
+  Building2,
+  RotateCcw,
+  Tag,
 } from "lucide-react";
 import { Product } from "@/types/database";
 
@@ -24,20 +23,22 @@ export default function ProductsSection({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  // Unique categories and brands
+  /* =========================================================
+     UNIQUE CATEGORIES & BRANDS
+  ========================================================= */
+
   const { categories, brands } = useMemo(() => {
     const cats = new Set<string>();
     const brs = new Set<string>();
 
     products.forEach((product) => {
-      if (product.category) {
-        cats.add(product.category);
+      if (product.category?.trim()) {
+        cats.add(product.category.trim());
       }
 
-      if (product.brand) {
-        brs.add(product.brand);
+      if (product.brand?.trim()) {
+        brs.add(product.brand.trim());
       }
     });
 
@@ -47,7 +48,10 @@ export default function ProductsSection({
     };
   }, [products]);
 
-  // Filter products
+  /* =========================================================
+     FILTER PRODUCTS
+  ========================================================= */
+
   const filteredProducts = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
 
@@ -85,287 +89,422 @@ export default function ProductsSection({
     selectedBrand,
   ]);
 
+  /* =========================================================
+     ACTIVE FILTERS
+  ========================================================= */
+
+  const hasActiveFilters =
+    Boolean(searchQuery) ||
+    Boolean(selectedCategory) ||
+    Boolean(selectedBrand);
+
+  const clearFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("");
+    setSelectedBrand("");
+  };
+
   return (
     <section
       id="products"
-      className="relative bg-white pt-28 sm:pt-32 pb-24"
+      className="relative bg-white py-24 text-zinc-900 sm:py-28"
     >
-      {/* Subtle Background */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-zinc-50/80 via-white to-white" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-      <div className="relative z-10 mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+        {/* =====================================================
+            HEADER
+        ===================================================== */}
 
-        {/* =========================
-            SECTION HEADER
-        ========================== */}
-        <div className="mx-auto max-w-3xl space-y-4 text-center">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-600">
-            <Layers className="h-3.5 w-3.5" />
-            Inventory Catalog
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+            <Building2 className="h-3.5 w-3.5" />
+            Premium Building Materials
           </div>
 
-          {/* Heading */}
-          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl">
-            Our Premium Products
-          </h2>
+          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl md:text-5xl">
+            Quality Products
+          </h1>
 
-          {/* Description */}
-          <p className="text-base leading-relaxed text-zinc-600">
-            Explore our comprehensive range of high-performance
-            steel and structural components, meticulously crafted
-            to support modern construction projects.
-          </p>
+         
+
         </div>
 
-        {/* =========================
-            CATALOG TOOLBAR
-        ========================== */}
-        <div className="mx-auto flex max-w-2xl flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3 shadow-md shadow-zinc-200/30 backdrop-blur-xl sm:p-4 md:flex-row">
+        {/* =====================================================
+            AVAILABLE BRANDS
+        ===================================================== */}
 
-          {/* Search */}
-          <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+        {brands.length > 0 && (
+          <div className="mb-8 rounded-2xl border border-zinc-200 bg-zinc-50/60 p-6">
+
+            <div className="mb-4 flex flex-col gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+
+              <div>
+                <h3 className="flex items-center gap-2 text-base font-bold text-zinc-900">
+                  <Tag className="h-4 w-4 text-amber-600" />
+                  Available Brands
+                </h3>
+
+                <p className="mt-1 text-xs text-zinc-500">
+                  Trusted brands for quality and reliable building solutions.
+                </p>
+              </div>
+
+              {selectedBrand && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedBrand("")}
+                  className="text-xs font-bold text-amber-600 transition hover:text-amber-700"
+                >
+                  Show All Brands
+                </button>
+              )}
+
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+
+              {brands.map((brand) => {
+                const isSelected =
+                  selectedBrand === brand;
+
+                return (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() =>
+                      setSelectedBrand(
+                        isSelected ? "" : brand
+                      )
+                    }
+                    className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all duration-200 sm:text-sm ${
+                      isSelected
+                        ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
+                        : "border-zinc-200 bg-white text-zinc-800 hover:border-amber-500/60 hover:text-amber-700"
+                    }`}
+                  >
+                    {brand}
+                  </button>
+                );
+              })}
+
+            </div>
+
+          </div>
+        )}
+
+        {/* =====================================================
+            CATEGORY FILTER
+        ===================================================== */}
+
+        {categories.length > 0 && (
+          <div className="mb-8 flex flex-wrap justify-center gap-2">
+
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("")}
+              className={`rounded-lg border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                selectedCategory === ""
+                  ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
+                  : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-900"
+              }`}
+            >
+              All Products
+            </button>
+
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() =>
+                  setSelectedCategory(category)
+                }
+                className={`rounded-lg border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  selectedCategory === category
+                    ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
+                    : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-900"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+
+          </div>
+        )}
+
+        {/* =====================================================
+            SEARCH + BRAND FILTER
+        ===================================================== */}
+
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm sm:flex-row">
+
+          {/* SEARCH */}
+
+          <div className="relative w-full sm:max-w-md">
+
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
 
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder="Search products by title, type, category..."
               value={searchQuery}
               onChange={(e) =>
                 setSearchQuery(e.target.value)
               }
-              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-1.5 pl-9 pr-3 text-sm text-zinc-900 placeholder-zinc-400 transition focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
             />
+
           </div>
 
-          {/* Category */}
-          {categories.length > 0 && (
-            <div className="flex w-full items-center gap-2 md:w-auto">
-              <Filter className="h-4 w-4 shrink-0 text-zinc-400" />
+          {/* FILTER */}
 
-              <select
-                value={selectedCategory}
-                onChange={(e) =>
-                  setSelectedCategory(e.target.value)
-                }
-                className="w-full cursor-pointer rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-900 transition focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 md:w-40"
-              >
-                <option value="">
-                  All Categories
-                </option>
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
 
-                {categories.map((category) => (
-                  <option
-                    key={category}
-                    value={category}
-                  >
-                    {category}
+            {brands.length > 0 && (
+              <div className="flex items-center gap-2">
+
+                <Filter className="h-4 w-4 shrink-0 text-zinc-400" />
+
+                <select
+                  value={selectedBrand}
+                  onChange={(e) =>
+                    setSelectedBrand(e.target.value)
+                  }
+                  className="cursor-pointer rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-800 outline-none transition focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                >
+                  <option value="">
+                    All Brands
                   </option>
-                ))}
-              </select>
-            </div>
-          )}
 
-          {/* Brand */}
-          {brands.length > 0 && (
-            <div className="flex w-full items-center gap-2 md:w-auto">
-              <Filter className="h-4 w-4 shrink-0 text-zinc-400" />
+                  {brands.map((brand) => (
+                    <option
+                      key={brand}
+                      value={brand}
+                    >
+                      {brand}
+                    </option>
+                  ))}
+                </select>
 
-              <select
-                value={selectedBrand}
-                onChange={(e) =>
-                  setSelectedBrand(e.target.value)
-                }
-                className="w-full cursor-pointer rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-900 transition focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 md:w-40"
+              </div>
+            )}
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center gap-1 text-xs font-bold text-amber-600 transition hover:text-amber-700"
               >
-                <option value="">
-                  All Brands
-                </option>
+                <RotateCcw className="h-3.5 w-3.5" />
+                Clear
+              </button>
+            )}
 
-                {brands.map((brand) => (
-                  <option
-                    key={brand}
-                    value={brand}
-                  >
-                    {brand}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          </div>
+
         </div>
 
-        {/* =========================
-            RESULTS COUNT
-        ========================== */}
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-zinc-500">
-            Showing{" "}
-            <span className="font-bold text-zinc-900">
-              {filteredProducts.length}
-            </span>{" "}
-            {filteredProducts.length === 1
-              ? "product"
-              : "products"}
-          </p>
+        {/* =====================================================
+            RESULT COUNT
+        ===================================================== */}
 
-          {(searchQuery ||
-            selectedCategory ||
-            selectedBrand) && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setSelectedCategory("");
-                setSelectedBrand("");
-              }}
-              className="text-sm font-semibold text-amber-600 transition hover:text-amber-700"
-            >
-              Clear Filters
-            </button>
-          )}
+        <div className="mb-6 text-xs font-medium text-zinc-500 sm:text-sm">
+
+          Showing{" "}
+          <span className="font-bold text-zinc-900">
+            {filteredProducts.length}
+          </span>{" "}
+          {filteredProducts.length === 1
+            ? "catalog item"
+            : "catalog items"}
+
         </div>
 
-        {/* =========================
-            PRODUCTS GRID
-        ========================== */}
+        {/* =====================================================
+            PRODUCT GRID
+        ===================================================== */}
+
         {filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-300 bg-zinc-50 py-20 text-center">
 
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-zinc-100">
-              <Search className="h-6 w-6 text-zinc-400" />
+          /* EMPTY STATE */
+
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 px-4 py-16 text-center">
+
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100 text-zinc-400">
+              <Search className="h-5 w-5" />
             </div>
 
-            <p className="text-lg font-bold text-zinc-900">
-              No products match your search
+            <h3 className="text-lg font-bold text-zinc-900">
+              No Products Found
+            </h3>
+
+            <p className="mt-1 max-w-sm text-sm text-zinc-500">
+              Try adjusting your search query or clearing
+              the category and brand filters.
             </p>
 
-            <p className="mt-1 text-sm text-zinc-500">
-              Try revising your query or clearing the
-              selected filters.
-            </p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="mt-4 rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-amber-600"
+              >
+                Clear All Filters
+              </button>
+            )}
+
           </div>
+
         ) : (
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+          /* ===================================================
+             IMAGE STYLE PRODUCT CARDS
+          =================================================== */
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
             {filteredProducts.map((product) => (
-              <div
-                key={product.id}
-                onClick={() => setSelectedProduct(product)}
-                className="group cursor-pointer flex flex-col justify-between overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1"
-              >
-                {/* Product Image */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100">
-                  <Image
-                    src={product.image_url}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
 
-                {/* Content Details */}
-                <div className="flex flex-1 flex-col space-y-3 pt-5">
-                  {/* Title (Bold Red) */}
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-red-600 group-hover:text-red-700 transition-colors">
+              <Link
+                key={product.id}
+                href={`/product/${product.slug || product.id}`}
+                className="
+                  group
+                  relative
+                  block
+                  aspect-[4/5]
+                  overflow-hidden
+                  rounded-2xl
+                  bg-zinc-900
+                  shadow-sm
+                  transition-all
+                  duration-500
+                  hover:-translate-y-1
+                  hover:shadow-xl
+                "
+              >
+
+                {/* ==========================================
+                    PRODUCT IMAGE
+                ========================================== */}
+
+                <Image
+                  src={product.image_url}
+                  alt={product.name}
+                  fill
+                  sizes="
+                    (max-width: 640px) 100vw,
+                    (max-width: 1024px) 50vw,
+                    (max-width: 1280px) 33vw,
+                    25vw
+                  "
+                  className="
+                    object-cover
+                    transition-transform
+                    duration-700
+                    ease-out
+                    group-hover:scale-105
+                  "
+                />
+
+                {/* ==========================================
+                    DARK GRADIENT
+                ========================================== */}
+
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    bg-gradient-to-t
+                    from-black
+                    via-black/55
+                    via-45%
+                    to-black/5
+                  "
+                />
+
+                {/* ==========================================
+                    SUBTLE HOVER OVERLAY
+                ========================================== */}
+
+                <div
+                  className="
+                    absolute
+                    inset-0
+                    bg-black/0
+                    transition-all
+                    duration-500
+                    group-hover:bg-black/10
+                  "
+                />
+
+                {/* ==========================================
+                    CONTENT
+                ========================================== */}
+
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+
+                  {/* CATEGORY */}
+
+                  {product.category && (
+                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">
+                      {product.category}
+                    </p>
+                  )}
+
+                  {/* PRODUCT NAME */}
+
+                  <h3
+                    className="
+                      max-w-[95%]
+                      text-2xl
+                      font-extrabold
+                      leading-[1.05]
+                      tracking-tight
+                      text-white
+                      sm:text-[26px]
+                    "
+                  >
                     {product.name}
                   </h3>
 
-                  {/* Description */}
+                  {/* DESCRIPTION */}
+
                   {product.description && (
-                    <p className="text-sm sm:text-base leading-relaxed text-zinc-600 line-clamp-4">
-                      {product.description}
+                    <p
+                      className="
+                        mt-3
+                        line-clamp-2
+                        max-w-[95%]
+                        text-xs
+                        leading-relaxed
+                        text-white/75
+                        sm:text-sm
+                      "
+                    >
+                      {/* {product.description} */}
                     </p>
                   )}
+
+                  {/* BRAND */}
+
+                  {product.brand && (
+                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">
+                      {product.brand}
+                    </p>
+                  )}
+
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
 
-      {/* =========================
-          PRODUCT DETAILS MODAL
-      ========================== */}
-      {selectedProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-all"
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-zinc-200 p-6 sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setSelectedProduct(null)}
-              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900 transition-colors"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            {/* Modal Image */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100 mb-6">
-              <Image
-                src={selectedProduct.image_url}
-                alt={selectedProduct.name}
-                fill
-                className="object-cover"
-              />
-            </div>
-
-            {/* Category / Brand Tags */}
-            <div className="flex flex-wrap gap-2 mb-3">
-              {selectedProduct.category && (
-                <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-600 border border-amber-500/20">
-                  {selectedProduct.category}
-                </span>
-              )}
-              {selectedProduct.brand && (
-                <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-700 border border-zinc-200">
-                  {selectedProduct.brand}
-                </span>
-              )}
-            </div>
-
-            {/* Modal Title (Red Bold) */}
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-red-600 tracking-tight mb-4">
-              {selectedProduct.name}
-            </h2>
-
-            {/* Full Description */}
-            {selectedProduct.description && (
-              <p className="text-base sm:text-lg leading-relaxed text-zinc-700 whitespace-pre-line mb-8">
-                {selectedProduct.description}
-              </p>
-            )}
-
-            {/* Modal CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-zinc-100">
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/30 hover:bg-red-700 transition-all"
-              >
-                Inquire & Get Quote
-                <ArrowRight className="h-4 w-4" />
               </Link>
 
-              <a
-                href="https://wa.me/?text=Hi,%20I'm%20interested%20in%20learning%20more%20about%20Prosteels%20products."
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-6 py-3.5 text-sm font-bold text-zinc-800 hover:bg-zinc-100 transition-all"
-              >
-                <MessageSquare className="h-4 w-4 text-emerald-600" />
-                WhatsApp Us
-              </a>
-            </div>
+            ))}
+
           </div>
-        </div>
-      )}
+
+        )}
+
+      </div>
     </section>
   );
 }

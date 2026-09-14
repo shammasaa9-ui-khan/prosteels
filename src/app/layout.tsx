@@ -1,11 +1,9 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-import Navbar from "@/components/home/header";
-import ProsteelsChatbot from "@/components/home/chatbot";
-import WhatsAppButton from "@/components/home/whatsAppButton";
-// import WhatsAppButton from "@/components/home/WhatsAppButton";
+import ConditionalHeaderFooter from "@/components/layout/ConditionalHeaderFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Prosteels",
-  description: "Prosteels - Steel Solutions",
+  description:
+    "Prosteels - Premium Steel and Building Material Solutions",
 };
 
 export default function RootLayout({
@@ -32,21 +31,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen">
-
-        {/* Navbar */}
-        <Navbar />
-
-        {/* Website Pages */}
-        {children}
-
-        {/* Chatbot */}
-        <ProsteelsChatbot />
-
-        {/* WhatsApp */}
-        <WhatsAppButton />
-
+      <body className="min-h-screen bg-white antialiased">
+        <ConditionalHeaderFooter>{children}</ConditionalHeaderFooter>
       </body>
     </html>
   );
 }
+

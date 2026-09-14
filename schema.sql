@@ -184,3 +184,40 @@ CREATE POLICY "Allow admin full access to images"
     TO authenticated
     USING (bucket_id IN ('hero-images', 'product-images'))
     WITH CHECK (bucket_id IN ('hero-images', 'product-images'));
+
+
+-- =========================================================================
+-- 5. CONTACT INQUIRIES TABLE
+-- =========================================================================
+CREATE TABLE IF NOT EXISTS public.contact_inquiries (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    email TEXT,
+    branch TEXT NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+);
+
+-- Enable RLS
+ALTER TABLE public.contact_inquiries ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+DROP POLICY IF EXISTS "Allow public to insert contact inquiries" ON public.contact_inquiries;
+CREATE POLICY "Allow public to insert contact inquiries" 
+    ON public.contact_inquiries 
+    FOR INSERT 
+    WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "Allow public and admin read contact inquiries" ON public.contact_inquiries;
+CREATE POLICY "Allow public and admin read contact inquiries" 
+    ON public.contact_inquiries 
+    FOR SELECT 
+    USING (TRUE);
+
+DROP POLICY IF EXISTS "Allow public and admin delete contact inquiries" ON public.contact_inquiries;
+CREATE POLICY "Allow public and admin delete contact inquiries" 
+    ON public.contact_inquiries 
+    FOR DELETE 
+    USING (TRUE);
+
