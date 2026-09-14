@@ -25,9 +25,8 @@ export default function Home() {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [isLoading, setIsLoading] = useState(true);
 
-  const supabase = createClient();
-
   useEffect(() => {
+    const supabase = createClient();
     async function fetchData() {
       try {
         const [
@@ -45,7 +44,9 @@ export default function Home() {
             .limit(1)
             .maybeSingle(),
         ]);
-        setSlides(slidesData || []);
+        if (slidesData && slidesData.length > 0) {
+          setSlides(slidesData);
+        }
         setContact(contactData);
       } catch (error) {
         console.error("Error loading frontend data:", error);
@@ -54,7 +55,7 @@ export default function Home() {
       }
     }
     fetchData();
-  }, [supabase]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans flex flex-col selection:bg-amber-500 selection:text-black">

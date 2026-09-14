@@ -84,16 +84,16 @@ export default function Hero({ slides }: HeroProps) {
               }
             `}
           >
-            {/* AMBIENT BLURRED FILL ON MOBILE (PREVENTS EMPTY BARS WHILE KEEPING IMAGE 100% UNCROPPED) */}
+            {/* AMBIENT BLURRED FILL ON MOBILE */}
             <img
-              src={slide.image_url}
+              src={slide.image_url || "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"}
               alt=""
               className="absolute inset-0 w-full h-full object-cover object-center blur-2xl opacity-40 scale-110 sm:hidden pointer-events-none"
             />
 
-            {/* MAIN IMAGE - 100% FULL IMAGE SHOWN ON MOBILE (OBJECT-CONTAIN) WITHOUT CROPPING ANY PART */}
+            {/* MAIN IMAGE */}
             <img
-              src={slide.image_url}
+              src={slide.image_url || "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"}
               alt={slide.title || "Hero Banner"}
               className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center"
             />
