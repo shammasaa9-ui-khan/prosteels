@@ -9,8 +9,10 @@ export async function proxy(request: NextRequest) {
   });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder-url.supabase.co",
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key",
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      "https://evdrraxwnedkvhflljfp.supabase.co",
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      "sb_publishable_j6lz3qChShJvY-gMnvkT2Q_5bArLN6g",
     {
       cookies: {
         getAll() {
@@ -42,12 +44,12 @@ export async function proxy(request: NextRequest) {
     if (url.pathname === "/admin/login") {
       if (user) {
         url.pathname = "/admin/dashboard";
-        return NextResponse.redirect(url);
+        return NextResponse.redirect(url, { headers: response.headers });
       }
     } else {
       if (!user) {
         url.pathname = "/admin/login";
-        return NextResponse.redirect(url);
+        return NextResponse.redirect(url, { headers: response.headers });
       }
     }
   }
