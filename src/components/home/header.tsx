@@ -404,7 +404,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { navItems } from "@/data/navData";
+import { navItems } from "@/Data/navData";
 
 const navContainer = {
   hidden: {},
