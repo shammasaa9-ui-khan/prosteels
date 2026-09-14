@@ -32,20 +32,16 @@ export default function AdminLogin() {
       });
 
       if (loginError) {
-        throw loginError;
+        setError(loginError.message || "Invalid login credentials.");
+        setIsLoading(false);
+        return;
       }
 
       router.push("/admin/dashboard");
       router.refresh();
     } catch (err: any) {
       console.error("Login error:", err);
-      if (err?.message === "Failed to fetch") {
-        setError(
-          "Connection failed (Failed to fetch). Please check that NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local (or Vercel) is your project's JWT 'anon' key (starts with eyJ...)."
-        );
-      } else {
-        setError(err?.message || "Invalid login credentials.");
-      }
+      setError(err?.message || "Invalid login credentials.");
     } finally {
       setIsLoading(false);
     }
