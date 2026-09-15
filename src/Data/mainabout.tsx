@@ -485,13 +485,13 @@ export const aboutData = {
   cta: {
     eyebrow: "WORK WITH PROSTEELS",
 
-    title: "Have a Steel Requirement?",
+    title: "Have a Requirement?",
 
     description:
       "Tell us what you need. Our team can help you find the right steel and building material solution for your project.",
 
     primaryButton: "Get a Quote",
 
-    secondaryButton: "Contact ProSteels",
+    secondaryButton: "Contact PROSTEELS",
   },
 };

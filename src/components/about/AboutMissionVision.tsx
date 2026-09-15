@@ -64,7 +64,7 @@ export default function MissionVision() {
             }}
             className="
               relative
-              pb-14
+              pb-6
               lg:border-r
               lg:border-white/[0.10]
               lg:pb-5
@@ -72,7 +72,7 @@ export default function MissionVision() {
             "
           >
             {/* Mission Label */}
-            <div className="mb-8 flex items-center gap-4">
+            <div className="mb-6 flex items-center gap-4 lg:mb-8">
               <span className="block h-[2px] w-10 bg-red-500" />
 
               <span className="text-[12px] font-semibold tracking-[0.38em] text-red-500 sm:text-sm">
@@ -101,20 +101,21 @@ export default function MissionVision() {
             {/* Mission Description */}
             <p
               className="
-                mt-7
+                mt-5
                 max-w-[620px]
                 text-[15px]
                 font-normal
                 leading-[1.85]
                 text-neutral-400
                 sm:text-[16px]
+                lg:mt-7
               "
             >
               {mission.description}
             </p>
 
             {/* Mission Bottom Accent */}
-            <div className="mt-10 h-[3px] w-[70px] bg-red-500" />
+            <div className="hidden lg:block mt-10 h-[3px] w-[70px] bg-red-500" />
           </motion.div>
 
           {/* ================= VISION ================= */}
@@ -129,13 +130,13 @@ export default function MissionVision() {
             }}
             className="
               relative
-              pt-14
+              pt-6
               lg:pt-0
               lg:pl-20
             "
           >
             {/* Vision Label */}
-            <div className="mb-8 flex items-center gap-4">
+            <div className="mb-6 flex items-center gap-4 lg:mb-8">
               <span className="block h-[2px] w-10 bg-red-500" />
 
               <span className="text-[12px] font-semibold tracking-[0.38em] text-red-500 sm:text-sm">
@@ -164,20 +165,21 @@ export default function MissionVision() {
             {/* Vision Description */}
             <p
               className="
-                mt-7
+                mt-5
                 max-w-[620px]
                 text-[15px]
                 font-normal
                 leading-[1.85]
                 text-neutral-400
                 sm:text-[16px]
+                lg:mt-7
               "
             >
               {vision.description}
             </p>
 
             {/* Vision Bottom Accent */}
-            <div className="mt-10 h-[3px] w-[70px] bg-red-500" />
+            <div className="hidden lg:block mt-10 h-[3px] w-[70px] bg-red-500" />
           </motion.div>
 
         </div>

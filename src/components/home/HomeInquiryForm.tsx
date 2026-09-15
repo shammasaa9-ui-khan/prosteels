@@ -22,10 +22,8 @@ const DEFAULT_BRANCHES: Partial<ContactBranch>[] = [
 
 export default function HomeInquiryForm() {
   const [branches, setBranches] = useState<Partial<ContactBranch>[]>(DEFAULT_BRANCHES);
-  const [selectedBranch, setSelectedBranch] = useState<string>("Chattipparamba");
-  const [selectedFullBranchName, setSelectedFullBranchName] = useState<string>(
-    "PROSTEELS-Tubes & Sheets (Chattipparamba)"
-  );
+  const [selectedBranch, setSelectedBranch] = useState<string>("");
+  const [selectedFullBranchName, setSelectedFullBranchName] = useState<string>("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -50,10 +48,6 @@ export default function HomeInquiryForm() {
 
         if (!error && data && data.length > 0) {
           setBranches(data);
-          if (data[0]?.branch_name) {
-            setSelectedFullBranchName(data[0].branch_name);
-            setSelectedBranch(getShortBranchName(data[0].branch_name, data[0].branch_order));
-          }
         }
       } catch (err) {
         console.error("Failed to load branches for inquiry form:", err);
@@ -72,6 +66,11 @@ export default function HomeInquiryForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!selectedFullBranchName) {
+      setErrorMessage("Please select a target branch.");
+      return;
+    }
 
     if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
       setErrorMessage("Please fill in all required fields.");
@@ -135,12 +134,14 @@ export default function HomeInquiryForm() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Inquiry Sent Successfully!</h3>
               <p className="text-xs text-slate-600 max-w-xs">
-                Thank you for contacting <span className="font-bold text-slate-900">{selectedBranch}</span>. Our team will get back to you shortly.
+                Thank you for contacting <span className="font-bold text-slate-900">{selectedBranch || "our team"}</span>. Our team will get back to you shortly.
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setIsSuccess(false);
+                  setSelectedBranch("");
+                  setSelectedFullBranchName("");
                   setFormData({ name: "", phone: "", email: "", message: "" });
                 }}
                 className="mt-3 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold text-xs transition shadow-md shadow-red-600/20"
@@ -153,10 +154,55 @@ export default function HomeInquiryForm() {
               {/* TARGET BRANCH SELECTOR */}
               <div>
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  SELECT TARGET BRANCH
+                  SELECT TARGET BRANCH *
                 </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {/* MOBILE VIEW DROPDOWN (< 640px) */}
+                <div className="block sm:hidden">
+                  <select
+                    value={selectedFullBranchName}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setSelectedFullBranchName(val);
+                      if (val) {
+                        const match = branches.find((b) => b.branch_name === val);
+                        const shortName = match
+                          ? getShortBranchName(match.branch_name || "", match.branch_order)
+                          : val;
+                        setSelectedBranch(shortName);
+                        setErrorMessage(null);
+                      } else {
+                        setSelectedBranch("");
+                      }
+                    }}
+                    className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-xs font-bold transition shadow-xs outline-none focus:ring-1 focus:ring-red-600 ${
+                      !selectedFullBranchName
+                        ? "text-slate-400 border-slate-300"
+                        : "text-slate-900 border-slate-200 focus:border-red-600"
+                    }`}
+                    required
+                  >
+                    <option value="" disabled className="text-slate-400 font-normal">
+                      -- Select Target Branch * --
+                    </option>
+                    {branches.map((b, idx) => {
+                      const fullName = b.branch_name || "";
+                      const shortName = getShortBranchName(fullName, b.branch_order || idx + 1);
+                      return (
+                        <option
+                          key={b.id || b.branch_order || idx}
+                          value={fullName}
+                          className="text-slate-900 font-bold py-1"
+                        >
+                          {shortName}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+
+                {/* DESKTOP VIEW BUTTONS (>= 640px) */}
+                <div className="hidden sm:grid grid-cols-3 gap-2">
                   {branches.map((b, idx) => {
                     const fullName = b.branch_name || "";
                     const shortName = getShortBranchName(fullName, b.branch_order || idx + 1);
@@ -169,6 +215,7 @@ export default function HomeInquiryForm() {
                         onClick={() => {
                           setSelectedFullBranchName(fullName);
                           setSelectedBranch(shortName);
+                          setErrorMessage(null);
                         }}
                         className={`py-2.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-between shadow-xs ${
                           isSelected
@@ -275,7 +322,11 @@ export default function HomeInquiryForm() {
                 ) : (
                   <>
                     <Send className="w-3.5 h-3.5" />
-                    <span>Submit Inquiry to {selectedBranch}</span>
+                    <span>
+                      {selectedBranch
+                        ? `Submit Inquiry to ${selectedBranch}`
+                        : "Submit Branch Inquiry"}
+                    </span>
                   </>
                 )}
               </button>

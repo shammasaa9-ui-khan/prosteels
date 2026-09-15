@@ -104,21 +104,27 @@ export default function Footer() {
                 </span>
               </a>
 
-              {/* Location */}
-              <div className="flex items-start gap-3 text-[10px] leading-5 text-white">
-                <MapPin
-                  size={17}
-                  strokeWidth={1.5}
-                  className="mt-0.5 shrink-0 text-[#2196f3]"
-                />
-
-                <div className="space-y-1">
-                  {footerData.contact.locations.map((location) => (
-                    <p key={location}>
-                      {location}
-                    </p>
-                  ))}
-                </div>
+              {/* Location / Branches */}
+              <div className="space-y-1.5 text-[10px] leading-5 text-white">
+                <p className="text-[9px] font-bold text-[#2196f3] uppercase tracking-wider mb-1">
+                  Branches:
+                </p>
+                {footerData.contact.branches.map((branch) => (
+                  <a
+                    key={branch.name}
+                    href={branch.map_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-white transition-colors hover:text-[#2196f3] hover:underline"
+                  >
+                    <MapPin
+                      size={14}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-[#2196f3]"
+                    />
+                    <span>{branch.name}</span>
+                  </a>
+                ))}
               </div>
 
             </div>
@@ -255,21 +261,26 @@ export default function Footer() {
                 href={footerData.contact.email.href}
               />
 
-              <div className="mb-5 flex gap-4">
-                <div className="mt-1 shrink-0 text-[#2995f5]">
-                  <MapPin size={20} strokeWidth={1.6} />
-                </div>
-
-                <div className="space-y-1.5">
-                  {footerData.contact.locations.map((location) => (
-                    <p
-                      key={location}
-                      className="text-[15px] font-medium text-white"
-                    >
-                      {location}
-                    </p>
-                  ))}
-                </div>
+              <div className="mb-5 space-y-2">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-[#2196f3] mb-1.5">
+                  Branches:
+                </p>
+                {footerData.contact.branches.map((branch) => (
+                  <a
+                    key={branch.name}
+                    href={branch.map_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 text-[15px] font-medium text-white transition-colors hover:text-[#2196f3] hover:underline"
+                  >
+                    <MapPin
+                      size={18}
+                      strokeWidth={1.6}
+                      className="shrink-0 text-[#2995f5]"
+                    />
+                    <span>{branch.name}</span>
+                  </a>
+                ))}
               </div>
 
             </div>

@@ -54,7 +54,7 @@ export default function HowWeServe() {
         </motion.div>
 
         {/* Features */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
           {data.features.map((feature, index) => {
             const Icon = feature.icon;
 
@@ -77,6 +77,7 @@ export default function HowWeServe() {
                   group
                   relative
                   min-h-[320px]
+                  w-[82vw] max-w-[320px] shrink-0 snap-center sm:w-auto
                   overflow-hidden
                   border
                   border-white/10

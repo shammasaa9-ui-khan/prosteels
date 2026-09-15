@@ -42,7 +42,7 @@ export default function Hero({ slides }: HeroProps) {
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 6000);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, [displaySlides.length]);
@@ -72,12 +72,15 @@ export default function Hero({ slides }: HeroProps) {
               h-full
               flex
               items-center
-              transition-opacity
-              duration-700
+              transition-all
+              duration-1000
+              ease-in-out
+              will-change-transform
+              transform-gpu
               ${
                 isActive
-                  ? "opacity-100 z-10"
-                  : "pointer-events-none opacity-0 z-0"
+                  ? "opacity-100 scale-100 z-10"
+                  : "pointer-events-none opacity-0 scale-105 z-0"
               }
             `}
           >
@@ -136,91 +139,46 @@ export default function Hero({ slides }: HeroProps) {
                 sm:pb-24
               "
             >
-              {/* Subtitle Badge */}
+              {/* Subtitle Badge - Red & White Theme */}
               {slide.subtitle && (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 font-extrabold tracking-[0.2em] uppercase text-[10px] sm:text-xs mb-3 sm:mb-5 backdrop-blur-md shadow-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                  {slide.subtitle}
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold tracking-[0.16em] uppercase text-xs sm:text-sm mb-3 sm:mb-4 shadow-lg shadow-red-600/30 border border-red-500">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" />
+                  <span>{slide.subtitle}</span>
                 </div>
               )}
 
-              {/* Title */}
-              <h1
-                className="
-                  max-w-4xl
-                  text-3xl
-                  xs:text-4xl
-                  sm:text-6xl
-                  lg:text-7xl
-                  font-extrabold
-                  leading-[1.12]
-                  tracking-tight
-                  text-white
-                  drop-shadow-2xl
-                "
-              >
-                {slide.title}
-              </h1>
+              {/* Title (Red & White Theme) */}
+              {slide.title && (() => {
+                const parts = slide.title.split(/(\.|\n)/);
+                if (parts.length > 2) {
+                  const firstPart = parts.slice(0, 2).join("");
+                  const secondPart = parts.slice(2).join("");
+                  return (
+                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight drop-shadow-2xl">
+                      <span className="text-white">{firstPart} </span>
+                      <span className="text-red-600">{secondPart}</span>
+                    </h1>
+                  );
+                }
 
-              {/* Description */}
-              {slide.description && (
-                <p
-                  className="
-                    mt-3
-                    sm:mt-6
-                    max-w-2xl
-                    text-xs
-                    sm:text-base
-                    md:text-lg
-                    leading-relaxed
-                    text-zinc-300
-                    drop-shadow-md
-                  "
-                >
-                  {slide.description}
-                </p>
-              )}
+                const words = slide.title.trim().split(" ");
+                if (words.length > 1) {
+                  const mainWords = words.slice(0, -1).join(" ");
+                  const lastWord = words[words.length - 1];
+                  return (
+                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight drop-shadow-2xl">
+                      <span className="text-white">{mainWords} </span>
+                      <span className="text-red-600">{lastWord}</span>
+                    </h1>
+                  );
+                }
 
-              {/* Button */}
-              {slide.button_text && (
-                <div className="pt-5 sm:pt-8">
-                  <Link
-                    href={slide.button_link || "#products"}
-                    className="
-                      group/btn
-                      inline-flex
-                      items-center
-                      gap-3
-                      rounded-xl
-                      bg-gradient-to-r
-                      from-red-600
-                      to-red-700
-                      px-6
-                      py-3.5
-                      sm:px-8
-                      sm:py-4
-                      text-xs
-                      sm:text-sm
-                      font-bold
-                      tracking-wider
-                      uppercase
-                      text-white
-                      shadow-xl
-                      shadow-red-600/25
-                      transition-all
-                      duration-300
-                      hover:from-red-500
-                      hover:to-red-600
-                      hover:shadow-red-600/40
-                      hover:-translate-y-0.5
-                      active:translate-y-0
-                    "
-                  >
-                    <span>{slide.button_text}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-                  </Link>
-                </div>
-              )}
+                return (
+                  <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-2xl">
+                    {slide.title}
+                  </h1>
+                );
+              })()}
             </div>
           </div>
         );

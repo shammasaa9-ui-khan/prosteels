@@ -7,14 +7,14 @@ export default function Quality() {
   const data = qualityData;
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] px-6 py-20 text-white md:px-12 md:py-28 lg:px-20">
+    <section className="relative overflow-hidden bg-white px-6 py-20 text-slate-900 md:px-12 md:py-28 lg:px-20">
       {/* Background Glow */}
       <div
         className="
           pointer-events-none
           absolute
           inset-0
-          bg-[radial-gradient(circle_at_15%_20%,rgba(237,28,36,0.08),transparent_35%)]
+          bg-[radial-gradient(circle_at_15%_20%,rgba(237,28,36,0.06),transparent_35%)]
         "
       />
 
@@ -52,7 +52,7 @@ export default function Quality() {
               font-black
               leading-[1]
               tracking-[-0.03em]
-              text-white
+              text-slate-900
               md:text-5xl
               lg:text-6xl
             "
@@ -72,7 +72,7 @@ export default function Quality() {
               max-w-3xl
               text-sm
               leading-7
-              text-white/50
+              text-slate-600
               md:text-base
             "
           >

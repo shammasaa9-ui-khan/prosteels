@@ -14,6 +14,7 @@ import {
   Wrench,
   Home,
   TrendingUp,
+  Tag,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -33,8 +34,13 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
       icon: LayoutDashboard,
     },
     {
-      name: "Customer Inquiries",
-      href: "/admin/inquiries",
+      name: "Product Inquiries",
+      href: "/admin/inquiries?type=quote",
+      icon: Tag,
+    },
+    {
+      name: "General Contact Inquiries",
+      href: "/admin/inquiries?type=contact",
       icon: Inbox,
     },
     {

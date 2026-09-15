@@ -166,6 +166,22 @@ export interface ContactInquiry {
   created_at: string;
 }
 
+export interface GetQuoteInquiry {
+  id: string;
+  branch: string;
+  customer_name: string;
+  phone: string;
+  email?: string | null;
+  product: string;
+  quantity?: string | null;
+  delivery_location?: string | null;
+  urgency?: string | null;
+  preferred_contact?: string | null;
+  message: string;
+  status?: string;
+  created_at?: string;
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -234,6 +250,19 @@ export interface Database {
           created_at?: string;
         };
         Update: Partial<ContactInquiry>;
+        Relationships: [];
+      };
+
+      get_quote_inquiries: {
+        Row: GetQuoteInquiry;
+        Insert: Omit<
+          GetQuoteInquiry,
+          "id" | "created_at"
+        > & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<GetQuoteInquiry>;
         Relationships: [];
       };
     };

@@ -36,7 +36,7 @@ export default function HowWeServe() {
         </div>
 
         {/* FEATURES */}
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 flex w-full gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
 
           {howWeServeData.features.map((feature) => {
             const Icon =
@@ -48,13 +48,13 @@ export default function HowWeServe() {
               <div
                 key={feature.id}
                 className="
-                  group relative min-h-[330px]
+                  group relative min-h-[330px] w-[82vw] max-w-[320px] shrink-0 snap-center
                   overflow-hidden
                   border border-gray-200
                   transition-all duration-300
                   hover:-translate-y-1
                   hover:border-[#ed1c24]
-                  sm:min-h-[340px]
+                  sm:w-auto sm:min-h-[340px]
                   lg:min-h-[350px]
                 "
               >

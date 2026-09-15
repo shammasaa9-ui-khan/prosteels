@@ -488,7 +488,7 @@ export default function Navbar() {
           className="ml-auto hidden lg:block"
         >
           <Link
-            href="/contact"
+            href="/get-a-quote"
             className="group flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(220,38,38,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700"
           >
             Get a Quote
@@ -560,7 +560,7 @@ export default function Navbar() {
 
               <div className="mt-3 border-t border-white/10 pt-3">
                 <Link
-                  href="/contact"
+                  href="/get-a-quote"
                   onClick={() => setIsOpen(false)}
                   className="group flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-bold text-white transition duration-300 hover:bg-red-700"
                 >

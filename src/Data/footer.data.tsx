@@ -43,6 +43,20 @@ export const footerData = {
       href: "mailto:info@prosteels.com",
     },
 
+    branches: [
+      {
+        name: "Chattiparamba",
+        map_url: "https://maps.google.com/?q=Chattiparamba+Malappuram+Kerala",
+      },
+      {
+        name: "Vengara",
+        map_url: "https://maps.google.com/?q=Vengara+Malappuram+Kerala",
+      },
+      {
+        name: "Nelloli",
+        map_url: "https://maps.google.com/?q=Nelloli+Malappuram+Kerala",
+      },
+    ],
     locations: [
       "Chattiparamba",
       "Vengara",

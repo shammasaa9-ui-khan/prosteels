@@ -12,10 +12,6 @@ export const navItems = [
     href: "/product",
   },
   {
-    name: "Branches",
-    href: "/#branches",
-  },
-  {
     name: "Contact",
     href: "/contact",
   },

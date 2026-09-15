@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, ShoppingBag, Images, CheckCircle, ArrowRight, Inbox, MapPin } from "lucide-react";
+import { Loader2, ShoppingBag, Images, CheckCircle, ArrowRight, Inbox, MapPin, Tag } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,7 +11,8 @@ export default function AdminDashboard() {
     totalProducts: 0,
     activeProducts: 0,
     totalHeroSlides: 0,
-    totalInquiries: 0,
+    productInquiries: 0,
+    contactInquiries: 0,
     totalBranches: 0,
   });
   const [isLoading, setIsLoading] = useState(true);
@@ -25,13 +26,15 @@ export default function AdminDashboard() {
           { count: totalProductsCount },
           { count: activeProductsCount },
           { count: totalHeroCount },
-          { count: totalInquiriesCount },
+          { count: contactInquiriesCount },
+          { count: quoteInquiriesCount },
           { count: totalBranchesCount },
         ] = await Promise.all([
           supabase.from("products").select("*", { count: "exact", head: true }),
           supabase.from("products").select("*", { count: "exact", head: true }).eq("is_active", true),
           supabase.from("hero_slides").select("*", { count: "exact", head: true }),
           supabase.from("contact_inquiries").select("*", { count: "exact", head: true }),
+          supabase.from("get_quote_inquiries").select("*", { count: "exact", head: true }),
           supabase.from("contact_branches").select("*", { count: "exact", head: true }),
         ]);
 
@@ -39,7 +42,8 @@ export default function AdminDashboard() {
           totalProducts: totalProductsCount || 0,
           activeProducts: activeProductsCount || 0,
           totalHeroSlides: totalHeroCount || 0,
-          totalInquiries: totalInquiriesCount || 0,
+          productInquiries: quoteInquiriesCount || 0,
+          contactInquiries: contactInquiriesCount || 0,
           totalBranches: totalBranchesCount || 0,
         });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -76,13 +80,22 @@ export default function AdminDashboard() {
 
   const statCards = [
     {
-      name: "Customer Inquiries",
-      value: stats.totalInquiries,
+      name: "Product Inquiries",
+      value: stats.productInquiries,
+      description: "Direct product & quotation requests",
+      icon: Tag,
+      color: "border-amber-500",
+      textColor: "text-amber-500",
+      link: "/admin/inquiries?type=quote",
+    },
+    {
+      name: "General Contact Inquiries",
+      value: stats.contactInquiries,
       description: "Direct branch contact submissions",
       icon: Inbox,
       color: "border-red-500",
       textColor: "text-red-500",
-      link: "/admin/inquiries",
+      link: "/admin/inquiries?type=contact",
     },
     {
       name: "Total Products",
