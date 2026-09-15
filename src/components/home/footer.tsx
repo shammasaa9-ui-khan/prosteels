@@ -29,7 +29,6 @@ export default function Footer() {
 
         {/* Products + Company */}
         <div className="grid grid-cols-2 gap-7">
-
           <FooterColumn
             title="PRODUCTS"
             items={footerData.products}
@@ -41,7 +40,6 @@ export default function Footer() {
             items={footerData.company}
             mobile
           />
-
         </div>
 
         {/* Support + Contact */}
@@ -65,7 +63,7 @@ export default function Footer() {
                   flex
                   items-center
                   gap-3
-                  text-[10px]
+                  text-[13px]
                   leading-5
                   text-white
                 "
@@ -88,7 +86,7 @@ export default function Footer() {
                   flex
                   items-center
                   gap-3
-                  text-[10px]
+                  text-[13px]
                   leading-5
                   text-white
                 "
@@ -104,11 +102,12 @@ export default function Footer() {
                 </span>
               </a>
 
-              {/* Location / Branches */}
-              <div className="space-y-1.5 text-[10px] leading-5 text-white">
-                <p className="text-[9px] font-bold text-[#2196f3] uppercase tracking-wider mb-1">
+              {/* Branches */}
+              <div className="space-y-2 text-[13px] leading-5 text-white">
+                <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#2196f3]">
                   Branches:
                 </p>
+
                 {footerData.contact.branches.map((branch) => (
                   <a
                     key={branch.name}
@@ -122,6 +121,7 @@ export default function Footer() {
                       strokeWidth={1.5}
                       className="shrink-0 text-[#2196f3]"
                     />
+
                     <span>{branch.name}</span>
                   </a>
                 ))}
@@ -166,11 +166,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mobile Bottom */}
-        <div className="mt-6 border-t border-[#24282d] pt-3">
-          <div className="flex items-center justify-between gap-3">
+        {/* =====================================================
+            MOBILE BOTTOM FOOTER
+        ====================================================== */}
+        <div className="mt-6 border-t border-[#24282d] pt-4">
+          <div className="flex items-center justify-between gap-4">
 
-            <p className="text-[6px] text-[#7890a9]">
+            {/* Copyright */}
+            <p className="text-[11px] leading-5 text-[#7890a9]">
               © 2026{" "}
               <span className="text-[#2196f3]">
                 Prosteels
@@ -178,29 +181,55 @@ export default function Footer() {
               . All rights reserved.
             </p>
 
-            <div className="flex items-center gap-2.5">
+            {/* Terms / Privacy / Cookies */}
+            <div className="flex shrink-0 items-center gap-3">
+
               <Link
                 href="/terms"
-                className="text-[5px] uppercase text-[#68717c]"
+                className="
+                  text-[10px]
+                  font-medium
+                  uppercase
+                  tracking-wide
+                  text-[#8b96a3]
+                  transition-colors
+                  hover:text-white
+                "
               >
                 Terms
               </Link>
 
               <Link
                 href="/privacy"
-                className="text-[5px] uppercase text-[#68717c]"
+                className="
+                  text-[10px]
+                  font-medium
+                  uppercase
+                  tracking-wide
+                  text-[#8b96a3]
+                  transition-colors
+                  hover:text-white
+                "
               >
                 Privacy
               </Link>
 
               <Link
                 href="/cookies"
-                className="text-[5px] uppercase text-[#68717c]"
+                className="
+                  text-[10px]
+                  font-medium
+                  uppercase
+                  tracking-wide
+                  text-[#8b96a3]
+                  transition-colors
+                  hover:text-white
+                "
               >
                 Cookies
               </Link>
-            </div>
 
+            </div>
           </div>
         </div>
       </div>
@@ -261,10 +290,12 @@ export default function Footer() {
                 href={footerData.contact.email.href}
               />
 
+              {/* Branches */}
               <div className="mb-5 space-y-2">
-                <p className="text-[12px] font-bold uppercase tracking-wider text-[#2196f3] mb-1.5">
+                <p className="mb-1.5 text-[12px] font-bold uppercase tracking-wider text-[#2196f3]">
                   Branches:
                 </p>
+
                 {footerData.contact.branches.map((branch) => (
                   <a
                     key={branch.name}
@@ -278,6 +309,7 @@ export default function Footer() {
                       strokeWidth={1.6}
                       className="shrink-0 text-[#2995f5]"
                     />
+
                     <span>{branch.name}</span>
                   </a>
                 ))}
@@ -290,7 +322,9 @@ export default function Footer() {
         {/* Divider */}
         <div className="mx-auto max-w-[1680px] border-t border-[#24282d]" />
 
-        {/* Bottom Footer */}
+        {/* =====================================================
+            DESKTOP BOTTOM FOOTER
+        ====================================================== */}
         <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-5 px-6 py-5 sm:px-8 lg:flex-row lg:px-16">
 
           {/* Copyright */}
@@ -388,7 +422,7 @@ function FooterColumn({
       <h3
         className={
           mobile
-            ? "mb-3.5 text-[8px] font-bold tracking-[1.5px] text-white"
+            ? "mb-3.5 text-[11px] font-bold tracking-[1.5px] text-white"
             : "mb-5 text-[13px] font-bold tracking-[2.5px] text-white"
         }
       >
@@ -402,7 +436,7 @@ function FooterColumn({
               href={item.href}
               className={
                 mobile
-                  ? "text-[10px] leading-4 text-[#89909a] transition-colors hover:text-[#2196f3]"
+                  ? "text-[13px] leading-5 text-[#89909a] transition-colors hover:text-[#2196f3]"
                   : "text-[15px] text-[#86a4c6] transition-colors hover:text-[#2196f3]"
               }
             >

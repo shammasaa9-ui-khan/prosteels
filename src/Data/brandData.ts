@@ -5,7 +5,7 @@ export const brandData = {
     {
       id: 1,
       name: "BuildCore",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/aboutlogo1.pn",
     },
     {
       id: 2,
@@ -56,12 +56,12 @@ export const brandData = {
     {
       id: 11,
       name: "RoofLine",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/aboutlogo1.pn",
     },
     {
       id: 12,
       name: "TerraStone",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/aboutlogo1.pn",
     },
   ],
 };
