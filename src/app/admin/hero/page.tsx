@@ -56,7 +56,17 @@ export default function AdminHero() {
           .update(formData)
           .eq("id", editingSlide.id);
 
-        if (updateError) throw updateError;
+        if (updateError) {
+          if (
+            updateError.message?.includes("mobile_image_url") ||
+            (updateError.code === "PGRST204" && formData.mobile_image_url)
+          ) {
+            throw new Error(
+              "Your Supabase table 'hero_slides' is missing the 'mobile_image_url' column. Please run this SQL in Supabase SQL Editor: ALTER TABLE public.hero_slides ADD COLUMN IF NOT EXISTS mobile_image_url TEXT;"
+            );
+          }
+          throw updateError;
+        }
         setSuccess("Slide updated successfully!");
       } else {
         // INSERT
@@ -64,7 +74,17 @@ export default function AdminHero() {
           .from("hero_slides")
           .insert([formData]);
 
-        if (insertError) throw insertError;
+        if (insertError) {
+          if (
+            insertError.message?.includes("mobile_image_url") ||
+            (insertError.code === "PGRST204" && formData.mobile_image_url)
+          ) {
+            throw new Error(
+              "Your Supabase table 'hero_slides' is missing the 'mobile_image_url' column. Please run this SQL in Supabase SQL Editor: ALTER TABLE public.hero_slides ADD COLUMN IF NOT EXISTS mobile_image_url TEXT;"
+            );
+          }
+          throw insertError;
+        }
         setSuccess("Slide created successfully!");
       }
 
@@ -72,10 +92,9 @@ export default function AdminHero() {
       setEditingSlide(null);
       fetchSlides();
 
-      // Clear success message after 3 seconds
       setTimeout(() => setSuccess(null), 3000);
     } catch (err: any) {
-      throw err; // Form component will capture this error and show it
+      throw err;
     }
   };
 
@@ -227,6 +246,7 @@ export default function AdminHero() {
                             src={slide.image_url}
                             alt={slide.title}
                             fill
+                            sizes="80px"
                             className="object-cover"
                           />
                         </div>
@@ -243,6 +263,11 @@ export default function AdminHero() {
                         {slide.button_text && (
                           <span className="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-sm text-zinc-600 dark:text-zinc-400">
                             {slide.button_text} → {slide.button_link}
+                          </span>
+                        )}
+                        {slide.mobile_image_url && (
+                          <span className="inline-block mt-1 ml-2 text-[10px] font-bold px-2 py-0.5 bg-amber-500/10 border border-amber-500/30 rounded-sm text-amber-500">
+                            📱 Mobile Image
                           </span>
                         )}
                       </td>

@@ -188,22 +188,7 @@ export default function AboutHero() {
             lg:order-1
           "
         >
-          {/* EYEBROW */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: 0.2,
-            }}
-            className="mb-7 flex items-center gap-4"
-          >
-            <span className="h-[3px] w-14 bg-red-600" />
-
-            <span className="text-xs font-bold uppercase tracking-[0.28em] text-red-500">
-              About Prosteels
-            </span>
-          </motion.div>
+          
 
           {/* HEADING */}
           <motion.h1

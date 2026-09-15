@@ -451,7 +451,6 @@ export default function ImageUpload({
       <div className="flex items-center justify-between">
         <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
           {label}
-          <span className="text-red-500 ml-1">*</span>
         </label>
 
         {value && !isUploading && (

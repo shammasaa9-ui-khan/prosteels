@@ -255,7 +255,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section className="w-full bg-white pt-20 pb-11 md:pt-24 md:pb-14">
+    <section className="hidden sm:block w-full bg-white pt-20 pb-11 md:pt-24 md:pb-14">
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-11">
 

@@ -74,21 +74,34 @@ export default function ProductForm({
     setError(null);
 
     try {
-      await onSubmit({
-        name,
+      const payload: Record<string, any> = {
+        name: name.trim(),
         slug: slug.trim(),
-        brand: brand || null,
-        category: category || null,
-        description: description || null,
-        brand_description: brandDescription || null,
-        brand_logos: brandLogos.length > 0 ? brandLogos : null,
+        brand: brand.trim() || null,
+        category: category.trim() || null,
+        description: description.trim() || null,
         image_url: imageUrl,
         display_order: Number(displayOrder),
         is_active: isActive,
-      });
+      };
+
+      if (brandDescription.trim()) {
+        payload.brand_description = brandDescription.trim();
+      }
+
+      if (brandLogos && brandLogos.length > 0) {
+        payload.brand_logos = brandLogos;
+      }
+
+      await onSubmit(payload);
     } catch (err: any) {
-      console.error("Product Form Submit Error:", err);
-      setError(err.message || "Failed to save product.");
+      const errorMsg =
+        err?.message ||
+        err?.details ||
+        err?.hint ||
+        (typeof err === "string" ? err : "Failed to save product.");
+      console.error("Product Form Submit Error:", errorMsg, err);
+      setError(errorMsg);
     } finally {
       setIsLoading(false);
     }

@@ -21,6 +21,9 @@ export default function HeroForm({
   const [subtitle, setSubtitle] = useState(initialData?.subtitle || "");
   const [description, setDescription] = useState(initialData?.description || "");
   const [imageUrl, setImageUrl] = useState(initialData?.image_url || "");
+  const [mobileImageUrl, setMobileImageUrl] = useState(
+    initialData?.mobile_image_url || ""
+  );
   const [buttonText, setButtonText] = useState(initialData?.button_text || "");
   const [buttonLink, setButtonLink] = useState(initialData?.button_link || "");
   const [displayOrder, setDisplayOrder] = useState(
@@ -42,7 +45,7 @@ export default function HeroForm({
     }
 
     if (!imageUrl) {
-      setError("Image is required.");
+      setError("Desktop Image is required.");
       return;
     }
 
@@ -50,20 +53,28 @@ export default function HeroForm({
     setError(null);
 
     try {
-      await onSubmit({
-        title,
-        subtitle: subtitle || null,
-        description: description || null,
+      const payload: Record<string, any> = {
+        title: title.trim(),
+        subtitle: subtitle.trim() || null,
+        description: description.trim() || null,
         image_url: imageUrl,
-        button_text: buttonText || null,
-        button_link: buttonLink || null,
+        mobile_image_url: mobileImageUrl || null,
+        button_text: buttonText.trim() || null,
+        button_link: buttonLink.trim() || null,
         display_order: Number(displayOrder),
         is_active: isActive,
-      });
+      };
+
+      await onSubmit(payload);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
-      console.error("Form submit error:", err);
-      setError(err.message || "Failed to save hero slide.");
+      const errorMsg =
+        err?.message ||
+        err?.details ||
+        err?.hint ||
+        (typeof err === "string" ? err : "Failed to save hero slide.");
+      console.error("Form submit error:", errorMsg, err);
+      setError(errorMsg);
     } finally {
       setIsLoading(false);
     }
@@ -184,13 +195,19 @@ export default function HeroForm({
           </div>
         </div>
 
-        {/* Right Column: Image Upload Preview */}
-        <div className="flex flex-col justify-start">
+        {/* Right Column: Image Upload Previews */}
+        <div className="flex flex-col justify-start space-y-6">
           <ImageUpload
             value={imageUrl}
             onChange={setImageUrl}
             bucket="hero-images"
-            label="Hero Slide Image *"
+            label="Desktop Hero Image *"
+          />
+          <ImageUpload
+            value={mobileImageUrl}
+            onChange={setMobileImageUrl}
+            bucket="hero-images"
+            label="Mobile View Hero Image (Optional)"
           />
         </div>
       </div>

@@ -195,6 +195,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                         src={logoUrl}
                         alt={`Brand ${idx + 1}`}
                         fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
@@ -210,6 +211,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                           src={brandImg}
                           alt={brandName}
                           fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                           className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                         />
                       ) : (

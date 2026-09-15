@@ -35,6 +35,7 @@ export default function Testimonials() {
             src="/images/Testimonial.png"
             alt=""
             fill
+            sizes="100vw"
             className="absolute inset-0 h-full w-full object-cover"
             priority
           />

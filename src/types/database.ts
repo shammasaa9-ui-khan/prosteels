@@ -108,6 +108,7 @@ export interface HeroSlide {
   subtitle: string | null;
   description: string | null;
   image_url: string;
+  mobile_image_url?: string | null;
   button_text: string | null;
   button_link: string | null;
   display_order: number;

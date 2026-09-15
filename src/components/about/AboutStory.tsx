@@ -2,6 +2,7 @@
 
 import { prosteelsStoryData } from "@/Data/About/mainabout";
 import { motion } from "framer-motion";
+import { ShieldCheck, Truck, Award } from "lucide-react";
 
 export default function AboutStory() {
   const data = prosteelsStoryData;
@@ -35,25 +36,60 @@ export default function AboutStory() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col"
+            className="flex flex-col justify-between"
           >
-            {/* Since */}
-            <span className="mb-4 text-[11px] font-bold tracking-[0.3em] text-[#c51f25]">
-              {data.since}
-            </span>
+            <div>
+              {/* Since */}
+              <span className="mb-4 text-[11px] font-bold tracking-[0.3em] text-[#c51f25]">
+                {data.since}
+              </span>
 
-            {/* Main Heading */}
-            <h2 className="max-w-[560px] whitespace-pre-line text-[46px] font-bold leading-[0.96] tracking-[-0.045em] text-[#14252a] sm:text-[52px] md:text-[58px] lg:text-[52px] xl:text-[60px]">
-              {data.title}
-            </h2>
+              {/* Main Heading */}
+              <h2 className="max-w-[560px] whitespace-pre-line text-[46px] font-bold leading-[0.96] tracking-[-0.045em] text-[#14252a] sm:text-[52px] md:text-[58px] lg:text-[52px] xl:text-[60px]">
+                {data.title}
+              </h2>
 
-            {/* Red Accent */}
-            <div className="mt-6 h-[4px] w-[68px] bg-[#c51f25]" />
+              {/* Red Accent */}
+              <div className="mt-6 h-[4px] w-[68px] bg-[#c51f25]" />
 
-            {/* Subtitle */}
-            <p className="mt-6 max-w-[500px] text-[13px] font-medium leading-[1.9] tracking-[0.11em] text-[#58718d] sm:text-[14px]">
-              {data.subtitle}
-            </p>
+              {/* Subtitle */}
+              <p className="mt-6 max-w-[500px] text-[13px] font-medium leading-[1.9] tracking-[0.11em] text-[#58718d] sm:text-[14px]">
+                {data.subtitle}
+              </p>
+            </div>
+
+            {/* Trust Highlights Card to fill vertical gap */}
+            <div className="mt-8 rounded-2xl bg-white/90 p-5 border border-[#d7d4ce] shadow-xs space-y-3.5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c51f25]/10 text-[#c51f25]">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#14252a]">Certified Quality Guarantee</h4>
+                  <p className="text-xs text-[#58718d]">Tested & BIS Approved Steel & Materials</p>
+                </div>
+              </div>
+
+              <div className="border-t border-[#e8e5df] pt-3.5 flex items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c51f25]/10 text-[#c51f25]">
+                  <Truck className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#14252a]">Prompt Statewide Logistics</h4>
+                  <p className="text-xs text-[#58718d]">Direct Supply Across All Kerala Districts</p>
+                </div>
+              </div>
+
+              <div className="border-t border-[#e8e5df] pt-3.5 flex items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c51f25]/10 text-[#c51f25]">
+                  <Award className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#14252a]">Top Authorised Brands</h4>
+                  <p className="text-xs text-[#58718d]">Tata Tiscon, JSW, Hykon, Amba & More</p>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           {/* =====================================

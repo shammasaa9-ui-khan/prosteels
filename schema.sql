@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS public.hero_slides (
     subtitle TEXT,
     description TEXT,
     image_url TEXT NOT NULL,
+    mobile_image_url TEXT,
     button_text TEXT,
     button_link TEXT,
     display_order INTEGER DEFAULT 0 NOT NULL,
@@ -28,6 +29,8 @@ CREATE TABLE IF NOT EXISTS public.hero_slides (
     created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
+
+ALTER TABLE public.hero_slides ADD COLUMN IF NOT EXISTS mobile_image_url TEXT;
 
 -- Triggers for updated_at
 DROP TRIGGER IF EXISTS update_hero_slides_updated_at ON public.hero_slides;

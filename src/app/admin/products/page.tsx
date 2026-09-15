@@ -93,7 +93,23 @@ export default function AdminProducts() {
           .update(formData)
           .eq("id", editingProduct.id);
 
-        if (updateError) throw updateError;
+        if (updateError) {
+          if (
+            updateError.code === "PGRST204" ||
+            updateError.message?.includes("brand_")
+          ) {
+            const fallbackData = { ...formData };
+            delete fallbackData.brand_description;
+            delete fallbackData.brand_logos;
+            const { error: retryError } = await supabase
+              .from("products")
+              .update(fallbackData)
+              .eq("id", editingProduct.id);
+            if (retryError) throw retryError;
+          } else {
+            throw updateError;
+          }
+        }
         setSuccess("Product updated successfully!");
       } else {
         // INSERT
@@ -101,7 +117,22 @@ export default function AdminProducts() {
           .from("products")
           .insert([formData]);
 
-        if (insertError) throw insertError;
+        if (insertError) {
+          if (
+            insertError.code === "PGRST204" ||
+            insertError.message?.includes("brand_")
+          ) {
+            const fallbackData = { ...formData };
+            delete fallbackData.brand_description;
+            delete fallbackData.brand_logos;
+            const { error: retryError } = await supabase
+              .from("products")
+              .insert([fallbackData]);
+            if (retryError) throw retryError;
+          } else {
+            throw insertError;
+          }
+        }
         setSuccess("Product created successfully!");
       }
 
@@ -316,6 +347,7 @@ export default function AdminProducts() {
                               src={product.image_url}
                               alt={product.name}
                               fill
+                              sizes="48px"
                               className="object-cover"
                             />
                           </div>
