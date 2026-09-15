@@ -88,7 +88,7 @@ export default function Hero({ slides }: HeroProps) {
                 <img
                   src={slide.mobile_image_url}
                   alt={slide.title || "Hero Banner Mobile"}
-                  className="block sm:hidden absolute inset-0 w-full h-full object-contain object-center pointer-events-none"
+                  className="block sm:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                 />
                 {/* Desktop View Image (>= 640px) */}
                 <img
