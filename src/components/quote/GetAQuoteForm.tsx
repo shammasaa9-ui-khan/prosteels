@@ -14,7 +14,7 @@ import {
   PhoneCall,
   Sparkles,
 } from "lucide-react";
-import { submitQuoteInquiry, validateQuotePayload, ValidationErrors } from "@/back_Get a Quote/quoteService";
+import { submitQuoteInquiry, validateQuotePayload, ValidationErrors } from "@/lib/quoteService";
 
 const BRANCH_OPTIONS = [
   {
@@ -35,10 +35,23 @@ const BRANCH_OPTIONS = [
 ];
 
 const PRODUCT_OPTIONS = [
-  "Roofing Sheets",
-  "V-Board",
+  "Trafford Roofing Sheet",
+  "Asbestos Sheet",
+  "GI Pipe (Galvanized Iron)",
+  "GP Pipe (Galvanized Plain)",
+  "GP Sheet",
+  "V-Board (Fiber Cement Board)",
+  "Roofing Sheet",
   "Welded Mesh",
-  "Cement Board",
+  "Sheet Mesh / Perforated Mesh",
+  "MS Angle (Mild Steel)",
+  "MS Flat",
+  "MS I-Beam",
+  "MS C-Channel",
+  "Cladding Sheet",
+  "Polycarbonate Sheet",
+  "TMT Bar",
+  "Cement",
   "Other",
 ];
 
@@ -503,24 +516,16 @@ export default function GetAQuoteForm() {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-bold text-slate-300">
-                    Requirement / Message <span className="text-red-500">*</span>
+                    Requirement / Message <span className="text-slate-500 font-normal">(Optional)</span>
                   </label>
-                  {errors.message && (
-                    <span className="text-xs font-semibold text-red-400 flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      {errors.message}
-                    </span>
-                  )}
                 </div>
                 <textarea
                   name="message"
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Write your requirement or questions here..."
-                  className={`w-full bg-zinc-900 border ${
-                    errors.message ? "border-red-500" : "border-zinc-800 focus:border-red-600"
-                  } rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none resize-none`}
+                  placeholder="Write your requirement or questions here (optional)..."
+                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none resize-none"
                 />
               </div>
 

@@ -102,7 +102,7 @@ export default function Quality() {
         {/* =========================================
             QUALITY CARDS
         ========================================= */}
-        <div ref={sliderRef} className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
+        <div ref={sliderRef} className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {data.points.map((point, index) => {
             const Icon = point.icon;
 

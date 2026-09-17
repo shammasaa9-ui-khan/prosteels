@@ -55,7 +55,7 @@ export default function HowWeServe() {
         </div>
 
         {/* FEATURES */}
-        <div ref={sliderRef} className="mt-14 flex w-full gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+        <div ref={sliderRef} className="mt-14 flex w-full gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
           {howWeServeData.features.map((feature, index) => {
             const Icon =

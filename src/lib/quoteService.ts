@@ -65,12 +65,7 @@ export function validateQuotePayload(payload: QuotePayload): ValidationErrors {
     errors.product = "Please select a product/material.";
   }
 
-  // Message required
-  if (!payload.message || !payload.message.trim()) {
-    errors.message = "Requirement / message details are required.";
-  } else if (payload.message.trim().length < 5) {
-    errors.message = "Please provide a brief description of your requirement.";
-  }
+  // Message optional (no required check)
 
   return errors;
 }
@@ -108,7 +103,7 @@ export async function submitQuoteInquiry(payload: QuotePayload): Promise<{
           preferred_contact: payload.preferred_contact
             ? payload.preferred_contact.trim()
             : "WhatsApp",
-          message: payload.message.trim(),
+          message: payload.message ? payload.message.trim() : "",
           status: "new",
         },
       ])

@@ -1,5 +1,5 @@
 import React from "react";
-import GetAQuoteForm from "@/front_Get a Quote/GetAQuoteForm";
+import GetAQuoteForm from "@/components/quote/GetAQuoteForm";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

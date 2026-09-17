@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { submitQuoteInquiry, validateQuotePayload } from "@/back_Get a Quote/quoteService";
+import { submitQuoteInquiry, validateQuotePayload } from "@/lib/quoteService";
 
 export async function POST(request: Request) {
   try {

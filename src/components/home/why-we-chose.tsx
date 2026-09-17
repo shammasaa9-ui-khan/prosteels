@@ -109,6 +109,9 @@ export default function WhyChooseUs() {
             snap-x
             snap-mandatory
             scroll-smooth
+            [scrollbar-width:none]
+            [-ms-overflow-style:none]
+            [&::-webkit-scrollbar]:hidden
             sm:grid
             sm:grid-cols-2
             sm:overflow-visible

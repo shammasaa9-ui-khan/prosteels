@@ -95,7 +95,7 @@ export default function AboutPillars() {
         </motion.div>
 
         {/* ================= PILLARS GRID ================= */}
-        <div ref={sliderRef} className="mt-14 flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4 lg:gap-7">
+        <div ref={sliderRef} className="mt-14 flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4 lg:gap-7 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
           {data.items.map((item, index) => {
             const Icon = pillarIcons[index % pillarIcons.length];

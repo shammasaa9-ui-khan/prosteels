@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`scroll-smooth ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-white antialiased">
         <ConditionalHeaderFooter>{children}</ConditionalHeaderFooter>
