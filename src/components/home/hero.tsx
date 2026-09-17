@@ -82,14 +82,14 @@ export default function Hero({ slides }: HeroProps) {
               }
             `}
           >
-            {/* RESPONSIVE MAIN IMAGE - CONTAIN TO SHOW FULL IMAGE */}
+            {/* RESPONSIVE MAIN IMAGE - RIGHT ALIGNED ON MOBILE TO PRESERVE RIGHT CONTENT */}
             {slide.mobile_image_url ? (
               <>
                 {/* Mobile View Image (< 640px) */}
                 <img
                   src={slide.mobile_image_url}
                   alt={slide.title || "Hero Banner Mobile"}
-                  className="block sm:hidden absolute inset-0 w-full h-full object-contain object-center pointer-events-none"
+                  className="block sm:hidden absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
                 />
                 {/* Desktop View Image (>= 640px) */}
                 <img
@@ -98,7 +98,7 @@ export default function Hero({ slides }: HeroProps) {
                     "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
                   }
                   alt={slide.title || "Hero Banner Desktop"}
-                  className="hidden sm:block absolute inset-0 w-full h-full object-contain sm:object-cover object-center pointer-events-none"
+                  className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                 />
               </>
             ) : (
@@ -108,7 +108,7 @@ export default function Hero({ slides }: HeroProps) {
                   "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
                 }
                 alt={slide.title || "Hero Banner"}
-                className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover object-right sm:object-center pointer-events-none"
               />
             )}
 
