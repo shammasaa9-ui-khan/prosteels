@@ -12,7 +12,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white pt-14 pb-4 text-black md:pt-20 md:pb-6">
+    <section id="faqs" className="relative overflow-hidden bg-white pt-14 pb-4 text-black md:pt-20 md:pb-6 scroll-mt-24">
 
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
 

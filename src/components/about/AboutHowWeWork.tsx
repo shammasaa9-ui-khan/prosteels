@@ -1,10 +1,29 @@
 "use client";
 
+import { useRef } from "react";
 import { howWeServeData } from "@/Data/About/how_we_serve.data";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 export default function HowWeServe() {
   const data = howWeServeData;
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollToNext = (index: number) => {
+    if (sliderRef.current) {
+      const container = sliderRef.current;
+      const cards = container.children;
+      const nextIndex = (index + 1) % cards.length;
+      const nextCard = cards[nextIndex] as HTMLElement;
+      if (nextCard) {
+        nextCard.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "start",
+        });
+      }
+    }
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#050505] px-6 py-20 text-white md:px-12 md:py-28 lg:px-20">
@@ -54,7 +73,7 @@ export default function HowWeServe() {
         </motion.div>
 
         {/* Features */}
-        <div className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+        <div ref={sliderRef} className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
           {data.features.map((feature, index) => {
             const Icon = feature.icon;
 
@@ -77,7 +96,7 @@ export default function HowWeServe() {
                   group
                   relative
                   min-h-[320px]
-                  w-[82vw] max-w-[320px] shrink-0 snap-center sm:w-auto
+                  w-full shrink-0 snap-center sm:w-auto
                   overflow-hidden
                   border
                   border-white/10
@@ -191,23 +210,23 @@ export default function HowWeServe() {
                   >
                     {feature.description}
                   </p>
+
+                  {/* Bottom Center Arrow Icon (Click to slide to next card - Mobile Only) */}
+                  <div className="mt-8 flex items-center justify-center sm:hidden">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollToNext(index);
+                      }}
+                      aria-label="Next slide"
+                      className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#ed1c24] hover:bg-[#ed1c24] hover:text-white group-hover:border-[#ed1c24] group-hover:bg-[#ed1c24] group-hover:text-white group-hover:scale-110 shadow-md"
+                    >
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
 
-                {/* Bottom Red Line */}
-                <div
-                  className="
-                    absolute
-                    bottom-0
-                    left-0
-                    z-20
-                    h-[2px]
-                    w-0
-                    bg-[#ed1c24]
-                    transition-all
-                    duration-500
-                    group-hover:w-full
-                  "
-                />
               </motion.div>
             );
           })}

@@ -91,22 +91,22 @@ export default function BrandSection() {
               key={`${brand.id}-${index}`}
               className="
                 flex
-                h-[70px]
-                w-[130px]
+                h-[90px]
+                w-[180px]
                 shrink-0
                 items-center
                 justify-center
-                rounded-md
+                rounded-xl
                 border
                 border-[#ded7ca]
                 bg-[#fffdf8]
-                px-3
-                py-2
-                shadow-[0_2px_8px_rgba(90,70,40,0.04)]
-                sm:h-[78px]
-                sm:w-[145px]
-                md:h-[85px]
-                md:w-[160px]
+                px-4
+                py-3
+                shadow-[0_4px_14px_rgba(90,70,40,0.06)]
+                sm:h-[110px]
+                sm:w-[220px]
+                md:h-[130px]
+                md:w-[260px]
               "
             >
               <img
@@ -115,14 +115,14 @@ export default function BrandSection() {
                 loading="lazy"
                 draggable={false}
                 className="
-                  max-h-[40px]
-                  max-w-[95px]
+                  max-h-[60px]
+                  max-w-[150px]
                   object-contain
                   opacity-90
-                  sm:max-h-[44px]
-                  sm:max-w-[110px]
-                  md:max-h-[50px]
-                  md:max-w-[125px]
+                  sm:max-h-[75px]
+                  sm:max-w-[180px]
+                  md:max-h-[90px]
+                  md:max-w-[210px]
                 "
               />
             </div>

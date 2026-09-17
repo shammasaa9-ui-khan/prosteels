@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { HeroSlide } from "@/types/database";
 
 interface HeroProps {
@@ -84,14 +82,14 @@ export default function Hero({ slides }: HeroProps) {
               }
             `}
           >
-            {/* RESPONSIVE MAIN IMAGE - FULL SCREEN COVER */}
+            {/* RESPONSIVE MAIN IMAGE - CONTAIN TO SHOW FULL IMAGE */}
             {slide.mobile_image_url ? (
               <>
                 {/* Mobile View Image (< 640px) */}
                 <img
                   src={slide.mobile_image_url}
                   alt={slide.title || "Hero Banner Mobile"}
-                  className="block sm:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+                  className="block sm:hidden absolute inset-0 w-full h-full object-contain object-center pointer-events-none"
                 />
                 {/* Desktop View Image (>= 640px) */}
                 <img
@@ -100,7 +98,7 @@ export default function Hero({ slides }: HeroProps) {
                     "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
                   }
                   alt={slide.title || "Hero Banner Desktop"}
-                  className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+                  className="hidden sm:block absolute inset-0 w-full h-full object-contain sm:object-cover object-center pointer-events-none"
                 />
               </>
             ) : (
@@ -110,12 +108,10 @@ export default function Hero({ slides }: HeroProps) {
                   "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
                 }
                 alt={slide.title || "Hero Banner"}
-                className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+                className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center pointer-events-none"
               />
             )}
 
-            {/* DARK GRADIENT OVERLAY FOR TEXT CONTRAST */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/40 sm:bg-gradient-to-r sm:from-black/90 sm:via-black/55 sm:to-black/30" />
 
             {/* ================= CONTENT CONTAINER ================= */}
             <div
@@ -133,30 +129,22 @@ export default function Hero({ slides }: HeroProps) {
                 flex-col
                 justify-center
                 items-start
-                pt-24
-                pb-20
+                pt-16
+                pb-14
                 sm:pt-32
                 sm:pb-24
               "
             >
-              {/* Subtitle Badge - Red & White Theme */}
-              {slide.subtitle && (
-                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-600 text-white font-extrabold tracking-[0.16em] uppercase text-xs sm:text-sm mb-3 sm:mb-4 shadow-lg shadow-red-600/30 border border-red-500">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" />
-                  <span>{slide.subtitle}</span>
-                </div>
-              )}
-
-              {/* Title (Red & White Theme) */}
+              {/* Title - Matching Image 1 (White top line, Red bottom line with drop-shadow) */}
               {slide.title && (() => {
                 const parts = slide.title.split(/(\.|\n)/);
                 if (parts.length > 2) {
                   const firstPart = parts.slice(0, 2).join("");
                   const secondPart = parts.slice(2).join("");
                   return (
-                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight drop-shadow-2xl">
-                      <span className="text-white">{firstPart} </span>
-                      <span className="text-red-600">{secondPart}</span>
+                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
+                      <span className="text-white block">{firstPart}</span>
+                      <span className="text-[#ed1c24] block mt-1">{secondPart}</span>
                     </h1>
                   );
                 }
@@ -166,15 +154,15 @@ export default function Hero({ slides }: HeroProps) {
                   const mainWords = words.slice(0, -1).join(" ");
                   const lastWord = words[words.length - 1];
                   return (
-                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight drop-shadow-2xl">
-                      <span className="text-white">{mainWords} </span>
-                      <span className="text-red-600">{lastWord}</span>
+                    <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
+                      <span className="text-white block">{mainWords}</span>
+                      <span className="text-[#ed1c24] block mt-1">{lastWord}</span>
                     </h1>
                   );
                 }
 
                 return (
-                  <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-2xl">
+                  <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
                     {slide.title}
                   </h1>
                 );
@@ -183,50 +171,6 @@ export default function Hero({ slides }: HeroProps) {
           </div>
         );
       })}
-
-      {/* ================= SLIDER DOTS ================= */}
-      {displaySlides.length > 1 && (
-        <div
-          className="
-            absolute
-            bottom-6
-            sm:bottom-10
-            left-1/2
-            z-20
-            flex
-            -translate-x-1/2
-            items-center
-            gap-2.5
-            px-4
-            py-2
-            rounded-full
-            bg-black/40
-            backdrop-blur-md
-            border
-            border-white/10
-          "
-        >
-          {displaySlides.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              onClick={() => setCurrentSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              className={`
-                h-1.5
-                rounded-full
-                transition-all
-                duration-300
-                ${
-                  index === currentSlide
-                    ? "w-8 bg-red-600"
-                    : "w-2 bg-white/40 hover:bg-white/70"
-                }
-              `}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

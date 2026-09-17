@@ -1,13 +1,32 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { qualityData } from "@/Data/About/quality.data";
 
 export default function Quality() {
   const data = qualityData;
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollToNext = (index: number) => {
+    if (sliderRef.current) {
+      const container = sliderRef.current;
+      const cards = container.children;
+      const nextIndex = (index + 1) % cards.length;
+      const nextCard = cards[nextIndex] as HTMLElement;
+      if (nextCard) {
+        nextCard.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "start",
+        });
+      }
+    }
+  };
 
   return (
-    <section className="relative overflow-hidden bg-white px-6 py-20 text-slate-900 md:px-12 md:py-28 lg:px-20">
+    <section id="quality" className="relative overflow-hidden bg-white px-6 py-20 text-slate-900 md:px-12 md:py-28 lg:px-20 scroll-mt-24">
       {/* Background Glow */}
       <div
         className="
@@ -83,7 +102,7 @@ export default function Quality() {
         {/* =========================================
             QUALITY CARDS
         ========================================= */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={sliderRef} className="flex w-full gap-5 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
           {data.points.map((point, index) => {
             const Icon = point.icon;
 
@@ -114,6 +133,9 @@ export default function Quality() {
                   group
                   relative
                   min-h-[300px]
+                  w-full
+                  shrink-0
+                  snap-center
                   overflow-hidden
                   border
                   border-white/10
@@ -122,6 +144,7 @@ export default function Quality() {
                   duration-500
                   hover:border-[#ed1c24]/50
                   hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]
+                  md:w-auto
                   md:p-8
                 "
                 style={{
@@ -240,25 +263,23 @@ export default function Quality() {
                     {point.description}
                   </p>
 
+                  {/* Bottom Center Arrow Icon (matching sketch & click to slide - Mobile Only) */}
+                  <div className="mt-8 flex items-center justify-center md:hidden">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollToNext(index);
+                      }}
+                      aria-label="Next slide"
+                      className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#ed1c24] hover:bg-[#ed1c24] hover:text-white group-hover:border-[#ed1c24] group-hover:bg-[#ed1c24] group-hover:text-white group-hover:scale-110 shadow-md"
+                    >
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
+
                 </div>
 
-                {/* =================================
-                    BOTTOM RED LINE
-                ================================= */}
-                <div
-                  className="
-                    absolute
-                    bottom-0
-                    left-0
-                    z-20
-                    h-[2px]
-                    w-0
-                    bg-[#ed1c24]
-                    transition-all
-                    duration-500
-                    group-hover:w-full
-                  "
-                />
               </motion.div>
             );
           })}

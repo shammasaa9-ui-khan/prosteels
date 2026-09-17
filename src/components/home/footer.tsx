@@ -845,12 +845,11 @@ export default function Footer() {
 
         {/* =====================================================
             DESKTOP BOTTOM FOOTER
-            UNCHANGED
         ====================================================== */}
-        <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-5 px-6 py-5 sm:px-8 lg:flex-row lg:px-16">
+        <div className="mx-auto grid max-w-[1680px] grid-cols-1 items-center gap-5 px-6 py-5 sm:px-8 lg:grid-cols-3 lg:px-16">
 
           {/* Copyright */}
-          <div className="text-center text-xs text-[#7890a9] lg:text-left">
+          <div className="text-center text-xs text-[#7890a9] lg:text-left justify-self-center lg:justify-self-start">
             © 2026{" "}
             <span className="text-[#2196f3]">
               Prosteels
@@ -859,7 +858,7 @@ export default function Footer() {
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center gap-3 justify-self-center">
             {footerData.socialLinks.map((social) => {
               const Icon = social.icon;
 
@@ -907,6 +906,8 @@ export default function Footer() {
               text-[#7890a9]
               transition-colors
               hover:text-white
+              justify-self-center
+              lg:justify-self-end
             "
           >
             Back to top

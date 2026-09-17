@@ -5,20 +5,84 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { productsData } from "@/Data/product.data";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export default function ProductsSections() {
   const [active, setActive] = useState(0);
+
   const total = productsData.length;
 
-  // Automatic rotation
+  /* =========================================================
+     NEXT SLIDE
+  ========================================================== */
+
+  const nextSlide = () => {
+    setActive((prev) => (prev + 1) % total);
+  };
+
+  /* =========================================================
+     PREVIOUS SLIDE
+  ========================================================== */
+
+  const prevSlide = () => {
+    setActive((prev) => (prev - 1 + total) % total);
+  };
+
+  /* =========================================================
+     DESKTOP ONLY AUTO SLIDE
+
+     Desktop >= 1024px  → AUTO SLIDE
+     Tablet  < 1024px   → NO AUTO SLIDE
+     Mobile  < 1024px   → NO AUTO SLIDE
+
+     Interval: 5 seconds
+  ========================================================== */
+
   useEffect(() => {
     if (total <= 1) return;
 
-    const interval = setInterval(() => {
-      setActive((prev) => (prev + 1) % total);
-    }, 4000);
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
 
-    return () => clearInterval(interval);
+    let interval: ReturnType<typeof setInterval> | null = null;
+
+    const startAutoSlide = () => {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+
+      if (mediaQuery.matches) {
+        interval = setInterval(() => {
+          setActive((prev) => (prev + 1) % total);
+        }, 5000);
+      }
+    };
+
+    // Start on page load
+    startAutoSlide();
+
+    // Detect desktop/mobile change
+    const handleMediaChange = () => {
+      startAutoSlide();
+    };
+
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+
+      mediaQuery.removeEventListener(
+        "change",
+        handleMediaChange
+      );
+    };
   }, [total]);
+
+  /* =========================================================
+     CALCULATE CARD POSITION
+  ========================================================== */
 
   const getPosition = (index: number) => {
     let diff = index - active;
@@ -42,11 +106,15 @@ export default function ProductsSections() {
         bg-[#050505]
         pt-28
         pb-14
+        text-white
         md:pt-36
         md:pb-20
       "
     >
-      {/* ================= BACKGROUND ================= */}
+      {/* =====================================================
+          BACKGROUND
+      ====================================================== */}
+
       <div className="pointer-events-none absolute inset-0">
         <div
           className="
@@ -64,7 +132,10 @@ export default function ProductsSections() {
         />
       </div>
 
-      {/* ================= CONTAINER ================= */}
+      {/* =====================================================
+          MAIN CONTAINER
+      ====================================================== */}
+
       <div
         className="
           relative
@@ -75,7 +146,10 @@ export default function ProductsSections() {
           lg:px-8
         "
       >
-        {/* ================= HEADING ================= */}
+        {/* ===================================================
+            HEADING
+        ==================================================== */}
+
         <div className="mx-auto max-w-3xl text-center">
           <p
             className="
@@ -104,32 +178,50 @@ export default function ProductsSections() {
           </h2>
         </div>
 
-        {/* ================= 3D CAROUSEL ================= */}
+        {/* ===================================================
+            PRODUCT CAROUSEL
+
+            MOBILE:
+            280 x 400
+
+            SMALL:
+            290 x 410
+
+            TABLET:
+            300 x 420
+
+            DESKTOP:
+            290 x 380
+        ==================================================== */}
+
         <div
           className="
             relative
             mx-auto
             mt-12
-            h-[410px]
+            h-[460px]
             w-full
             max-w-[1050px]
             [perspective:1400px]
+
             sm:mt-14
+            sm:h-[470px]
+
             md:mt-16
+            md:h-[480px]
+
+            lg:h-[410px]
           "
         >
           {productsData.map((product, index) => {
             const position = getPosition(index);
+
             const isCenter = position === 0;
 
-            /*
-             * Your current product data does not contain description.
-             * This makes description optional without changing
-             * your product.data.ts file.
-             */
-            const productWithDescription = product as typeof product & {
-              description?: string;
-            };
+            const productWithDescription =
+              product as typeof product & {
+                description?: string;
+              };
 
             return (
               <motion.div
@@ -138,74 +230,169 @@ export default function ProductsSections() {
                   absolute
                   left-1/2
                   top-1/2
-                  h-[340px]
-                  w-[240px]
-                  md:h-[380px]
-                  md:w-[290px]
+
+                  /* =========================
+                     MOBILE
+                  ========================== */
+
+                  h-[400px]
+                  w-[280px]
+
+                  cursor-grab
+                  active:cursor-grabbing
+
+                  /* =========================
+                     SMALL MOBILE
+                  ========================== */
+
+                  sm:h-[410px]
+                  sm:w-[290px]
+
+                  /* =========================
+                     TABLET
+                  ========================== */
+
+                  md:h-[420px]
+                  md:w-[300px]
+
+                  /* =========================
+                     DESKTOP
+                     ORIGINAL SIZE
+                  ========================== */
+
+                  lg:h-[380px]
+                  lg:w-[290px]
                 "
                 initial={false}
                 animate={{
+                  /* =================================================
+                     HORIZONTAL POSITION
+                  ================================================== */
+
                   x:
                     position === 0
                       ? "-50%"
                       : position === -1
-                      ? "calc(-50% - 275px)"
-                      : position === 1
-                      ? "calc(-50% + 275px)"
-                      : position === -2
-                      ? "calc(-50% - 470px)"
-                      : "calc(-50% + 470px)",
+                        ? "calc(-50% - 275px)"
+                        : position === 1
+                          ? "calc(-50% + 275px)"
+                          : position === -2
+                            ? "calc(-50% - 470px)"
+                            : "calc(-50% + 470px)",
+
+                  /* =================================================
+                     VERTICAL POSITION
+                  ================================================== */
 
                   y: "-50%",
+
+                  /* =================================================
+                     SCALE
+                  ================================================== */
 
                   scale:
                     isCenter
                       ? 1
                       : Math.abs(position) === 1
-                      ? 0.78
-                      : 0.6,
+                        ? 0.78
+                        : 0.6,
+
+                  /* =================================================
+                     3D ROTATION
+                  ================================================== */
 
                   rotateY:
                     position === 0
                       ? 0
                       : position === -1
-                      ? 26
-                      : position === 1
-                      ? -26
-                      : position === -2
-                      ? 38
-                      : -38,
+                        ? 26
+                        : position === 1
+                          ? -26
+                          : position === -2
+                            ? 38
+                            : -38,
+
+                  /* =================================================
+                     Z ROTATION
+                  ================================================== */
 
                   rotateZ:
                     position === -1
                       ? -3
                       : position === 1
-                      ? 3
-                      : 0,
+                        ? 3
+                        : 0,
+
+                  /* =================================================
+                     OPACITY
+                  ================================================== */
 
                   opacity:
                     Math.abs(position) > 2
                       ? 0
                       : position === 0
-                      ? 1
-                      : 0.5,
+                        ? 1
+                        : 0.5,
+
+                  /* =================================================
+                     Z INDEX
+                  ================================================== */
 
                   zIndex:
                     position === 0
                       ? 30
-                      : position === -1 || position === 1
-                      ? 20
-                      : 10,
+                      : position === -1 ||
+                          position === 1
+                        ? 20
+                        : 10,
                 }}
                 transition={{
                   duration: 0.8,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease,
+                }}
+                /* =================================================
+                   DRAG / SWIPE
+                ================================================== */
+
+                drag="x"
+                dragConstraints={{
+                  left: 0,
+                  right: 0,
+                }}
+                dragElastic={0.15}
+                dragMomentum={false}
+                onDragEnd={(_, info) => {
+                  const swipeDistance = info.offset.x;
+
+                  const swipeVelocity = info.velocity.x;
+
+                  /* LEFT → NEXT */
+
+                  if (
+                    swipeDistance < -70 ||
+                    swipeVelocity < -500
+                  ) {
+                    nextSlide();
+                  }
+
+                  /* RIGHT → PREVIOUS */
+
+                  else if (
+                    swipeDistance > 70 ||
+                    swipeVelocity > 500
+                  ) {
+                    prevSlide();
+                  }
                 }}
                 style={{
                   transformStyle: "preserve-3d",
+                  touchAction: "pan-y",
                 }}
               >
-                {/* ================= CARD ================= */}
+                {/* =================================================
+                    CARD
+                ================================================== */}
+
                 <div
                   className={`
                     relative
@@ -216,6 +403,7 @@ export default function ProductsSections() {
                     border
                     bg-[#111]
                     shadow-2xl
+
                     ${
                       isCenter
                         ? "border-white/15 shadow-black/50"
@@ -223,17 +411,25 @@ export default function ProductsSections() {
                     }
                   `}
                 >
-                  {/* ================= IMAGE ================= */}
+                  {/* =================================================
+                      IMAGE
+
+                      IMPORTANT:
+                      No priority={isCenter}
+                      This avoids the Next.js preload selector error.
+                  ================================================== */}
+
                   <div className="absolute inset-0">
                     <Image
                       src={product.image}
                       alt={product.title}
                       fill
-                      sizes="(max-width: 768px) 240px, 290px"
+                      sizes="(max-width: 639px) 280px, (max-width: 767px) 290px, (max-width: 1023px) 300px, 290px"
                       className={`
                         object-cover
                         transition-transform
                         duration-700
+
                         ${
                           isCenter
                             ? "scale-100"
@@ -242,7 +438,8 @@ export default function ProductsSections() {
                       `}
                     />
 
-                    {/* Dark Gradient */}
+                    {/* IMAGE OVERLAY */}
+
                     <div
                       className="
                         absolute
@@ -254,7 +451,8 @@ export default function ProductsSections() {
                       "
                     />
 
-                    {/* Extra Bottom Shadow */}
+                    {/* BOTTOM GRADIENT */}
+
                     <div
                       className="
                         absolute
@@ -269,7 +467,10 @@ export default function ProductsSections() {
                     />
                   </div>
 
-                  {/* ================= NUMBER ================= */}
+                  {/* =================================================
+                      PRODUCT NUMBER
+                  ================================================== */}
+
                   <div className="absolute right-4 top-4">
                     <div
                       className="
@@ -292,7 +493,10 @@ export default function ProductsSections() {
                     </div>
                   </div>
 
-                  {/* ================= CONTENT ================= */}
+                  {/* =================================================
+                      PRODUCT CONTENT
+                  ================================================== */}
+
                   <AnimatePresence mode="wait">
                     {isCenter && (
                       <motion.div
@@ -321,7 +525,8 @@ export default function ProductsSections() {
                           md:p-6
                         "
                       >
-                        {/* Category */}
+                        {/* CATEGORY */}
+
                         <p
                           className="
                             mb-2
@@ -335,7 +540,8 @@ export default function ProductsSections() {
                           {product.category}
                         </p>
 
-                        {/* Title */}
+                        {/* TITLE */}
+
                         <h3
                           className="
                             text-2xl
@@ -347,7 +553,8 @@ export default function ProductsSections() {
                           {product.title}
                         </h3>
 
-                        {/* Description */}
+                        {/* DESCRIPTION */}
+
                         {productWithDescription.description && (
                           <p
                             className="
@@ -358,11 +565,14 @@ export default function ProductsSections() {
                               md:text-sm
                             "
                           >
-                            {productWithDescription.description}
+                            {
+                              productWithDescription.description
+                            }
                           </p>
                         )}
 
-                        {/* Button */}
+                        {/* VIEW PRODUCT */}
+
                         <button
                           type="button"
                           className="
@@ -376,6 +586,7 @@ export default function ProductsSections() {
                             text-black
                             transition-all
                             duration-300
+
                             hover:bg-blue-600
                             hover:text-white
                             hover:shadow-lg
@@ -383,7 +594,10 @@ export default function ProductsSections() {
                           "
                         >
                           View Product
-                          <span className="ml-2">↗</span>
+
+                          <span className="ml-2">
+                            →
+                          </span>
                         </button>
                       </motion.div>
                     )}
@@ -394,31 +608,87 @@ export default function ProductsSections() {
           })}
         </div>
 
-        {/* ================= CONTROLS ================= */}
-        <div className="mt-2 flex items-center justify-center gap-2">
-          {productsData.map((product, index) => (
-            <button
-              key={`dot-${product.id}-${index}`}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-label={`Show ${product.title}`}
-              className={`
-                h-1.5
-                rounded-full
-                transition-all
-                duration-500
-                ${
-                  active === index
-                    ? "w-8 bg-blue-500"
-                    : "w-1.5 bg-white/20 hover:bg-white/40"
-                }
-              `}
-            />
-          ))}
+        {/* =====================================================
+            ARROW CONTROLS
+
+            NO DOTS
+        ====================================================== */}
+
+        <div
+          className="
+            mt-2
+            flex
+            items-center
+            justify-center
+            gap-5
+          "
+        >
+          {/* PREVIOUS */}
+
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous product"
+            className="
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-white/5
+              text-white
+              transition-all
+              duration-300
+
+              hover:border-blue-500/40
+              hover:bg-blue-600
+            "
+          >
+            ←
+          </button>
+
+          {/* NEXT */}
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next product"
+            className="
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/10
+              bg-white/5
+              text-white
+              transition-all
+              duration-300
+
+              hover:border-blue-500/40
+              hover:bg-blue-600
+            "
+          >
+            →
+          </button>
         </div>
 
-        {/* ================= BOTTOM TEXT ================= */}
-        <div className="mt-6 text-center">
+        {/* =====================================================
+            SWIPE HINT
+        ====================================================== */}
+
+       
+
+        {/* =====================================================
+            BOTTOM TEXT
+        ====================================================== */}
+
+        <div className="mt-5 text-center">
           <p
             className="
               text-[10px]

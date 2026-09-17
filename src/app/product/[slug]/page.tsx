@@ -140,7 +140,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {/* Inquiry Action Buttons */}
               <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
                 <Link
-                  href="/contact"
+                  href="/get-a-quote"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-7 py-3.5 text-sm font-bold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition-all"
                 >
                   Inquire & Get Quote

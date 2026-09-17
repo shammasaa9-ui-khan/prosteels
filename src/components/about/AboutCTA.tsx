@@ -21,14 +21,6 @@ export default function AboutCTA() {
           transition={{ duration: 0.6 }}
           className="relative overflow-hidden bg-white border border-[#ded5c6] rounded-2xl px-6 py-14 text-center md:px-14 md:py-20 shadow-md"
         >
-          {/* ================= CORNER LINES ================= */}
-
-          {/* Top Left */}
-          <div className="absolute left-0 top-0 h-16 w-16 border-l-2 border-t-2 border-red-600 rounded-tl-2xl" />
-
-          {/* Bottom Right */}
-          <div className="absolute bottom-0 right-0 h-16 w-16 border-b-2 border-r-2 border-red-600 rounded-br-2xl" />
-
           {/* ================= CONTENT ================= */}
           <div className="relative">
             {/* Eyebrow */}

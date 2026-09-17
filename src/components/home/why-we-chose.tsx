@@ -1,13 +1,32 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { whyChooseUsData } from "@/Data/why_choose_us.data";
 
 export default function WhyChooseUs() {
   const data = whyChooseUsData;
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollToNext = (index: number) => {
+    if (sliderRef.current) {
+      const container = sliderRef.current;
+      const cards = container.children;
+      const nextIndex = (index + 1) % cards.length;
+      const nextCard = cards[nextIndex] as HTMLElement;
+      if (nextCard) {
+        nextCard.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "start",
+        });
+      }
+    }
+  };
 
   return (
-    <section className="relative overflow-hidden bg-white px-6 py-20 text-black md:px-12 md:py-28 lg:px-20">
+    <section id="why-prosteels" className="relative overflow-hidden bg-white px-6 py-20 text-black md:px-12 md:py-28 lg:px-20 scroll-mt-24">
 
       {/* ================= BACKGROUND ================= */}
       <div
@@ -80,10 +99,20 @@ export default function WhyChooseUs() {
 
         {/* ================= FEATURES GRID ================= */}
         <div
+          ref={sliderRef}
           className="
-            grid
+            flex
+            w-full
             gap-5
+            overflow-x-auto
+            pb-6
+            snap-x
+            snap-mandatory
+            scroll-smooth
+            sm:grid
             sm:grid-cols-2
+            sm:overflow-visible
+            sm:pb-0
             lg:grid-cols-4
           "
         >
@@ -118,6 +147,9 @@ export default function WhyChooseUs() {
                   relative
                   flex
                   min-h-[300px]
+                  w-full
+                  shrink-0
+                  snap-center
                   flex-col
                   justify-between
                   overflow-hidden
@@ -132,6 +164,7 @@ export default function WhyChooseUs() {
                   duration-500
                   hover:border-[#ed1c24]/40
                   hover:shadow-xl
+                  sm:w-auto
                   md:p-8
                 "
                 style={{
@@ -236,25 +269,22 @@ export default function WhyChooseUs() {
                     {feature.description}
                   </p>
 
-                </div>
+                  {/* Bottom Center Arrow Icon (Click to slide to next card - Mobile Only) */}
+                  <div className="mt-8 flex items-center justify-center sm:hidden">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollToNext(index);
+                      }}
+                      aria-label="Next slide"
+                      className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-[#ed1c24] hover:bg-[#ed1c24] hover:text-white group-hover:border-[#ed1c24] group-hover:bg-[#ed1c24] group-hover:text-white group-hover:scale-110 shadow-md"
+                    >
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
 
-                {/* ================= HOVER ONLY RED LINE ================= */}
-                <div
-                  className="
-                    relative
-                    z-10
-                    mt-8
-                    h-[2px]
-                    w-0
-                    bg-[#ed1c24]
-                    opacity-0
-                    transition-all
-                    duration-500
-                    ease-out
-                    group-hover:w-[62px]
-                    group-hover:opacity-100
-                  "
-                />
+                </div>
 
               </motion.div>
             );

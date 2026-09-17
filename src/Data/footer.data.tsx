@@ -1,35 +1,33 @@
 import {
   FaFacebookF,
   FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
 } from "react-icons/fa";
 
 export const footerData = {
   products: [
-    { title: "TMT Bars", href: "#" },
-    { title: "Steel Pipes", href: "#" },
-    { title: "Structural Steel", href: "#" },
-    { title: "Roofing Sheets", href: "#" },
-    { title: "GI Sheets", href: "#" },
-    { title: "Accessories", href: "#" },
+    { title: "TMT Bars", href: "/product" },
+    { title: "Steel Pipes", href: "/product" },
+    { title: "Structural Steel", href: "/product" },
+    { title: "Roofing Sheets", href: "/product" },
+    { title: "GI Sheets", href: "/product" },
+    { title: "Accessories", href: "/product" },
   ],
 
   company: [
-    { title: "About Us", href: "#" },
-    { title: "Our Branches", href: "#" },
-    { title: "Why Prosteels", href: "#" },
-    { title: "Quality Assurance", href: "#" },
-    { title: "Careers", href: "#" },
-    { title: "Contact Us", href: "#" },
+    { title: "About Us", href: "/about" },
+    { title: "Our Branches", href: "/contact" },
+    { title: "Why Prosteels", href: "/#why-prosteels" },
+    { title: "Quality Assurance", href: "/about#quality" },
+    { title: "Careers", href: "/contact" },
+    { title: "Contact Us", href: "/contact" },
   ],
 
   support: [
-    { title: "FAQs", href: "#" },
-    { title: "Delivery Information", href: "#" },
-    { title: "Return & Refund", href: "#" },
-    { title: "Terms & Conditions", href: "#" },
-    { title: "Privacy Policy", href: "#" },
+    { title: "FAQs", href: "/#faqs" },
+    { title: "Delivery Information", href: "/contact" },
+    { title: "Return & Refund", href: "/contact" },
+    { title: "Terms & Conditions", href: "/contact" },
+    { title: "Privacy Policy", href: "/contact" },
   ],
 
   contact: {
@@ -67,23 +65,13 @@ export const footerData = {
   socialLinks: [
     {
       label: "Facebook",
-      href: "#",
+      href: "https://facebook.com",
       icon: FaFacebookF,
     },
     {
       label: "Instagram",
-      href: "#",
+      href: "https://instagram.com",
       icon: FaInstagram,
-    },
-    {
-      label: "LinkedIn",
-      href: "#",
-      icon: FaLinkedinIn,
-    },
-    {
-      label: "YouTube",
-      href: "#",
-      icon: FaYoutube,
     },
   ],
 
