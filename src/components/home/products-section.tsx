@@ -107,7 +107,7 @@ export default function ProductsSection({
   return (
     <section
       id="products"
-      className="relative bg-white py-24 text-zinc-900 sm:py-28"
+      className="relative bg-white py-10 sm:py-20 md:py-28 text-zinc-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -115,18 +115,16 @@ export default function ProductsSection({
             HEADER
         ===================================================== */}
 
-        <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div className="mx-auto mb-6 sm:mb-10 md:mb-14 max-w-3xl text-center">
 
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-700">
+          <div className="mb-2 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-700 shadow-xs">
             <Building2 className="h-3.5 w-3.5" />
             Premium Building Materials
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl md:text-5xl">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 leading-tight">
             Quality Products
           </h1>
-
-         
 
         </div>
 
@@ -135,17 +133,17 @@ export default function ProductsSection({
         ===================================================== */}
 
         {brands.length > 0 && (
-          <div className="mb-8 rounded-2xl border border-zinc-200 bg-zinc-50/60 p-6">
+          <div className="mb-5 sm:mb-8 rounded-2xl border border-zinc-200 bg-zinc-50/60 p-4 sm:p-6">
 
-            <div className="mb-4 flex flex-col gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-3 sm:mb-4 flex flex-col gap-2 border-b border-zinc-200 pb-3 sm:pb-4 sm:flex-row sm:items-center sm:justify-between">
 
               <div>
-                <h3 className="flex items-center gap-2 text-base font-bold text-zinc-900">
+                <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-zinc-900">
                   <Tag className="h-4 w-4 text-amber-600" />
                   Available Brands
                 </h3>
 
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-0.5 text-xs text-zinc-500">
                   Trusted brands for quality and reliable building solutions.
                 </p>
               </div>
@@ -162,7 +160,7 @@ export default function ProductsSection({
 
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
 
               {brands.map((brand) => {
                 const isSelected =
@@ -177,7 +175,7 @@ export default function ProductsSection({
                         isSelected ? "" : brand
                       )
                     }
-                    className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all duration-200 sm:text-sm ${
+                    className={`rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 sm:px-4 sm:py-2 sm:text-sm ${
                       isSelected
                         ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
                         : "border-zinc-200 bg-white text-zinc-800 hover:border-amber-500/60 hover:text-amber-700"
@@ -233,16 +231,18 @@ export default function ProductsSection({
         )}
 
         {/* =====================================================
-            SEARCH + BRAND FILTER
+            PREMIUM SEARCH + BRAND FILTER
         ===================================================== */}
 
-        <div className="mb-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm sm:flex-row">
+        <div className="mb-6 sm:mb-8 flex flex-col items-center justify-between gap-3.5 sm:gap-4 rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-shadow sm:flex-row">
 
-          {/* SEARCH */}
+          {/* PREMIUM SEARCH INPUT */}
 
-          <div className="relative w-full sm:max-w-md">
+          <div className="relative w-full sm:max-w-md group">
 
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <div className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg bg-amber-500/10 p-1.5 text-amber-600 transition-colors group-focus-within:bg-amber-500 group-focus-within:text-zinc-950">
+              <Search className="h-4 w-4" />
+            </div>
 
             <input
               type="text"
@@ -251,8 +251,18 @@ export default function ProductsSection({
               onChange={(e) =>
                 setSearchQuery(e.target.value)
               }
-              className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+              className="w-full rounded-xl border border-zinc-200/90 bg-white py-2.5 sm:py-3 pl-11 pr-9 text-xs sm:text-sm font-medium text-zinc-900 outline-none shadow-2xs transition-all placeholder:text-zinc-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
             />
+
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-100 text-[10px] font-bold text-zinc-500 transition hover:bg-zinc-200 hover:text-zinc-800"
+              >
+                ✕
+              </button>
+            )}
 
           </div>
 
