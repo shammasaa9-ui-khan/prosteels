@@ -5,62 +5,54 @@ export const brandData = {
     {
       id: 1,
       name: "BuildCore",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/brands/A1.png",
     },
     {
       id: 2,
       name: "CemStone",
-      logo: "/images/aboutlogo.png",
-    }, 
+      logo: "/images/brands/amc.png",
+    },
     {
       id: 3,
       name: "SteelCraft",
-      logo: "/images/aboutlogo2.png",
-    }, 
+      logo: "/images/brands/hpil.png",
+    },
     {
       id: 4,
       name: "PrimeBlock",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/brands/idl.png",
     },
     {
       id: 5,
       name: "UltraBuild",
-      logo: "/images/aboutlogo.png",
+      logo: "/images/brands/ple.png",
     },
     {
       id: 6,
       name: "ProCera",
-      logo: "/images/aboutlogo2.png",
+      logo: "/images/brands/sah.png",
     },
     {
       id: 7,
       name: "StoneMax",
-      logo: "/images/brands/oip.jpg",
+      logo: "/images/brands/tmt.png",
     },
     {
       id: 8,
       name: "Structura",
-      logo: "/images/aboutlogo.png",
+      logo: "/images/brands/oip.jpg",
     },
     {
       id: 9,
       name: "EcoBuild",
-      logo: "/images/aboutlogo1.png",
+      logo: "/images/brands/img.png",
     },
-    {
+    
+     {
       id: 10,
-      name: "MasterMix",
-      logo: "/images/aboutlogo2.png",
+      name: "EcoBuild",
+      logo: "/images/brands/varsha.png",
     },
-    {
-      id: 11,
-      name: "RoofLine",
-      logo: "/images/aboutlogo1.png",
-    },
-    {
-      id: 12,
-      name: "TerraStone",
-      logo: "/images/aboutlogo.png",
-    },
+    
   ],
 };
