@@ -60,7 +60,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans flex flex-col selection:bg-amber-500 selection:text-black">
      
-    <Hero slides={slides} />
+    <Hero slides={slides} isLoading={isLoading} />
 
 <AboutProsteels />
 

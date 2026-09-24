@@ -5,45 +5,64 @@ import { HeroSlide } from "@/types/database";
 
 interface HeroProps {
   slides: HeroSlide[];
+  isLoading?: boolean;
 }
 
-export default function Hero({ slides }: HeroProps) {
+const DEFAULT_SLIDES: HeroSlide[] = [
+  {
+    id: "default-1",
+    title: "PREMIUM STRUCTURAL STEEL",
+    subtitle: "Engineered for Extreme Durability",
+    description:
+      "Providing high-grade reinforcement bars, structural beams, and customized steel solutions for commercial infrastructure worldwide.",
+    image_url: "/images/CTA.webp",
+    button_text: "Browse Products",
+    button_link: "#products",
+    display_order: 0,
+    is_active: true,
+    created_at: "",
+    updated_at: "",
+  },
+];
+
+export default function Hero({ slides, isLoading }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Fallback hero slide
-  const displaySlides =
-    slides.length > 0
-      ? slides
-      : [
-          {
-            id: "fallback-1",
-            title: "PREMIUM STRUCTURAL STEEL",
-            subtitle: "Engineered for Extreme Durability",
-            description:
-              "Providing high-grade reinforcement bars, structural beams, and customized steel solutions for commercial infrastructure worldwide.",
-            image_url:
-              "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200",
-            button_text: "Browse Products",
-            button_link: "#products",
-            display_order: 0,
-            is_active: true,
-            created_at: "",
-            updated_at: "",
-          },
-        ];
+  const isShowLoadingScreen = Boolean(
+    isLoading || (slides.length === 0 && isLoading !== false)
+  );
 
-  // Auto slide
+  const displaySlides = slides.length > 0 ? slides : DEFAULT_SLIDES;
+
+  // Auto slide - Hook called unconditionally
   useEffect(() => {
+    if (isShowLoadingScreen) return;
+
     const totalSlides = displaySlides.length;
 
     if (totalSlides <= 1) return;
 
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
-  }, [displaySlides.length]);
+  }, [displaySlides.length, isShowLoadingScreen]);
+
+  // Conditional loading view after all hooks
+  if (isShowLoadingScreen) {
+    return (
+      <section className="relative w-full h-[100dvh] min-h-[100dvh] overflow-hidden bg-[#080808] flex items-center justify-center">
+        <div className="relative flex items-center justify-center p-6">
+          <img
+            src="/images/Logo.png"
+            alt="Prosteels"
+            className="h-36 w-auto sm:h-44 md:h-52 lg:h-60 object-contain animate-pulse drop-shadow-[0_10px_35px_rgba(229,36,39,0.2)]"
+          />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -70,8 +89,8 @@ export default function Hero({ slides }: HeroProps) {
               h-full
               flex
               items-center
-              transition-all
-              duration-1000
+              transition-opacity
+              duration-700
               ease-in-out
               will-change-transform
               transform-gpu
@@ -82,34 +101,34 @@ export default function Hero({ slides }: HeroProps) {
               }
             `}
           >
-            {/* RESPONSIVE MAIN IMAGE - RIGHT ALIGNED ON MOBILE TO PRESERVE RIGHT CONTENT */}
+            {/* RESPONSIVE MAIN IMAGE */}
             {slide.mobile_image_url ? (
               <>
                 {/* Mobile View Image (< 640px) */}
-                <img
-                  src={slide.mobile_image_url}
-                  alt={slide.title || "Hero Banner Mobile"}
-                  className="block sm:hidden absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
-                />
+                {slide.mobile_image_url && (
+                  <img
+                    src={slide.mobile_image_url}
+                    alt={slide.title || "Hero Banner Mobile"}
+                    className="block sm:hidden absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
+                  />
+                )}
                 {/* Desktop View Image (>= 640px) */}
-                <img
-                  src={
-                    slide.image_url ||
-                    "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
-                  }
-                  alt={slide.title || "Hero Banner Desktop"}
-                  className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-                />
+                {slide.image_url && (
+                  <img
+                    src={slide.image_url}
+                    alt={slide.title || "Hero Banner Desktop"}
+                    className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+                  />
+                )}
               </>
             ) : (
-              <img
-                src={
-                  slide.image_url ||
-                  "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1200"
-                }
-                alt={slide.title || "Hero Banner"}
-                className="absolute inset-0 w-full h-full object-cover object-right sm:object-center pointer-events-none"
-              />
+              slide.image_url && (
+                <img
+                  src={slide.image_url}
+                  alt={slide.title || "Hero Banner"}
+                  className="absolute inset-0 w-full h-full object-cover object-right sm:object-center pointer-events-none"
+                />
+              )
             )}
 
 

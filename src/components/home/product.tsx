@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { productsData } from "@/Data/product.data";
@@ -573,10 +574,12 @@ export default function ProductsSections() {
 
                         {/* VIEW PRODUCT */}
 
-                        <button
-                          type="button"
+                        <Link
+                          href={`/product`}
                           className="
                             mt-4
+                            inline-flex
+                            items-center
                             rounded-full
                             bg-white
                             px-5
@@ -598,7 +601,7 @@ export default function ProductsSections() {
                           <span className="ml-2">
                             →
                           </span>
-                        </button>
+                        </Link>
                       </motion.div>
                     )}
                   </AnimatePresence>

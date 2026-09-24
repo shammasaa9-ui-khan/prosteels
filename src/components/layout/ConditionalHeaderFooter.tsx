@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/home/header";
 import Footer from "@/components/home/footer";
@@ -14,6 +14,10 @@ interface ConditionalHeaderFooterProps {
 export default function ConditionalHeaderFooter({ children }: ConditionalHeaderFooterProps) {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/admin");
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   if (isAdminRoute) {
     return <main className="min-h-screen">{children}</main>;

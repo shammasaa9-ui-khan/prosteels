@@ -178,60 +178,70 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {/* Left Column: Heading & Brand Logos Grid */}
             <div className="lg:col-span-6 space-y-8">
               
-              {/* Red Bold Heading (Screenshot 2 Style) */}
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-red-600 tracking-tight leading-tight">
-                Top Brands For {product.name}
-              </h2>
+
 
               {/* Brand Logos / Cards Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
-                {customLogos.length > 0 ? (
-                  customLogos.map((logoUrl, idx) => (
-                    <div
-                      key={idx}
-                      className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-white p-3 shadow-xs hover:shadow-md hover:border-red-500/40 transition-all flex items-center justify-center"
-                    >
-                      <Image
-                        src={logoUrl}
-                        alt={`Brand ${idx + 1}`}
-                        fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                        className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                  ))
-                ) : brandList.length > 0 ? (
-                  brandList.map(([brandName, brandImg], idx) => (
-                    <div
-                      key={idx}
-                      className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs hover:shadow-md hover:border-red-500/40 transition-all flex flex-col items-center justify-center text-center"
-                    >
-                      {brandImg ? (
-                        <Image
-                          src={brandImg}
-                          alt={brandName}
-                          fill
-                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                          className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex flex-col items-center justify-center p-2">
-                          <Award className="h-5 w-5 text-red-600 mb-1" />
-                          <span className="text-xs font-bold text-zinc-800 uppercase tracking-wider">
-                            {brandName}
-                          </span>
+              {(() => {
+                const totalLogos = customLogos.length > 0 ? customLogos.length : brandList.length;
+                const gridColsClass = 
+                  totalLogos === 1 
+                    ? "grid-cols-1 max-w-md lg:max-w-lg" 
+                    : totalLogos === 2 
+                    ? "grid-cols-1 sm:grid-cols-2" 
+                    : "grid-cols-2 sm:grid-cols-3";
+                const aspectClass = totalLogos === 1 ? "aspect-[16/9] sm:aspect-[16/8] p-6 sm:p-8" : "aspect-[16/10] p-3 sm:p-4";
+
+                return (
+                  <div className={`grid gap-4 sm:gap-6 ${gridColsClass}`}>
+                    {customLogos.length > 0 ? (
+                      customLogos.map((logoUrl, idx) => (
+                        <div
+                          key={idx}
+                          className={`group relative ${aspectClass} overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white shadow-xs hover:shadow-lg hover:border-red-500/40 transition-all flex items-center justify-center`}
+                        >
+                          <Image
+                            src={logoUrl}
+                            alt={`Brand ${idx + 1}`}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-contain p-3 sm:p-5 transition-transform duration-300 group-hover:scale-105"
+                          />
                         </div>
-                      )}
-                    </div>
-                  ))
-                ) : (
-                  <div className="col-span-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-center">
-                    <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
-                      Certified Industrial Grade Supply
-                    </p>
+                      ))
+                    ) : brandList.length > 0 ? (
+                      brandList.map(([brandName, brandImg], idx) => (
+                        <div
+                          key={idx}
+                          className={`group relative ${aspectClass} overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white shadow-xs hover:shadow-lg hover:border-red-500/40 transition-all flex flex-col items-center justify-center text-center`}
+                        >
+                          {brandImg ? (
+                            <Image
+                              src={brandImg}
+                              alt={brandName}
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                              className="object-contain p-3 sm:p-5 transition-transform duration-300 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="flex flex-col items-center justify-center p-4">
+                              <Award className="h-8 w-8 text-red-600 mb-2" />
+                              <span className="text-sm sm:text-base font-bold text-zinc-800 uppercase tracking-wider">
+                                {brandName}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      ))
+                    ) : (
+                      <div className="col-span-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-center">
+                        <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
+                          Certified Industrial Grade Supply
+                        </p>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                );
+              })()}
 
             </div>
 
