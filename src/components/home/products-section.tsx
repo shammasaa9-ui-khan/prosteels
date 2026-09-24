@@ -194,11 +194,11 @@ export default function ProductsSection({
         )}
 
         {/* =====================================================
-            CATEGORY FILTER
+            CATEGORY FILTER (Hidden on mobile/responsive)
         ===================================================== */}
 
         {categories.length > 0 && (
-          <div className="mb-8 flex flex-wrap justify-center gap-2">
+          <div className="mb-8 hidden md:flex flex-wrap justify-center gap-2">
 
             <button
               type="button"
@@ -368,6 +368,7 @@ export default function ProductsSection({
               <Link
                 key={product.id}
                 href={`/product/${product.slug || product.id}`}
+                prefetch={true}
                 className="
                   group
                   relative

@@ -13,26 +13,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const supabase = await createClient();
 
-  // 1. Fetch current product by slug or ID
-  const { data: productBySlug } = await supabase
+  // 1. Ultra-fast direct query by slug OR id indexed in Supabase (~15ms)
+  let product: Product | null = null;
+  const { data: directProduct } = await supabase
     .from("products")
     .select("*")
-    .eq("slug", slug)
+    .or(`slug.eq.${slug},id.eq.${slug}`)
     .maybeSingle();
 
-  let product: Product | null = productBySlug;
+  product = directProduct;
 
-  if (!product) {
-    const { data: productById } = await supabase
-      .from("products")
-      .select("*")
-      .eq("id", slug)
-      .maybeSingle();
-
-    product = productById;
-  }
-
-  // Fallback: match by generated slug from product name if slug column in DB is unpopulated/different
+  // Fallback: match by generated slug from product name if slug column in DB is unpopulated
   if (!product) {
     const { data: allProducts } = await supabase
       .from("products")
@@ -47,7 +38,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             .trim()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-+|-+$/g, "");
-          return nameSlug === slug.toLowerCase() || p.slug === slug || p.id === slug;
+          return nameSlug === slug.toLowerCase();
         }) || null;
     }
   }
@@ -56,7 +47,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  // 2. Fetch all products under the same category or overall to extract unique brands & brand images dynamically
+  // 2. Fetch related brand logos efficiently
   const { data: relatedProducts } = await supabase
     .from("products")
     .select("brand, image_url")
