@@ -78,7 +78,7 @@
 // //           className="flex w-[155px] shrink-0 items-center sm:w-[175px] md:w-[190px]"
 // //         >
 // //           <img
-// //             src="/images/logo%20bg1.png"
+// //             src="/images/logo%20bg1.webp"
 // //             alt="Prosteels"
 // //             className="h-auto w-full object-contain"
 // //           />
@@ -271,7 +271,7 @@
 //           className="flex w-[155px] shrink-0 items-center sm:w-[175px] md:w-[190px]"
 //         >
 //           <img
-//             src="/images/logo%20bg1.png"
+//             src="/images/logo%20bg1.webp"
 //             alt="Prosteels"
 //             className="h-auto w-full object-contain"
 //           />
@@ -455,7 +455,7 @@ export default function Navbar() {
           className="flex w-[155px] shrink-0 items-center sm:w-[175px] md:w-[190px]"
         >
           <img
-            src="/images/logo%20bg1.png"
+            src="/images/logo%20bg1.webp"
             alt="Prosteels"
             className="h-auto w-full object-contain"
           />

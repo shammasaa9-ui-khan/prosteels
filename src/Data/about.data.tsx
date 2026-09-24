@@ -9,7 +9,7 @@ export const aboutData = {
     "Since 2020, PROSTEELS has been a trusted factory outlet for quality steel, roofing, and construction materials. We supply durable products for residential, commercial, and industrial projects.",
 
   image: {
-    src: "/images/about.png",
+    src: "/images/about.webp",
     alt: "Prosteels construction materials",
   },
 

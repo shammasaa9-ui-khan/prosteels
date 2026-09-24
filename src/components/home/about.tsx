@@ -29,7 +29,7 @@ export default function About() {
               "
             >
               <Image
-                src="/images/about.png"
+                src="/images/about.webp"
                 alt={aboutData.image.alt}
                 fill
                 priority

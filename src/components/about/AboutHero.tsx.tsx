@@ -107,7 +107,7 @@ export default function AboutHero() {
               "
             >
               <Image
-                src="/images/aboutlogo1.png"
+                src="/images/aboutlogo1.webp"
                 alt="ProSteels"
                 fill
                 priority

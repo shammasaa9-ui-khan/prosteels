@@ -5,53 +5,53 @@ export const brandData = {
     {
       id: 1,
       name: "BuildCore",
-      logo: "/images/brands/A1.png",
+      logo: "/images/brands/A1.webp",
     },
     {
       id: 2,
       name: "CemStone",
-      logo: "/images/brands/amc.png",
+      logo: "/images/brands/amc.webp",
     },
     {
       id: 3,
       name: "SteelCraft",
-      logo: "/images/brands/hpil.png",
+      logo: "/images/brands/hpil.webp",
     },
     {
       id: 4,
       name: "PrimeBlock",
-      logo: "/images/brands/idl.png",
+      logo: "/images/brands/idl.webp",
     },
     {
       id: 5,
       name: "UltraBuild",
-      logo: "/images/brands/ple.png",
+      logo: "/images/brands/ple.webp",
     },
     {
       id: 6,
       name: "ProCera",
-      logo: "/images/brands/sah.png",
+      logo: "/images/brands/sah.webp",
     },
     {
       id: 7,
       name: "StoneMax",
-      logo: "/images/brands/tmt.png",
+      logo: "/images/brands/tmt.webp",
     },
     {
       id: 8,
       name: "Structura",
-      logo: "/images/brands/oip.jpg",
+      logo: "/images/brands/oip.webp",
     },
     {
       id: 9,
       name: "EcoBuild",
-      logo: "/images/brands/img.png",
+      logo: "/images/brands/img.webp",
     },
     
      {
       id: 10,
       name: "EcoBuild",
-      logo: "/images/brands/varsha.png",
+      logo: "/images/brands/varsha.webp",
     },
     
   ],

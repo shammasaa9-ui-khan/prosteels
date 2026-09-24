@@ -241,7 +241,7 @@ export default function ProsteelsChatbot() {
             "
           >
             <Image
-              src="/images/msg1.png"
+              src="/images/msg1.webp"
               alt="Prosteels Assistant"
               fill
               priority
@@ -317,7 +317,7 @@ export default function ProsteelsChatbot() {
                   "
                 >
                   <Image
-                    src="/images/msg1.png"
+                    src="/images/msg1.webp"
                     alt="Prosteels"
                     fill
                     sizes="44px"
@@ -431,7 +431,7 @@ export default function ProsteelsChatbot() {
                         "
                       >
                         <Image
-                          src="/images/msg1.png"
+                          src="/images/msg1.webp"
                           alt="Bot"
                           fill
                           sizes="28px"

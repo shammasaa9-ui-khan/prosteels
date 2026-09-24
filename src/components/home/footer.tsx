@@ -17,7 +17,7 @@
 //         <div className="mb-8">
 //           <Link href="/" aria-label="Prosteels Home">
 //             <Image
-//               src="/images/Logo.png"
+//               src="/images/Logo.webp"
 //               alt="Prosteels"
 //               width={180}
 //               height={180}
@@ -247,7 +247,7 @@
 //             <div className="flex items-start">
 //               <Link href="/" aria-label="Prosteels Home">
 //                 <Image
-//                   src="/images/Logo.png"
+//                   src="/images/Logo.webp"
 //                   alt="Prosteels"
 //                   width={180}
 //                   height={180}
@@ -509,7 +509,7 @@ export default function Footer() {
         <div className="mb-8">
           <Link href="/" aria-label="Prosteels Home">
             <Image
-              src="/images/Logo.png"
+              src="/images/Logo.webp"
               alt="Prosteels"
               width={180}
               height={180}
@@ -758,7 +758,7 @@ export default function Footer() {
             <div className="flex items-start">
               <Link href="/" aria-label="Prosteels Home">
                 <Image
-                  src="/images/Logo.png"
+                  src="/images/Logo.webp"
                   alt="Prosteels"
                   width={180}
                   height={180}

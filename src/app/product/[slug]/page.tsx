@@ -18,7 +18,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .from("products")
     .select("*")
     .eq("slug", slug)
-    .eq("is_active", true)
     .maybeSingle();
 
   let product: Product | null = productBySlug;
@@ -28,10 +27,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       .from("products")
       .select("*")
       .eq("id", slug)
-      .eq("is_active", true)
       .maybeSingle();
 
     product = productById;
+  }
+
+  // Fallback: match by generated slug from product name if slug column in DB is unpopulated/different
+  if (!product) {
+    const { data: allProducts } = await supabase
+      .from("products")
+      .select("*");
+
+    if (allProducts) {
+      product =
+        allProducts.find((p) => {
+          if (!p.name) return false;
+          const nameSlug = p.name
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+          return nameSlug === slug.toLowerCase() || p.slug === slug || p.id === slug;
+        }) || null;
+    }
   }
 
   if (!product) {

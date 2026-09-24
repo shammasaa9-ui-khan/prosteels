@@ -28,7 +28,7 @@ export default function WhatsAppButton() {
       "
     >
       <Image
-        src="/images/app.png"
+        src="/images/app.webp"
         alt="WhatsApp"
         width={75}
         height={75}

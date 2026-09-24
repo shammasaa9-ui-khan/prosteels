@@ -42,7 +42,7 @@ export const aboutData = {
 
     location: "Kerala, India",
 
-    logo: "/images/about.png",
+    logo: "/images/about.webp",
   },
 
 

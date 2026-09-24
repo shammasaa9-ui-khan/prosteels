@@ -55,7 +55,7 @@ export default function Hero({ slides, isLoading }: HeroProps) {
       <section className="relative w-full h-[100dvh] min-h-[100dvh] overflow-hidden bg-[#080808] flex items-center justify-center">
         <div className="relative flex items-center justify-center p-6">
           <img
-            src="/images/Logo.png"
+            src="/images/Logo.webp"
             alt="Prosteels"
             className="h-36 w-auto sm:h-44 md:h-52 lg:h-60 object-contain animate-pulse drop-shadow-[0_10px_35px_rgba(229,36,39,0.2)]"
           />

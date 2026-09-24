@@ -33,7 +33,7 @@ export const productPortfolioData: ProductPortfolioData = {
       category: "CONSTRUCTION MATERIALS",
       description:
         "Essential construction materials supplied for residential, commercial, and structural building requirements.",
-      image: "/images/product/bar.png",
+      image: "/images/product/bar.webp",
       alt: "TMT Bars and Cement",
     },
 
@@ -43,7 +43,7 @@ export const productPortfolioData: ProductPortfolioData = {
       category: "STEEL PRODUCTS",
       description:
         "A dependable range of steel pipes and tubes for construction, fabrication, infrastructure, and industrial applications.",
-      image: "/images/product/Gipipe.png",
+      image: "/images/product/Gipipe.webp",
       alt: "Steel Pipes and Tubes",
     },
 
@@ -63,7 +63,7 @@ export const productPortfolioData: ProductPortfolioData = {
       category: "BUILDING MATERIALS",
       description:
         "Practical roofing and building materials supplied for residential, commercial, industrial, and agricultural projects.",
-      image: "/images/product/roofing.png",
+      image: "/images/product/roofing.webp",
       alt: "Roofing Sheets and V-Boards",
     },
   ],
