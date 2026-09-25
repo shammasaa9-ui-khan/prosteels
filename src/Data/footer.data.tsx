@@ -65,12 +65,12 @@ export const footerData = {
   socialLinks: [
     {
       label: "Facebook",
-      href: "https://facebook.com",
+      href: "https://www.facebook.com/prosteels.in",
       icon: FaFacebookF,
     },
     {
       label: "Instagram",
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/prosteels.in",
       icon: FaInstagram,
     },
   ],

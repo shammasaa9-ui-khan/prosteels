@@ -107,6 +107,11 @@ export default function Hero({ slides }: HeroProps) {
                   <p className="text-xs sm:text-sm md:text-base font-semibold uppercase tracking-[0.35em] sm:tracking-[0.45em] text-cyan-400/90 drop-shadow-[0_2px_10px_rgba(34,211,238,0.4)]">
                     T U B E S &nbsp;&amp;&nbsp; S T E E L
                   </p>
+
+                  {/* Simple Paragraph */}
+                  <p className="pt-2 max-w-xl text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed text-center drop-shadow">
+                    {slide.description || slide.subtitle || "Providing high-grade structural steel, tubes, pipes, and customized steel solutions for commercial infrastructure."}
+                  </p>
                 </div>
               </div>
             ) : (
@@ -195,6 +200,11 @@ export default function Hero({ slides }: HeroProps) {
                       </h1>
                     );
                   })()}
+
+                  {/* Simple Paragraph */}
+                  <p className="mt-4 max-w-2xl text-base sm:text-lg md:text-xl text-zinc-200 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                    {slide.subtitle || slide.description || "Providing high-grade reinforcement bars, structural beams, and customized steel solutions for commercial infrastructure."}
+                  </p>
                 </div>
               </>
             )}
