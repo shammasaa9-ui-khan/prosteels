@@ -401,7 +401,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navItems } from "@/Data/navData";
@@ -439,6 +439,21 @@ function HoverNavText({ text }: { text: string }) {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 30) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <>
@@ -446,7 +461,11 @@ export default function Navbar() {
         initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: "easeOut" }}
-        className="fixed left-[4%] right-[4%] top-3 z-50 flex h-[70px] items-center rounded-[18px] border border-white/15 bg-[#101010]/75 px-5 shadow-[0_10px_35px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:px-6 md:h-20 md:rounded-[20px] md:px-10 lg:px-14"
+        className={`fixed left-[4%] right-[4%] top-3 z-50 flex h-[70px] items-center rounded-[18px] px-5 sm:px-6 md:h-20 md:rounded-[20px] md:px-10 lg:px-14 transition-all duration-300 ${
+          isScrolled
+            ? "border border-white/15 bg-[#101010]/75 shadow-[0_10px_35px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+            : "border border-transparent bg-transparent shadow-none backdrop-blur-none"
+        }`}
       >
         {/* Logo */}
         <Link
@@ -506,7 +525,11 @@ export default function Navbar() {
           onClick={() => setIsOpen((current) => !current)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="ml-auto flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition duration-300 hover:bg-white/15 lg:hidden"
+          className={`ml-auto flex h-10 w-10 items-center justify-center rounded-xl border transition duration-300 lg:hidden ${
+            isScrolled
+              ? "border-white/15 bg-white/5 text-white hover:bg-white/15"
+              : "border-black/20 bg-black/10 text-black hover:bg-black/20"
+          }`}
         >
           {isOpen ? <X size={21} /> : <Menu size={22} />}
         </button>

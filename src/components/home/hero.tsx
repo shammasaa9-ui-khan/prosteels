@@ -99,18 +99,18 @@ export default function Hero({ slides }: HeroProps) {
                   </div>
 
                   {/* Red P R O S T E E L S Text */}
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-[0.45em] sm:tracking-[0.6em] text-[#ed1c24] drop-shadow-[0_4px_16px_rgba(237,28,36,0.5)]">
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-[0.45em] sm:tracking-[0.6em] text-[#ed1c24]">
                     P R O S T E E L S
                   </h2>
 
                   {/* Cyan T U B E S  &  S T E E L Text */}
-                  <p className="text-xs sm:text-sm md:text-base font-semibold uppercase tracking-[0.35em] sm:tracking-[0.45em] text-cyan-400/90 drop-shadow-[0_2px_10px_rgba(34,211,238,0.4)]">
+                  <p className="text-xs sm:text-sm md:text-base font-semibold uppercase tracking-[0.35em] sm:tracking-[0.45em] text-cyan-400/90">
                     T U B E S &nbsp;&amp;&nbsp; S T E E L
                   </p>
 
                   {/* Simple Paragraph */}
-                  <p className="pt-2 max-w-xl text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed text-center drop-shadow">
-                    {slide.description || slide.subtitle || "Providing high-grade structural steel, tubes, pipes, and customized steel solutions for commercial infrastructure."}
+                  <p className="pt-2 max-w-md text-sm sm:text-base text-black font-normal leading-relaxed text-center">
+                    {slide.description || slide.subtitle || "High-grade structural steel and customized solutions for commercial infrastructure."}
                   </p>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default function Hero({ slides }: HeroProps) {
                       <img
                         src={slide.mobile_image_url}
                         alt={slide.title || "Hero Banner Mobile"}
-                        className="block sm:hidden absolute inset-0 w-full h-full object-cover object-right pointer-events-none"
+                        className="block sm:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                       />
                     )}
                     {/* Desktop View Image (>= 640px) */}
@@ -141,7 +141,7 @@ export default function Hero({ slides }: HeroProps) {
                     <img
                       src={slide.image_url}
                       alt={slide.title || "Hero Banner"}
-                      className="absolute inset-0 w-full h-full object-cover object-right sm:object-center pointer-events-none"
+                      className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                     />
                   )
                 )}
@@ -153,12 +153,15 @@ export default function Hero({ slides }: HeroProps) {
                     z-10
                     mx-auto
                     w-full
-                    max-w-7xl
-                    px-5
-                    sm:px-10
-                    md:px-16
+                    max-w-[96%]
+                    2xl:max-w-7xl
+                    px-4
+                    sm:px-8
+                    md:px-12
+                    lg:px-16
                     h-full
-                    flex
+                    hidden
+                    sm:flex
                     flex-col
                     justify-center
                     items-start
@@ -175,9 +178,9 @@ export default function Hero({ slides }: HeroProps) {
                       const firstPart = parts.slice(0, 2).join("");
                       const secondPart = parts.slice(2).join("");
                       return (
-                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
-                          <span className="text-white block">{firstPart}</span>
-                          <span className="text-[#ed1c24] block mt-1">{secondPart}</span>
+                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight">
+                          <span className="text-[#ed1c24] block">{firstPart}</span>
+                          <span className="text-black block mt-1">{secondPart}</span>
                         </h1>
                       );
                     }
@@ -187,23 +190,23 @@ export default function Hero({ slides }: HeroProps) {
                       const mainWords = words.slice(0, -1).join(" ");
                       const lastWord = words[words.length - 1];
                       return (
-                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
-                          <span className="text-white block">{mainWords}</span>
-                          <span className="text-[#ed1c24] block mt-1">{lastWord}</span>
+                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight">
+                          <span className="text-[#ed1c24] block">{mainWords}</span>
+                          <span className="text-black block mt-1">{lastWord}</span>
                         </h1>
                       );
                     }
 
                     return (
-                      <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
+                      <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-[#ed1c24]">
                         {slide.title}
                       </h1>
                     );
                   })()}
 
                   {/* Simple Paragraph */}
-                  <p className="mt-4 max-w-2xl text-base sm:text-lg md:text-xl text-zinc-200 font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                    {slide.subtitle || slide.description || "Providing high-grade reinforcement bars, structural beams, and customized steel solutions for commercial infrastructure."}
+                  <p className="mt-4 max-w-md sm:max-w-lg text-base sm:text-lg text-black font-semibold leading-relaxed">
+                    {slide.subtitle || slide.description || "High-grade structural steel and customized solutions for commercial infrastructure."}
                   </p>
                 </div>
               </>
