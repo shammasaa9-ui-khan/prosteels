@@ -95,7 +95,7 @@ export default function Hero({ slides }: HeroProps) {
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                   className="relative z-10 flex flex-col items-center justify-center p-6 text-center space-y-4"
                 >
-                  {/* 3D Metallic Logo with pulse glow */}
+                  {/* 3D Metallic Logo */}
                   <motion.div
                     animate={{
                       y: [0, -8, 0],
@@ -110,7 +110,7 @@ export default function Hero({ slides }: HeroProps) {
                     <img
                       src="/images/Logo.webp"
                       alt="Prosteels"
-                      className="w-full h-full object-contain drop-shadow-[0_15px_40px_rgba(237,28,36,0.4)]"
+                      className="w-full h-full object-contain"
                     />
                   </motion.div>
 
@@ -119,7 +119,7 @@ export default function Hero({ slides }: HeroProps) {
                     initial={{ opacity: 0, letterSpacing: "0.2em" }}
                     animate={isActive ? { opacity: 1, letterSpacing: "0.55em" } : { opacity: 0 }}
                     transition={{ duration: 1, delay: 0.2 }}
-                    className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#ed1c24] drop-shadow-[0_4px_12px_rgba(237,28,36,0.5)]"
+                    className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#ed1c24]"
                   >
                     P R O S T E E L S
                   </motion.h2>
@@ -139,7 +139,7 @@ export default function Hero({ slides }: HeroProps) {
                     initial={{ width: 0, opacity: 0 }}
                     animate={isActive ? { width: "120px", opacity: 1 } : { width: 0, opacity: 0 }}
                     transition={{ duration: 0.8, delay: 0.5 }}
-                    className="h-1 rounded-full bg-gradient-to-r from-red-600 via-amber-400 to-cyan-400 shadow-[0_0_12px_rgba(237,28,36,0.8)]"
+                    className="h-1 rounded-full bg-gradient-to-r from-red-600 via-amber-400 to-cyan-400"
                   />
 
                   {/* Animated Paragraph */}
@@ -186,7 +186,7 @@ export default function Hero({ slides }: HeroProps) {
                 )}
 
                 {/* Dark Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent pointer-events-none" />
 
                 {/* ================= CONTENT CONTAINER ================= */}
                 <div
@@ -217,7 +217,7 @@ export default function Hero({ slides }: HeroProps) {
                     initial={{ opacity: 0, x: -20 }}
                     animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                     transition={{ duration: 0.6, delay: 0.15 }}
-                    className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-red-500/30 bg-red-950/40 px-4 py-1.5 backdrop-blur-md text-xs sm:text-sm font-bold uppercase tracking-widest text-red-400 shadow-[0_0_15px_rgba(237,28,36,0.3)]"
+                    className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-red-500/30 bg-red-950/40 px-4 py-1.5 backdrop-blur-md text-xs sm:text-sm font-bold uppercase tracking-widest text-white"
                   >
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
@@ -240,8 +240,8 @@ export default function Hero({ slides }: HeroProps) {
                         const secondPart = parts.slice(2).join("");
                         return (
                           <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight uppercase">
-                            <span className="text-[#ed1c24] block drop-shadow-[0_4px_20px_rgba(237,28,36,0.4)]">{firstPart}</span>
-                            <span className="text-white block mt-1 drop-shadow-md">{secondPart}</span>
+                            <span className="text-[#ed1c24] block">{firstPart}</span>
+                            <span className="text-white block mt-1">{secondPart}</span>
                           </h1>
                         );
                       }
@@ -252,14 +252,14 @@ export default function Hero({ slides }: HeroProps) {
                         const lastWord = words[words.length - 1];
                         return (
                           <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight uppercase">
-                            <span className="text-[#ed1c24] block drop-shadow-[0_4px_20px_rgba(237,28,36,0.4)]">{mainWords}</span>
-                            <span className="text-white block mt-1 drop-shadow-md">{lastWord}</span>
+                            <span className="text-[#ed1c24] block">{mainWords}</span>
+                            <span className="text-white block mt-1">{lastWord}</span>
                           </h1>
                         );
                       }
 
                       return (
-                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-[#ed1c24] uppercase drop-shadow-[0_4px_20px_rgba(237,28,36,0.4)]">
+                        <h1 className="max-w-4xl text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-[#ed1c24] uppercase">
                           {titleUpper}
                         </h1>
                       );
@@ -271,7 +271,7 @@ export default function Hero({ slides }: HeroProps) {
                     initial={{ width: 0, opacity: 0 }}
                     animate={isActive ? { width: "160px", opacity: 1 } : { width: 0, opacity: 0 }}
                     transition={{ duration: 0.8, delay: 0.45 }}
-                    className="mt-4 h-1.5 rounded-full bg-gradient-to-r from-[#ed1c24] via-red-500 to-amber-400 shadow-[0_0_18px_rgba(237,28,36,0.8)]"
+                    className="mt-4 h-1.5 rounded-full bg-gradient-to-r from-[#ed1c24] via-red-500 to-amber-400"
                   />
 
                   {/* ANIMATED PARAGRAPH TEXT */}
@@ -279,7 +279,7 @@ export default function Hero({ slides }: HeroProps) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.8, delay: 0.55 }}
-                    className="mt-5 max-w-md sm:max-w-xl text-base sm:text-lg lg:text-xl text-zinc-200 font-medium leading-relaxed drop-shadow-md"
+                    className="mt-5 max-w-md sm:max-w-xl text-base sm:text-lg lg:text-xl text-zinc-200 font-medium leading-relaxed"
                   >
                     {slide.subtitle || slide.description || "High-grade structural steel and customized solutions for commercial infrastructure."}
                   </motion.p>
