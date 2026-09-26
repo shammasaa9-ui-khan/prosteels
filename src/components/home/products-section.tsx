@@ -191,44 +191,7 @@ export default function ProductsSection({
           </div>
         )}
 
-        {/* =====================================================
-            CATEGORY FILTER (Hidden on mobile/responsive)
-        ===================================================== */}
 
-        {categories.length > 0 && (
-          <div className="mb-8 hidden md:flex flex-wrap justify-center gap-2">
-
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("")}
-              className={`rounded-lg border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-                selectedCategory === ""
-                  ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-900"
-              }`}
-            >
-              All Products
-            </button>
-
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() =>
-                  setSelectedCategory(category)
-                }
-                className={`rounded-lg border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-                  selectedCategory === category
-                    ? "border-amber-500 bg-amber-500 text-zinc-950 shadow-sm"
-                    : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:text-zinc-900"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-
-          </div>
-        )}
 
         {/* =====================================================
             PREMIUM SEARCH + BRAND FILTER

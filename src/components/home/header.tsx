@@ -401,6 +401,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -421,16 +422,20 @@ const navItem = {
   visible: { opacity: 1, y: 0 },
 };
 
-function HoverNavText({ text }: { text: string }) {
+function HoverNavText({ text, isScrolled }: { text: string; isScrolled: boolean }) {
   return (
     <span className="relative block h-5 overflow-hidden">
-      {/* Default white text: moves down on hover */}
-      <span className="block text-white transition-transform duration-300 ease-out group-hover:translate-y-full">
+      {/* Default text: moves down on hover */}
+      <span
+        className={`block transition-transform duration-300 ease-out group-hover:translate-y-full ${
+          isScrolled ? "text-white" : "text-black font-semibold"
+        }`}
+      >
         {text}
       </span>
 
       {/* Red text: comes from top on hover */}
-      <span className="absolute left-0 top-0 block -translate-y-full text-red-500 transition-transform duration-300 ease-out group-hover:translate-y-0">
+      <span className="absolute left-0 top-0 block -translate-y-full text-red-600 transition-transform duration-300 ease-out group-hover:translate-y-0">
         {text}
       </span>
     </span>
@@ -438,8 +443,12 @@ function HoverNavText({ text }: { text: string }) {
 }
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isHomePage = pathname === "/";
+  const isDarkNavbar = !isHomePage || isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -461,10 +470,10 @@ export default function Navbar() {
         initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: "easeOut" }}
-        className={`fixed left-[4%] right-[4%] top-3 z-50 flex h-[70px] items-center rounded-[18px] px-5 sm:px-6 md:h-20 md:rounded-[20px] md:px-10 lg:px-14 transition-all duration-300 ${
-          isScrolled
-            ? "border border-white/15 bg-[#101010]/75 shadow-[0_10px_35px_rgba(0,0,0,0.28)] backdrop-blur-xl"
-            : "border border-transparent bg-transparent shadow-none backdrop-blur-none"
+        className={`fixed left-0 right-0 top-0 z-50 flex h-[70px] items-center px-4 sm:left-[4%] sm:right-[4%] sm:top-3 sm:rounded-[18px] sm:px-6 md:h-20 md:rounded-[20px] md:px-10 lg:px-14 transition-all duration-300 ${
+          isDarkNavbar
+            ? "border-b sm:border border-white/15 bg-[#101010]/75 shadow-[0_10px_35px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+            : "border-transparent bg-transparent shadow-none backdrop-blur-none"
         }`}
       >
         {/* Logo */}
@@ -474,7 +483,7 @@ export default function Navbar() {
           className="flex w-[155px] shrink-0 items-center sm:w-[175px] md:w-[190px]"
         >
           <img
-            src="/images/logo%20bg1.webp"
+            src={isDarkNavbar ? "/images/logo bg1.webp" : "/images/logo bg.webp"}
             alt="Prosteels"
             className="h-auto w-full object-contain"
           />
@@ -493,7 +502,7 @@ export default function Navbar() {
                 href={item.href}
                 className="group relative block text-sm font-semibold tracking-[0.01em] xl:text-[15px]"
               >
-                <HoverNavText text={item.name} />
+                <HoverNavText text={item.name} isScrolled={isDarkNavbar} />
               </Link>
             </motion.div>
           ))}
@@ -526,7 +535,7 @@ export default function Navbar() {
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           className={`ml-auto flex h-10 w-10 items-center justify-center rounded-xl border transition duration-300 lg:hidden ${
-            isScrolled
+            isDarkNavbar
               ? "border-white/15 bg-white/5 text-white hover:bg-white/15"
               : "border-black/20 bg-black/10 text-black hover:bg-black/20"
           }`}
@@ -555,7 +564,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -18, scale: 0.98 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="fixed left-[4%] right-[4%] top-[94px] z-40 overflow-hidden rounded-[20px] border border-white/15 bg-[#101010]/95 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl lg:hidden"
+              className="fixed left-0 right-0 sm:left-[4%] sm:right-[4%] top-[70px] sm:top-[94px] z-40 overflow-hidden rounded-b-[20px] sm:rounded-[20px] border-b sm:border border-white/15 bg-[#101010]/95 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl lg:hidden"
             >
               <motion.div
                 variants={navContainer}
