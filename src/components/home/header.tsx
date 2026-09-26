@@ -422,20 +422,16 @@ const navItem = {
   visible: { opacity: 1, y: 0 },
 };
 
-function HoverNavText({ text, isScrolled }: { text: string; isScrolled: boolean }) {
+function HoverNavText({ text }: { text: string }) {
   return (
     <span className="relative block h-5 overflow-hidden">
       {/* Default text: moves down on hover */}
-      <span
-        className={`block transition-transform duration-300 ease-out group-hover:translate-y-full ${
-          isScrolled ? "text-white" : "text-black font-semibold"
-        }`}
-      >
+      <span className="block transition-transform duration-300 ease-out group-hover:translate-y-full text-white font-semibold">
         {text}
       </span>
 
       {/* Red text: comes from top on hover */}
-      <span className="absolute left-0 top-0 block -translate-y-full text-red-600 transition-transform duration-300 ease-out group-hover:translate-y-0">
+      <span className="absolute left-0 top-0 block -translate-y-full text-red-600 transition-transform duration-300 ease-out group-hover:translate-y-0 font-semibold">
         {text}
       </span>
     </span>
@@ -483,7 +479,7 @@ export default function Navbar() {
           className="flex w-[155px] shrink-0 items-center sm:w-[175px] md:w-[190px]"
         >
           <img
-            src={isDarkNavbar ? "/images/logo bg1.webp" : "/images/logo bg.webp"}
+            src="/images/logo bg1.webp"
             alt="Prosteels"
             className="h-auto w-full object-contain"
           />
@@ -502,7 +498,7 @@ export default function Navbar() {
                 href={item.href}
                 className="group relative block text-sm font-semibold tracking-[0.01em] xl:text-[15px]"
               >
-                <HoverNavText text={item.name} isScrolled={isDarkNavbar} />
+                <HoverNavText text={item.name} />
               </Link>
             </motion.div>
           ))}
@@ -534,11 +530,7 @@ export default function Navbar() {
           onClick={() => setIsOpen((current) => !current)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className={`ml-auto flex h-10 w-10 items-center justify-center rounded-xl border transition duration-300 lg:hidden ${
-            isDarkNavbar
-              ? "border-white/15 bg-white/5 text-white hover:bg-white/15"
-              : "border-black/20 bg-black/10 text-black hover:bg-black/20"
-          }`}
+          className="ml-auto flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition duration-300 hover:bg-white/15 lg:hidden"
         >
           {isOpen ? <X size={21} /> : <Menu size={22} />}
         </button>

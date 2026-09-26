@@ -185,8 +185,8 @@ export default function Hero({ slides }: HeroProps) {
                   )
                 )}
 
-                {/* Dark Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent pointer-events-none" />
+                {/* Dark Overlay Gradient Coating */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20 pointer-events-none" />
 
                 {/* ================= CONTENT CONTAINER ================= */}
                 <div
