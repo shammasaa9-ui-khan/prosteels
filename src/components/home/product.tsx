@@ -573,7 +573,7 @@ export default function ProductsSections() {
                         )}
 
                         {/* VIEW PRODUCT */}
-
+{/* 
                         <Link
                           href={`/product`}
                           className="
@@ -601,7 +601,7 @@ export default function ProductsSections() {
                           <span className="ml-2">
                             →
                           </span>
-                        </Link>
+                        </Link> */}
                       </motion.div>
                     )}
                   </AnimatePresence>

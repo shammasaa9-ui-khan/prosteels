@@ -3,7 +3,7 @@ export const productsData = [
     id: "01",
     title: "GP Sheets",
     category: "Galvanized Steel Products",
-    image: "/images/product/gpsheet.webp",
+    image: "/images/product/GPSheet.webp",
   },
   {
     id: "02",
@@ -15,30 +15,25 @@ export const productsData = [
     id: "03",
     title: "GI Pipes",
     category: "Galvanized Steel Pipes",
-    image: "/images/product/Gipipe.webp",
+    image: "/images/product/new.webp",
   },
   {
     id: "04",
-    title: "V-Board",
+    title: "Roofing Sheets",
     category: "Building & Roofing Materials",
-    image: "/images/product/v-board.webp",
+    image: "/images/product/Roofing.webp",
   },
   {
     id: "05",
     title: "MS Angles",
     category: "Structural Steel Products",
-    image: "/images/product/ms angles.png",
+    image: "/images/product/ms.webp",
   },
   {
     id: "06",
-    title: "Roofing Sheets",
-    category: "Roofing & Cladding Solutions",
-    image: "/images/product/roofing.webp",
+    title: "GP Pipes",
+    category: "Galvanized steel Pipes",
+    image: "/images/product/GPpipes.webp",
   },
-  {
-    id: "07",
-    title: "Steel Mesh",
-    category: "Structural Wire Mesh",
-    image: "/images/product/mesh.webp",
-  },
+  
 ];

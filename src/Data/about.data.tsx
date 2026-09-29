@@ -36,7 +36,7 @@ export const aboutData = {
   },
 
   cta: {
-    label: "Explore our products",
-    href: "/products",
+    label: "More Details",
+    href: "/about",
   },
 };

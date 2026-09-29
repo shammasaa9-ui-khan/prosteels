@@ -53,7 +53,7 @@ export const productPortfolioData: ProductPortfolioData = {
       category: "STRUCTURAL MATERIALS",
       description:
         "Quality steel products and sheets supplied for structural, fabrication, commercial, and industrial requirements.",
-      image: "/images/product/ms angles.png",
+      image: "/images/product/ms.webp",
       alt: "Steel and Sheets",
     },
 
