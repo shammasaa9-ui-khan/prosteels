@@ -92,7 +92,7 @@ export default function ProductsSections() {
       diff -= total;
     }
 
-    if (diff < -total / 2) {
+    if (diff <= -total / 2) {
       diff += total;
     }
 
@@ -227,7 +227,12 @@ export default function ProductsSections() {
             return (
               <motion.div
                 key={`${product.id}-${index}`}
-                className="
+                onClick={() => {
+                  if (!isCenter && Math.abs(position) <= 2) {
+                    setActive(index);
+                  }
+                }}
+                className={`
                   absolute
                   left-1/2
                   top-1/2
@@ -239,8 +244,7 @@ export default function ProductsSections() {
                   h-[400px]
                   w-[280px]
 
-                  cursor-grab
-                  active:cursor-grabbing
+                  ${!isCenter && Math.abs(position) <= 2 ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}
 
                   /* =========================
                      SMALL MOBILE
@@ -263,7 +267,7 @@ export default function ProductsSections() {
 
                   lg:h-[380px]
                   lg:w-[290px]
-                "
+                `}
                 initial={false}
                 animate={{
                   /* =================================================
@@ -279,7 +283,11 @@ export default function ProductsSections() {
                           ? "calc(-50% + 275px)"
                           : position === -2
                             ? "calc(-50% - 470px)"
-                            : "calc(-50% + 470px)",
+                            : position === 2
+                              ? "calc(-50% + 470px)"
+                              : position < 0
+                                ? "calc(-50% - 600px)"
+                                : "calc(-50% + 600px)",
 
                   /* =================================================
                      VERTICAL POSITION
@@ -296,7 +304,9 @@ export default function ProductsSections() {
                       ? 1
                       : Math.abs(position) === 1
                         ? 0.78
-                        : 0.6,
+                        : Math.abs(position) === 2
+                          ? 0.6
+                          : 0.5,
 
                   /* =================================================
                      3D ROTATION
@@ -311,7 +321,11 @@ export default function ProductsSections() {
                           ? -26
                           : position === -2
                             ? 38
-                            : -38,
+                            : position === 2
+                              ? -38
+                              : position < 0
+                                ? 45
+                                : -45,
 
                   /* =================================================
                      Z ROTATION
@@ -342,10 +356,11 @@ export default function ProductsSections() {
                   zIndex:
                     position === 0
                       ? 30
-                      : position === -1 ||
-                          position === 1
+                      : Math.abs(position) === 1
                         ? 20
-                        : 10,
+                        : Math.abs(position) === 2
+                          ? 10
+                          : 0,
                 }}
                 transition={{
                   duration: 0.8,
@@ -388,6 +403,7 @@ export default function ProductsSections() {
                 style={{
                   transformStyle: "preserve-3d",
                   touchAction: "pan-y",
+                  pointerEvents: Math.abs(position) > 2 ? "none" : "auto",
                 }}
               >
                 {/* =================================================
