@@ -9,6 +9,48 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export async function generateStaticParams() {
+  const defaultSlugs = [
+    "gp-sheets",
+    "tmt-rebars",
+    "gi-pipes",
+    "roofing-sheets",
+    "ms-angles",
+    "gp-pipes",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ];
+
+  try {
+    const supabase = await createClient();
+    const { data: products } = await supabase.from("products").select("slug, id, name");
+    if (products && products.length > 0) {
+      const slugs: string[] = [];
+      products.forEach((p) => {
+        if (p.slug) slugs.push(p.slug);
+        if (p.id) slugs.push(String(p.id));
+        if (p.name) {
+          const nameSlug = p.name
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+          slugs.push(nameSlug);
+        }
+      });
+      return Array.from(new Set([...slugs, ...defaultSlugs])).map((slug) => ({ slug }));
+    }
+  } catch {
+    // Ignore error
+  }
+
+  return defaultSlugs.map((slug) => ({ slug }));
+}
+
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const supabase = await createClient();
