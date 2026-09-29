@@ -3,7 +3,7 @@ export const productsData = [
     id: "01",
     title: "GP Sheets",
     category: "Galvanized Steel Products",
-    image: "/images/product/GPSheet.webp",
+    image: "/images/product/GPsheet.webp",
   },
   {
     id: "02",
