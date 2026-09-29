@@ -29,42 +29,39 @@ export const productPortfolioData: ProductPortfolioData = {
   products: [
     {
       id: "01",
-      title: "TMT Bars & Cement",
+      title: "GP Pipes",
       category: "CONSTRUCTION MATERIALS",
       description:
-        "Essential construction materials supplied for residential, commercial, and structural building requirements.",
-      image: "/images/product/bar.webp",
-      alt: "TMT Bars and Cement",
+        "High-quality Galvanized (GP) Pipes supplied for residential, commercial, and industrial applications, offering excellent corrosion resistance, durability, and reliable performance for structural, fabrication, and general-purpose requirements.",
+      image: "/images/product/GPpipes.webp",
+      alt: "Galvanized GP Pipes for Construction and Industrial Applications",
     },
-
     {
       id: "02",
-      title: "Steel Pipes & Tubes",
-      category: "STEEL PRODUCTS",
+      title: "TMT Bars",
+      category: "CONSTRUCTION MATERIALS",
       description:
-        "A dependable range of steel pipes and tubes for construction, fabrication, infrastructure, and industrial applications.",
-      image: "/images/product/Gipipe.webp",
-      alt: "Steel Pipes and Tubes",
+        "High-quality TMT bars supplied for residential, commercial, and industrial construction projects, offering strength, durability, and reliable performance for all your building requirements.",
+      image: "/images/product/bar.webp",
+      alt: "TMT Bars for Construction",
     },
-
     {
       id: "03",
-      title: "Steel & Sheets",
-      category: "STRUCTURAL MATERIALS",
+      title: "MS I-Beam",
+      category: "STRUCTURAL STEEL",
       description:
-        "Quality steel products and sheets supplied for structural, fabrication, commercial, and industrial requirements.",
+        "High-quality MS I-Beams designed to provide excellent strength, stability, and load-bearing capacity for structural construction, industrial buildings, fabrication, and infrastructure projects.",
       image: "/images/product/ms.webp",
-      alt: "Steel and Sheets",
+      alt: "MS I-Beam Structural Steel",
     },
-
     {
       id: "04",
-      title: "Roofing Sheets & V-Boards",
+      title: "Roofing Sheets",
       category: "BUILDING MATERIALS",
       description:
-        "Practical roofing and building materials supplied for residential, commercial, industrial, and agricultural projects.",
+        "Quality roofing sheets supplied for residential, commercial, industrial, and agricultural projects, offering durable and reliable roofing solutions for a wide range of building requirements.",
       image: "/images/product/roofing.webp",
-      alt: "Roofing Sheets and V-Boards",
+      alt: "Roofing Sheets for Building and Industrial Applications",
     },
   ],
 

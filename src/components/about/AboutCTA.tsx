@@ -8,7 +8,7 @@ export default function AboutCTA() {
   const data = aboutData.cta;
 
   return (
-    <section className="relative overflow-hidden bg-[#e8dfd1] px-5 py-12 md:px-8 md:py-16">
+    <section className="relative overflow-hidden bg-[#f7f5f1] px-5 py-12 md:px-8 md:py-16">
       {/* Background Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(237,28,36,0.05),transparent_60%)]" />
 

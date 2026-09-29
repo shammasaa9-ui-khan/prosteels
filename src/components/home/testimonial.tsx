@@ -32,7 +32,7 @@ export default function Testimonials() {
 
           {/* Card Background Image */}
           <Image
-            src="/images/Testimonial.webp"
+            src="/images/background.webp"
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 896px"
