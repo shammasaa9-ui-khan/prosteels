@@ -1,16 +1,17 @@
 export const productsData = [
   {
     id: "01",
-    title: "GP Sheets",
-    category: "Galvanized Steel Products",
-    image: "/images/product/GPsheet.webp",
-  },
-  {
-    id: "02",
     title: "TMT Rebars",
     category: "Reinforcement Steel Products",
     image: "/images/product/bar.webp",
   },
+  {
+    id: "02",
+    title: "GP Sheets",
+    category: "Galvanized Steel Products",
+    image: "/images/product/GP.webp",
+  },
+  
   {
     id: "03",
     title: "GI Pipes",
@@ -21,7 +22,7 @@ export const productsData = [
     id: "04",
     title: "Roofing Sheets",
     category: "Building & Roofing Materials",
-    image: "/images/product/Roofing.webp",
+    image: "/images/product/sheet.webp",
   },
   {
     id: "05",
