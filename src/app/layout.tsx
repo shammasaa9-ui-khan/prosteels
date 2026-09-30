@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   title: "Prosteels",
   description:
     "Prosteels - Premium Steel and Building Material Solutions",
+  icons: {
+    icon: "/images/Logo.webp",
+    shortcut: "/images/Logo.webp",
+    apple: "/images/Logo.webp",
+  },
 };
 
 export default function RootLayout({
