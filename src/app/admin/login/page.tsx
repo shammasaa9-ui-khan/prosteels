@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Wrench, Loader2, Lock } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -13,6 +13,20 @@ export default function AdminLogin() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const supabase = createClient();
+
+  useEffect(() => {
+    async function checkExistingSession() {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          router.push("/admin/dashboard");
+        }
+      } catch {
+        // Ignore session check error
+      }
+    }
+    checkExistingSession();
+  }, [router, supabase]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,7 +103,7 @@ export default function AdminLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="appearance-none relative block w-full px-3 py-2.5 border border-zinc-800 rounded-lg bg-black text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm"
-                placeholder="admin@prosteels.com"
+                placeholder="Enter your email address"
               />
             </div>
             <div>
@@ -134,3 +148,4 @@ export default function AdminLogin() {
     </div>
   );
 }
+

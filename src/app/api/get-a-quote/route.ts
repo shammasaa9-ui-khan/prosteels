@@ -49,9 +49,9 @@ export async function POST(request: Request) {
             Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           },
           body: JSON.stringify({
-            from: "Prosteels Kerala <onboarding@resend.dev>",
+            from: "PROSTEELS Kerala <onboarding@resend.dev>",
             to: [payload.email],
-            subject: `Quote Request Confirmation - ${payload.branch} | Prosteels`,
+            subject: `Quote Request Confirmation - ${payload.branch} | PROSTEELS`,
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
                 <h2 style="color: #dc2626; margin-bottom: 10px;">PROSTEELS KERALA</h2>
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
                   <p style="color: #222; margin: 5px 0;"><strong>Preferred Contact:</strong> ${payload.preferred_contact}</p>
                 </div>
                 <p style="color: #777; font-size: 12px; margin-top: 25px;">
-                  Our branch team will contact you shortly via ${payload.preferred_contact || 'WhatsApp'}.
+                  Our branch team will contact you shortly via ${payload.preferred_contact || 'WhatsApp'}. You can also reach us directly at <strong>+91 97479 73134</strong>.
                 </p>
               </div>
             `,
@@ -92,3 +92,4 @@ export async function POST(request: Request) {
     );
   }
 }
+

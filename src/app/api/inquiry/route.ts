@@ -44,9 +44,9 @@ export async function POST(request: Request) {
             Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           },
           body: JSON.stringify({
-            from: "Prosteels Kerala <onboarding@resend.dev>",
+            from: "PROSTEELS Kerala <onboarding@resend.dev>",
             to: [email],
-            subject: `Inquiry Received - ${branch} | Prosteels`,
+            subject: `Inquiry Received - ${branch} | PROSTEELS`,
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; rounded: 10px;">
                 <h2 style="color: #dc2626; margin-bottom: 10px;">PROSTEELS KERALA</h2>
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
                   <p style="color: #222; margin-top: 5px; font-style: italic;">"${message}"</p>
                 </div>
                 <p style="color: #777; font-size: 12px; margin-top: 30px;">
-                  This is an automated confirmation email from Prosteels ${branch}.
+                  This is an automated confirmation email from PROSTEELS ${branch}. For immediate assistance, call or WhatsApp us at <strong>+91 97479 73134</strong>.
                 </p>
               </div>
             `,
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
         const bodyParams = new URLSearchParams({
           From: process.env.TWILIO_PHONE_NUMBER || "",
           To: formattedPhone,
-          Body: `Hi ${name}, thank you for contacting ${branch}. We have received your inquiry and our team will get back to you shortly! - Prosteels Kerala`,
+          Body: `Hi ${name}, thank you for contacting ${branch}. We have received your inquiry and our team will get back to you shortly! - PROSTEELS Kerala`,
         });
 
         await fetch(twilioUrl, {
@@ -112,3 +112,4 @@ export async function POST(request: Request) {
     );
   }
 }
+

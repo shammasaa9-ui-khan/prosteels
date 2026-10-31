@@ -1,88 +1,130 @@
-"use client";
+import React from "react";
+import type { Metadata } from "next";
+import HomePageClient from "@/components/home/HomePageClient";
+import JsonLd from "@/components/seo/JsonLd";
 
-import React, { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { HeroSlide, ContactSettings } from "@/types/database";
-import Hero from "@/components/home/hero";
-
-import AboutProsteels from "@/components/home/about";
-import Stats from "@/components/home/Stats";
-import HowItWorks from "@/components/home/HowWeServe";
-import Testimonials from "@/components/home/testimonial";
-import FAQ from "@/components/home/faq";
-import ProductsSections from "@/components/home/product";
-import AboutPillars from "@/components/about/AboutPillars";
-import WhyChooseUs from "@/components/home/why-we-chose";
-import HowWeServe from "@/components/home/HowWeServe";
-import CompanyStats from "@/components/home/CompanyStats";
-import BrandSection from "@/components/home/BrandSection";
-import HomeInquiryForm from "@/components/home/HomeInquiryForm";
+export const metadata: Metadata = {
+  title: "PROSTEELS | Building Materials & Steel Supplier, Malappuram",
+  description:
+    "PROSTEELS is Malappuram's leading building materials supplier and steel stockist. Buy TMT steel bars, roofing sheets, GI/GP pipes, GP sheets & MS structural steel with site delivery across Chattipparamba, Vengara, Nelloli & Malappuram.",
+  alternates: {
+    canonical: "https://PROSTEELS.in",
+  },
+  openGraph: {
+    title: "Building Materials Supplier in Malappuram | PROSTEELS",
+    description:
+      "Premier supplier of TMT steel bars, roofing sheets, GI/GP pipes, and structural steel sections across Malappuram district.",
+    url: "https://PROSTEELS.in",
+    siteName: "PROSTEELS",
+    images: [
+      {
+        url: "/images/Logo.webp",
+        width: 1200,
+        height: 630,
+        alt: "PROSTEELS Building Materials & Steel Stockist Malappuram",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+};
 
 export default function Home() {
-  const [slides, setSlides] = useState<HeroSlide[]>([]);
-  const [, setContact] = useState<ContactSettings | null>(null);
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "PROSTEELS",
+    url: "https://PROSTEELS.in",
+    logo: "https://PROSTEELS.in/images/Logo.webp",
+    description:
+      "PROSTEELS is a premier supplier of high-grade structural steel, TMT rebars, roofing sheets, GI/GP pipes, and building materials in Malappuram, Kerala.",
+    sameAs: [],
+  };
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [isLoading, setIsLoading] = useState(true);
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "BuildingMaterialsStore",
+    name: "PROSTEELS Building Materials & Structural Steel",
+    image: "https://PROSTEELS.in/images/Logo.webp",
+    url: "https://PROSTEELS.in",
+    priceRange: "₹₹",
+    description:
+      "Leading stockist and distributor of TMT steel bars, roofing sheets, GI pipes, GP pipes, GP sheets, and MS structural steel with 3 branch locations across Malappuram.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Malappuram",
+      addressRegion: "Kerala",
+      addressCountry: "IN",
+    },
+    areaServed: [
+      "Malappuram",
+      "Chattipparamba",
+      "Vengara",
+      "Nelloli",
+      "Manjeri",
+      "Tirur",
+      "Perinthalmanna",
+      "Kondotty",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Building Materials & Structural Steel Products",
+      itemListElement: [
+        {
+          "@type": "OfferCatalog",
+          name: "TMT Steel Rebars",
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Roofing Sheets",
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "GI & GP Pipes",
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "MS Angles & Steel Sections",
+        },
+      ],
+    },
+  };
 
-  useEffect(() => {
-    const supabase = createClient();
-    async function fetchData() {
-      try {
-        const [
-          { data: slidesData },
-          { data: contactData },
-        ] = await Promise.all([
-          supabase
-            .from("hero_slides")
-            .select("*")
-            .eq("is_active", true)
-            .order("display_order", { ascending: true }),
-          supabase
-            .from("contact_settings")
-            .select("*")
-            .limit(1)
-            .maybeSingle(),
-        ]);
-        if (slidesData && slidesData.length > 0) {
-          setSlides(slidesData);
-        }
-        setContact(contactData);
-      } catch (error) {
-        console.error("Error loading frontend data:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchData();
-  }, []);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What building materials does PROSTEELS supply in Malappuram?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "PROSTEELS supplies TMT steel rebars, roofing sheets, GI pipes, GP pipes, GP sheets, MS structural angles, channels, cement, and related construction materials.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where are PROSTEELS branch locations in Kerala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "PROSTEELS operates 3 regional distribution branches in Chattipparamba, Vengara, and Nelloli across Malappuram district, offering direct site delivery.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I request a quote or price list for steel and roofing materials?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can submit an inquiry through our website quote form or connect directly with our branch sales teams via WhatsApp for real-time pricing.",
+        },
+      },
+    ],
+  };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans flex flex-col selection:bg-amber-500 selection:text-black">
-     
-    <Hero slides={slides} />
-
-<AboutProsteels />
-
-<Stats />
-
-<ProductsSections />
-
-<BrandSection/>
-
-<HowWeServe />
-
-<AboutPillars />
-
-<WhyChooseUs />
-
-<Testimonials />
-
-<FAQ />
-
-<CompanyStats/>
-
-<HomeInquiryForm />
-    </div>
+    <>
+      <JsonLd data={[organizationSchema, localBusinessSchema, faqSchema]} />
+      <HomePageClient />
+    </>
   );
 }

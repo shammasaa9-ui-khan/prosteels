@@ -218,7 +218,7 @@ export default function ContactPage() {
           Contact Our{" "}
 
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-red-500 to-rose-600">
-            Prosteels Branches
+            PROSTEELS Branches
           </span>
 
         </h1>

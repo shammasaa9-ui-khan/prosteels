@@ -220,7 +220,7 @@ import { convertToWebP } from "@/lib/imageToWebp";
 interface ImageUploadProps {
   value: string;
   onChange: (url: string) => void;
-  bucket: "hero-images" | "product-images";
+  bucket: "hero-images" | "product-images" | "testimonial-images" | string;
   label?: string;
 }
 
@@ -308,21 +308,34 @@ export default function ImageUpload({
       const filePath = fileName;
 
       // Upload to Supabase Storage
-      const { error: uploadError } = await supabase.storage
-        .from(bucket)
+      let targetBucket = bucket;
+      let uploadResult = await supabase.storage
+        .from(targetBucket)
         .upload(filePath, webpFile, {
           cacheControl: "3600",
           contentType: "image/webp",
           upsert: false,
         });
 
-      if (uploadError) {
-        throw uploadError;
+      // If target bucket fails for any reason (e.g. 400, 404, bucket missing), fallback to product-images bucket
+      if (uploadResult.error && targetBucket !== "product-images") {
+        targetBucket = "product-images";
+        uploadResult = await supabase.storage
+          .from(targetBucket)
+          .upload(filePath, webpFile, {
+            cacheControl: "3600",
+            contentType: "image/webp",
+            upsert: false,
+          });
+      }
+
+      if (uploadResult.error) {
+        throw uploadResult.error;
       }
 
       // Get public URL
       const { data: publicUrlData } = supabase.storage
-        .from(bucket)
+        .from(targetBucket)
         .getPublicUrl(filePath);
 
       const newImageUrl = publicUrlData.publicUrl;
@@ -332,10 +345,10 @@ export default function ImageUpload({
 
       // Delete old image after successful replacement
       if (oldImageUrl && oldImageUrl !== newImageUrl) {
-        const oldPath = getPathFromUrl(oldImageUrl, bucket);
+        const oldPath = getPathFromUrl(oldImageUrl, targetBucket);
 
         if (oldPath) {
-          void supabase.storage.from(bucket).remove([oldPath]);
+          void supabase.storage.from(targetBucket).remove([oldPath]);
         }
       }
     } catch (err: any) {

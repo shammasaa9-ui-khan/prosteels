@@ -110,7 +110,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const brandList = Array.from(categoryBrandsMap.entries());
 
   // Default brand description fallback if not set in DB
-  const defaultBrandDescription = `Explore our premium collection of ${product.name} from top industry-leading brands. Engineered to withstand extreme structural conditions and provide superior durability, our ${product.name} range ensures the long-term stability of your construction projects. Choose reliability, certified compliance, and peak performance with ProSteels.`;
+  const defaultBrandDescription = `Explore our premium collection of ${product.name} from top industry-leading brands. Engineered to withstand extreme structural conditions and provide superior durability, our ${product.name} range ensures the long-term stability of your construction projects. Choose reliability, certified compliance, and peak performance with PROSTEELS.`;
 
   const finalBrandDescription = product.brand_description || defaultBrandDescription;
 
@@ -200,7 +200,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(
-                    `Hi ProSteels, I am interested in inquiring about ${product.name}.`
+                    `Hi PROSTEELS, I am interested in inquiring about ${product.name}.`
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -322,3 +322,4 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     </main>
   );
 }
+

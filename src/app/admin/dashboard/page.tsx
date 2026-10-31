@@ -142,7 +142,7 @@ export default function AdminDashboard() {
         <div className="relative z-10 max-w-xl space-y-2">
           <h2 className="text-2xl font-bold">Welcome back, Admin</h2>
           <p className="text-sm text-zinc-400">
-            Welcome to the Prosteels Content Management System. Use the sidebar to view customer inquiries, manage your hero slider, catalog products, and branch contact details.
+            Welcome to the PROSTEELS Content Management System. Use the sidebar to view customer inquiries, manage your hero slider, catalog products, and branch contact details.
           </p>
         </div>
         <div className="absolute right-0 bottom-0 top-0 w-1/3 bg-radial from-amber-500/10 to-transparent pointer-events-none" />
@@ -186,3 +186,4 @@ export default function AdminDashboard() {
     </AdminLayout>
   );
 }
+

@@ -373,7 +373,7 @@ function InquiriesContent() {
             {filteredInquiries.map((item) => {
               const officialBranchName = getOfficialBranchName(item.branch);
               const formattedPhone = formatWhatsAppPhone(item.phone);
-              const whatsappMessage = `Hi ${item.name}, thank you for reaching out to Prosteels ${officialBranchName} regarding your request for ${
+              const whatsappMessage = `Hi ${item.name}, thank you for reaching out to PROSTEELS ${officialBranchName} regarding your request for ${
                 item.product || "steel materials"
               }.`;
               const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -572,3 +572,4 @@ export default function AdminInquiriesPage() {
     </Suspense>
   );
 }
+

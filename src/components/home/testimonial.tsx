@@ -3,18 +3,61 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { testimonials } from "@/Data/testimonial.data";
+import {
+  testimonials as defaultTestimonials,
+  Testimonial,
+  getTestimonialAvatar,
+} from "@/Data/testimonial.data";
+import { createClient } from "@/lib/supabase/client";
 
 export default function Testimonials() {
+  const [items, setItems] = useState<Testimonial[]>(() =>
+    defaultTestimonials.map((t) => ({
+      ...t,
+      image: getTestimonialAvatar(t.image, t.gender, t.name),
+    }))
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    const supabase = createClient();
+    async function fetchTestimonials() {
+      try {
+        const { data, error } = await supabase
+          .from("testimonials")
+          .select("*")
+          .eq("is_active", true)
+          .order("display_order", { ascending: true });
+
+        if (!error && data && data.length > 0) {
+          const formatted: Testimonial[] = data.map((t) => ({
+            name: t.name,
+            company: t.company || "",
+            rating: t.rating || 5,
+            review: t.review,
+            gender: t.gender || "male",
+            image: getTestimonialAvatar(t.image_url, t.gender, t.name),
+          }));
+          setItems(formatted);
+        }
+      } catch {
+        // Use default static fallback
+      }
+    }
+
+    fetchTestimonials();
+  }, []);
+
+  useEffect(() => {
+    if (items.length <= 1) return;
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      setCurrentIndex((prev) => (prev + 1) % items.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [items.length]);
+
+  const current = items[currentIndex] || items[0];
 
   return (
     <section className="overflow-hidden bg-[#030303] py-20 text-white">
@@ -50,8 +93,8 @@ export default function Testimonials() {
               {/* Profile Image */}
               <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl border-2 border-[#dc2626]/40 shadow-md md:h-32 md:w-32">
                 <Image
-                  src={testimonials[currentIndex].image}
-                  alt={testimonials[currentIndex].name}
+                  src={current.image}
+                  alt={current.name}
                   fill
                   sizes="(max-width: 768px) 96px, 128px"
                   className="object-cover"
@@ -63,7 +106,7 @@ export default function Testimonials() {
 
                 {/* Rating */}
                 <div className="mb-3 flex justify-center gap-1 text-amber-400 md:justify-start">
-                  {[...Array(testimonials[currentIndex].rating)].map(
+                  {[...Array(current.rating || 5)].map(
                     (_, i) => (
                       <span key={i} className="text-lg">
                         ★
@@ -74,17 +117,17 @@ export default function Testimonials() {
 
                 {/* Review */}
                 <p className="mb-6 text-base italic leading-relaxed text-slate-200 md:text-lg">
-                  &ldquo;{testimonials[currentIndex].review}&rdquo;
+                  &ldquo;{current.review}&rdquo;
                 </p>
 
                 {/* Name */}
                 <div>
                   <h4 className="text-lg font-bold text-white">
-                    {testimonials[currentIndex].name}
+                    {current.name}
                   </h4>
 
                   <p className="mt-0.5 text-xs font-semibold text-[#dc2626] md:text-sm">
-                    {testimonials[currentIndex].company}
+                    {current.company}
                   </p>
                 </div>
               </div>
@@ -92,7 +135,7 @@ export default function Testimonials() {
 
             {/* Slider Indicators */}
             <div className="mt-8 flex justify-center gap-2">
-              {testimonials.map((_, index) => (
+              {items.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}

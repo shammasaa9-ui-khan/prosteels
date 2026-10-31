@@ -58,7 +58,7 @@ export default function AdminContact() {
           branch_name: "PROSTEELS-Tubes & Sheets (Chattipparamba)",
           phone: "+91 97479 73134",
           whatsapp: "919747973134",
-          email: "chattipparamba@prosteels.com",
+          email: "chattipparamba@PROSTEELS.com",
           address:
             "Main Road, Chattipparamba, Malappuram District, Kerala - 676504",
           map_url: "https://maps.google.com/?q=Chattiparamba+Malappuram",
@@ -70,7 +70,7 @@ export default function AdminContact() {
           branch_name: "PROSTEELS-Tubes & Sheets (Vengara)",
           phone: "+91 97479 73135",
           whatsapp: "919747973134",
-          email: "vengara@prosteels.com",
+          email: "vengara@PROSTEELS.com",
           address: "Vengara Junction, Main Road, Vengara, Malappuram - 676304",
           map_url: "https://maps.google.com/?q=Vengara+Malappuram",
           working_hours: "Mon - Sat: 8:00 AM - 6:00 PM",
@@ -81,7 +81,7 @@ export default function AdminContact() {
           branch_name: "PROSTEELS-Building Materials (Nelloli)",
           phone: "+91 97479 73136",
           whatsapp: "919747973134",
-          email: "nellyoli@prosteels.com",
+          email: "nellyoli@PROSTEELS.com",
           address:
             "Bypass Road, Nellyoli, Malappuram District, Kerala - 676505",
           map_url: "https://maps.google.com/?q=Nelloli+Malappuram",
@@ -404,3 +404,4 @@ export default function AdminContact() {
     </AdminLayout>
   );
 }
+

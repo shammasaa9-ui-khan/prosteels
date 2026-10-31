@@ -65,11 +65,11 @@
 // home/chatbot.data.ts
 
 export const chatbotData = {
-  assistantName: "Prosteels Assistant",
+  assistantName: "PROSTEELS Assistant",
   status: "Online",
 
   welcomeMessage:
-    "Hello! 👋 Welcome to Prosteels. How can I help you today?",
+    "Hello! 👋 Welcome to PROSTEELS. How can I help you today?",
 
   quickQuestions: [
     "What products do you have?",
@@ -90,13 +90,13 @@ export const chatbotData = {
 
   responses: {
     products:
-      "Prosteels provides quality building materials including TMT Bars, Steel Pipes, Structural Steel and Roofing Sheets.",
+      "PROSTEELS provides quality building materials including TMT Bars, Steel Pipes, Structural Steel and Roofing Sheets.",
 
     tmt:
       "We provide quality TMT Bars suitable for residential, commercial and construction projects.",
 
     pipes:
-      "Prosteels supplies durable Steel Pipes for different construction and industrial requirements.",
+      "PROSTEELS supplies durable Steel Pipes for different construction and industrial requirements.",
 
     structural:
       "Our Structural Steel products are suitable for construction, fabrication and industrial applications.",
@@ -108,16 +108,16 @@ export const chatbotData = {
       "Sure! 👍 Please send us the product name, required quantity and delivery location. Our team will help you with the quotation.",
 
     delivery:
-      "Yes 🚚. Prosteels provides delivery support depending on the order quantity and delivery location. Please contact our team for delivery details.",
+      "Yes 🚚. PROSTEELS provides delivery support depending on the order quantity and delivery location. Please contact our team for delivery details.",
 
     branches:
-      "Prosteels has branches in Chattipparamba, Nellyoli and Vengara, Kerala.",
+      "PROSTEELS has branches in Chattipparamba, Nellyoli and Vengara, Kerala.",
 
     contact:
-      "You can contact Prosteels by phone or WhatsApp for product enquiries, bulk orders and quotations.",
+      "You can contact PROSTEELS by phone or WhatsApp for product enquiries, bulk orders and quotations.",
 
     default:
-      "I can help you with Prosteels products, prices, quotations, delivery and branch information. Please select one of the options below.",
+      "I can help you with PROSTEELS products, prices, quotations, delivery and branch information. Please select one of the options below.",
   },
 
   contact: {

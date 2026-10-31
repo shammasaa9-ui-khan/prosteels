@@ -15,6 +15,7 @@ import {
   Home,
   TrendingUp,
   Tag,
+  Quote,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -52,6 +53,11 @@ export default function AdminSidebar({ onClose }: AdminSidebarProps) {
       name: "Products",
       href: "/admin/products",
       icon: ShoppingBag,
+    },
+    {
+      name: "Testimonials",
+      href: "/admin/testimonials",
+      icon: Quote,
     },
     {
       name: "Market & Revenue Stats",

@@ -60,7 +60,7 @@ export const productPortfolioData: ProductPortfolioData = {
       category: "BUILDING MATERIALS",
       description:
         "Quality roofing sheets supplied for residential, commercial, industrial, and agricultural projects, offering durable and reliable roofing solutions for a wide range of building requirements.",
-      image: "/images/product/roofing.webp",
+      image: "/images/product/sheet.webp",
       alt: "Roofing Sheets for Building and Industrial Applications",
     },
   ],

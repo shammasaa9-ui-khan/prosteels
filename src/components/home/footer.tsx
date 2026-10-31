@@ -517,6 +517,9 @@ export default function Footer() {
               className="h-auto w-[58px] object-contain"
             />
           </Link>
+          <p className="mt-3.5 max-w-sm text-[13px] leading-relaxed text-[#89909a]">
+            Building Kerala with strength and trust. PROSTEELS delivers premium-grade steel, roofing sheets, and structural solutions for durable construction.
+          </p>
         </div>
 
         {/* Products + Company */}
@@ -755,7 +758,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1.3fr] lg:gap-8">
 
             {/* Logo */}
-            <div className="flex items-start">
+            <div className="flex flex-col items-start pr-4">
               <Link href="/" aria-label="Prosteels Home">
                 <Image
                   src="/images/Logo.webp"
@@ -766,6 +769,9 @@ export default function Footer() {
                   className="h-auto w-[150px] object-contain sm:w-[160px]"
                 />
               </Link>
+              <p className="mt-4 max-w-[320px] text-[14px] leading-relaxed text-[#86a4c6]">
+                Building Kerala with strength and trust. PROSTEELS delivers premium-grade steel, roofing sheets, and structural solutions engineered for durable construction.
+              </p>
             </div>
 
             {/* Products */}

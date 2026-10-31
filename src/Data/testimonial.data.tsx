@@ -6,6 +6,32 @@ export interface Testimonial {
   rating: number;
   review: string;
   image: string;
+  gender?: "male" | "female" | string;
+}
+
+export const DEFAULT_MALE_AVATAR =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='64' fill='%2318181b'/><circle cx='64' cy='46' r='22' fill='%23f59e0b'/><path d='M 28 108 C 28 84, 42 74, 64 74 C 86 74, 100 84, 100 108 Z' fill='%23f59e0b'/></svg>";
+
+export const DEFAULT_FEMALE_AVATAR =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='64' fill='%2318181b'/><path d='M 38 46 C 38 26, 90 26, 90 46 C 90 58, 86 68, 86 68 C 80 54, 76 42, 64 42 C 52 42, 48 54, 42 68 C 42 68, 38 58, 38 46 Z' fill='%23ec4899'/><circle cx='64' cy='48' r='20' fill='%23f59e0b'/><path d='M 28 108 C 28 84, 42 74, 64 74 C 86 74, 100 84, 100 108 Z' fill='%23f59e0b'/></svg>";
+
+export function getTestimonialAvatar(
+  imageUrl?: string | null,
+  gender?: string | null,
+  name?: string | null
+): string {
+  if (imageUrl && imageUrl.trim() && !imageUrl.includes("unsplash.com/photo-1507003211169")) {
+    return imageUrl;
+  }
+
+  const isFemale =
+    gender === "female" ||
+    (name &&
+      /(fathima|beevi|lady|female|woman|miss|mrs|priya|lakshmi|anitha|devi|sree|mary|fatima|aisha|khadeeja|zainab)/i.test(
+        name
+      ));
+
+  return isFemale ? DEFAULT_FEMALE_AVATAR : DEFAULT_MALE_AVATAR;
 }
 
 export const testimonials: Testimonial[] = [

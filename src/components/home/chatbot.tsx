@@ -661,7 +661,7 @@ export default function ProsteelsChatbot() {
                 "
               >
                 <Phone size={13} />
-                Call Prosteels
+                Call PROSTEELS
               </a>
 
               <a

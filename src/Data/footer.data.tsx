@@ -16,14 +16,14 @@ export const footerData = {
   company: [
     { title: "About Us", href: "/about" },
     { title: "Our Branches", href: "/contact" },
-    { title: "Why Prosteels", href: "/#why-prosteels" },
+    { title: "Why PROSTEELS", href: "/why-prosteels" },
     { title: "Quality Assurance", href: "/about#quality" },
     { title: "Careers", href: "/contact" },
     { title: "Contact Us", href: "/contact" },
   ],
 
   support: [
-    { title: "FAQs", href: "/#faqs" },
+    { title: "FAQs", href: "/faq" },
     { title: "Delivery Information", href: "/contact" },
     { title: "Return & Refund", href: "/contact" },
     { title: "Terms & Conditions", href: "/contact" },
@@ -75,7 +75,7 @@ export const footerData = {
     },
   ],
 
-  copyright: "© 2026 Prosteels. All rights reserved.",
+  copyright: "© 2026 PROSTEELS. All rights reserved.",
 
   whatsapp: "https://wa.me/919747973134",
 };

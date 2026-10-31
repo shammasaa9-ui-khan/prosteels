@@ -182,6 +182,20 @@ export interface GetQuoteInquiry {
   created_at?: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  company: string;
+  rating: number;
+  review: string;
+  image_url: string;
+  gender?: "male" | "female" | string;
+  display_order: number;
+  is_active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface Database {
   public: {
     Tables: {

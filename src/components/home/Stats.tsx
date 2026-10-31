@@ -154,15 +154,46 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { statsData } from "@/Data/stats.data";
+import { statsData as defaultStatsData } from "@/Data/stats.data";
+import { createClient } from "@/lib/supabase/client";
+
+/* ── Type ── */
+interface StatItem {
+  number: number;
+  suffix: string;
+  label: string;
+}
 
 export default function Status() {
+  const [stats, setStats] = useState<StatItem[]>(defaultStatsData);
   const [started, setStarted] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
+  /* Fetch live data from Supabase */
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase
+      .from("company_stats")
+      .select("*")
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!data) return;
+        setStats([
+          { number: data.stat1_number, suffix: data.stat1_suffix, label: data.stat1_label },
+          { number: data.stat2_number, suffix: data.stat2_suffix, label: data.stat2_label },
+          { number: data.stat3_number, suffix: data.stat3_suffix, label: data.stat3_label },
+          { number: data.stat4_number, suffix: data.stat4_suffix, label: data.stat4_label },
+          { number: data.stat5_number, suffix: data.stat5_suffix, label: data.stat5_label },
+          { number: data.stat6_number, suffix: data.stat6_suffix, label: data.stat6_label },
+        ]);
+      });
+  }, []);
+
+  /* Intersection observer – start counter when visible */
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
     const observer = new IntersectionObserver(
@@ -172,26 +203,20 @@ export default function Status() {
           observer.disconnect();
         }
       },
-      {
-        threshold: 0.3,
-      }
+      { threshold: 0.3 }
     );
 
     observer.observe(section);
-
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="w-full bg-[#e52427]"
-    >
+    <section ref={sectionRef} className="w-full bg-[#e52427]">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          {statsData.map((stat, index) => (
+          {stats.map((stat, index) => (
             <StatItem
-              key={stat.label}
+              key={stat.label + index}
               number={stat.number}
               suffix={stat.suffix}
               label={stat.label}
@@ -213,35 +238,21 @@ type StatItemProps = {
   index: number;
 };
 
-function StatItem({
-  number,
-  suffix,
-  label,
-  started,
-  index,
-}: StatItemProps) {
+function StatItem({ number, suffix, label, started, index }: StatItemProps) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (!started) return;
 
     let startTime: number | null = null;
-
     const duration = 1800;
 
     const animate = (time: number) => {
-      if (!startTime) {
-        startTime = time;
-      }
-
-      const progress = Math.min(
-        (time - startTime) / duration,
-        1
-      );
+      if (!startTime) startTime = time;
+      const progress = Math.min((time - startTime) / duration, 1);
 
       // Smooth ease-out
       const easeOut = 1 - Math.pow(1 - progress, 3);
-
       setCount(Math.floor(easeOut * number));
 
       if (progress < 1) {
@@ -317,4 +328,4 @@ function StatItem({
       </p>
     </div>
   );
-}
+}
