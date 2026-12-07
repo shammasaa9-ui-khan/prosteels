@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import HomePageClient from "@/components/home/HomePageClient";
+import HomeLaunchGate from "@/components/launch/HomeLaunchGate";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -124,7 +125,9 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[organizationSchema, localBusinessSchema, faqSchema]} />
-      <HomePageClient />
+      <HomeLaunchGate>
+        <HomePageClient />
+      </HomeLaunchGate>
     </>
   );
 }

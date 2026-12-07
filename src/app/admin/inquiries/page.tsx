@@ -42,7 +42,7 @@ export interface CombinedInquiry {
  * Formats any phone number into a valid WhatsApp-compatible international number format (digits only).
  * If a 10-digit Indian number is provided, prepends '91'.
  */
-export function formatWhatsAppPhone(phone: string): string {
+function formatWhatsAppPhone(phone: string): string {
   if (!phone) return "";
   let digits = phone.replace(/[^0-9]/g, "");
   if (digits.startsWith("0")) {

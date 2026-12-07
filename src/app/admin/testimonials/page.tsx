@@ -1161,8 +1161,8 @@ import {
 } from "lucide-react";
 
 // Local public folder images updated
-export const DEFAULT_MALE_AVATAR = "/images/men2.png";
-export const DEFAULT_FEMALE_AVATAR = "/images/lady2.png";
+const DEFAULT_MALE_AVATAR = "/images/men2.png";
+const DEFAULT_FEMALE_AVATAR = "/images/lady2.png";
 
 export default function AdminTestimonialsPage() {
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
